@@ -1,0 +1,68 @@
+js/header.js:65:  el.textContent = value;
+js/header.js:66:  if (withTitle && value) el.setAttribute("title", value);
+js/app.js:75:    console.error("โหลดเมนูไม่สำเร็จ:", err && err.message, err && err.detail ? err.detail : "");
+js/app.js:83:  $("menu-grid").innerHTML = "";
+js/app.js:85:  if (state === "loading") box.innerHTML = `<div class="spinner"></div><p>กำลังโหลดเมนู...</p>`;
+js/app.js:86:  if (state === "empty") box.innerHTML = `<p class="state-title">ยังไม่มีเมนูให้เลือกในขณะนี้</p><p>กรุณาลองใหม่ภายหลัง</p>`;
+js/app.js:87:  if (state === "error") box.innerHTML = `<p class="state-title">⚠️ ${esc(msg)}</p><button class="btn-retry" id="retry">ลองใหม่</button>`;
+js/app.js:93:  $("menu-grid").innerHTML = menu.map((m) => `
+js/app.js:115:  $("sum-qty").textContent = `${t.qty} ชิ้น`;
+js/app.js:116:  $("sum-total").textContent = formatBaht(t.amount);
+js/app.js:117:  $("cart-badge").textContent = t.qty;
+js/app.js:121:    confirmBtn.textContent = ordering ? "กำลังบันทึก..." : "ยืนยันสั่งซื้อ";
+js/app.js:124:    $("sum-lines").innerHTML = `<li class="empty">ยังไม่มีรายการ</li>`;
+js/app.js:127:  $("sum-lines").innerHTML = cart.lines.map((l) => `
+js/app.js:141:    box.textContent = "";
+js/app.js:146:  box.textContent = text;
+js/app.js:154:    box.textContent = "";
+js/app.js:158:  box.textContent = text;
+js/app.js:165:  box.textContent = text || "";
+js/app.js:182:  $("history-msg").textContent = "";
+js/app.js:183:  $("history-list").innerHTML = "";
+js/app.js:184:  $("history-detail").innerHTML = "";
+js/app.js:190:  $("history-detail").innerHTML = "";
+js/app.js:194:    list.innerHTML = "";
+js/app.js:195:    $("history-msg").textContent = MSG_HISTORY_EMPTY;
+js/app.js:198:  $("history-msg").textContent = `ทั้งหมด ${orders.length} คำสั่งซื้อ (เรียงจากใหม่ไปเก่า, เวลาไทย)`;
+js/app.js:199:  list.innerHTML = orders.map((o) => `
+js/app.js:216:  $("history-msg").textContent = "";
+js/app.js:217:  box.innerHTML = `
+js/app.js:238:  $("history-list").innerHTML = "";
+js/app.js:239:  $("history-msg").textContent = "กำลังโหลดประวัติ...";
+js/app.js:243:    console.error("โหลดประวัติไม่สำเร็จ:", error.message || error);
+js/app.js:244:    $("history-msg").textContent = MSG_HISTORY_FAILED;
+js/app.js:255:  $("history-detail").innerHTML = "";
+js/app.js:256:  $("history-msg").textContent = "กำลังโหลดรายละเอียด...";
+js/app.js:260:    console.error("โหลดรายละเอียดบิลไม่สำเร็จ:", error.message || error);
+js/app.js:261:    $("history-msg").textContent = MSG_HISTORY_FAILED;
+js/app.js:265:    $("history-msg").innerHTML = `${esc(MSG_ORDER_NOT_FOUND)} <button type="button" class="btn-secondary" id="notfound-back">กลับไปรายการประวัติ</button>`;
+js/app.js:304:  if (toggle) toggle.setAttribute("aria-expanded", "false");
+js/app.js:313:  toggle.setAttribute("aria-expanded", open ? "true" : "false");
+js/app.js:321:  toggle.setAttribute("aria-expanded", "true");
+js/app.js:329:  if (toggle) toggle.setAttribute("aria-expanded", "false");
+js/app.js:390:  avatarWide.setAttribute("aria-hidden", "true");
+js/app.js:397:  toggle.setAttribute("aria-expanded", "false");
+js/app.js:398:  toggle.setAttribute("aria-haspopup", "true");
+js/app.js:399:  toggle.setAttribute("aria-controls", "user-panel");
+js/app.js:400:  toggle.setAttribute("aria-label", view.name || view.email || "ข้อมูลผู้ใช้");
+js/app.js:431:  hist.textContent = "ประวัติการสั่งซื้อ";
+js/app.js:436:  logout.textContent = "ออกจากระบบ";
+js/app.js:482:  root.innerHTML = `
+js/app.js:524:      console.error("ล็อกอินด้วย Google ไม่สำเร็จ:", error.message);
+js/app.js:528:    console.error("ล็อกอินด้วย Google ไม่สำเร็จ:", err && err.message);
+js/app.js:550:      console.error("ล็อกอินด้วยอีเมลไม่สำเร็จ:", error && error.message);
+js/app.js:560:    console.error("ล็อกอินด้วยอีเมลไม่สำเร็จ:", err && err.message);
+js/app.js:574:    if (error) console.error("ออกจากระบบไม่สำเร็จ:", error.message);
+js/app.js:589:    console.error("ออกจากระบบไม่สำเร็จ:", err && err.message);
+js/app.js:628:      console.error("บันทึกคำสั่งซื้อไม่สำเร็จ:", error && (error.code || ""), error && (error.message || ""));
+js/app.js:638:    console.error("บันทึกคำสั่งซื้อไม่สำเร็จ:", err && err.message);
+js/app.js:653:  if (cart.lines.length !== before) setOrderGuard(`${$("order-guard").textContent} ${MSG_PRUNED}`.trim());
+js/app.js:663:    pill.setAttribute("aria-hidden", visible ? "true" : "false");
+js/app.js:682:$("app-name").textContent = APP_NAME;
+js/app.js:683:$("app-version").textContent = `${APP_NAME} v${APP_VERSION} (${APP_STORY})`;
+js/auth.js:30:/** อ่าน display_name ของตนเองจาก profiles (RLS own-row) — ไม่เขียน และไม่เก็บลง localStorage */
+js/auth.js:39:    console.error("อ่านโปรไฟล์ไม่สำเร็จ:", error.message);
+js/auth.js:48:    console.error("อ่านเซสชันไม่สำเร็จ:", error.message);
+js/auth.js:186:    sweep(window.localStorage);
+js/auth.js:187:    sweep(window.sessionStorage);
+js/auth.js:189:    console.error("ล้างที่เก็บเซสชันไม่สำเร็จ:", err && err.message);

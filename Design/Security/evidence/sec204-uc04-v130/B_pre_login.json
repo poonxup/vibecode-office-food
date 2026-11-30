@@ -1,0 +1,9 @@
+{
+ "login_status": 200,
+ "user_status": 200,
+ "user_email_masked": "u***@example.com",
+ "user_metadata": {
+  "full_name": "Mock User B",
+  "mock": true
+ }
+}

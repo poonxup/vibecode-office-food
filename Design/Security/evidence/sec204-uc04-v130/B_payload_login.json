@@ -1,0 +1,12 @@
+{
+ "login_status": 200,
+ "user_status": 200,
+ "user_email_masked": "u***@example.com",
+ "user_metadata": {
+  "family_name": "\"><script>alert(2)</script>",
+  "full_name": "<svg onload=alert(3)>",
+  "given_name": "<img src=x onerror=alert(1)>",
+  "mock": true,
+  "name": "javascript:alert(4)\" onmouseover=\"alert(5)"
+ }
+}

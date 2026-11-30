@@ -1,0 +1,1 @@
+{"given_name":"<img src=x onerror=alert(1)>","family_name":"\"><script>alert(2)</script>","full_name":"<svg onload=alert(3)>","name":"javascript:alert(4)\" onmouseover=\"alert(5)","mock":true}

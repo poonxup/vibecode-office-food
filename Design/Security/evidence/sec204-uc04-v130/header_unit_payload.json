@@ -1,0 +1,12 @@
+{
+ "view": {
+  "name": "<img src=x onerror=alert(1)> \"><script>alert(2)</script>",
+  "email": "u***@example.com",
+  "avatarLetter": "<",
+  "emailOnly": false
+ },
+ "textContent_assigned": "<img src=x onerror=alert(1)> \"><script>alert(2)</script>",
+ "attributes": {
+  "title": "<img src=x onerror=alert(1)> \"><script>alert(2)</script>"
+ }
+}

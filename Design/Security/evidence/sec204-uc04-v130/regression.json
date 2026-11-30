@@ -1,0 +1,59 @@
+{
+ "login": {
+  "A": 200,
+  "B": 200
+ },
+ "menu_anon": {
+  "count": 10,
+  "sum": 1781.25,
+  "all_available": true
+ },
+ "profiles_A_own": {
+  "status": 200,
+  "rows": 1,
+  "own_only": true
+ },
+ "profiles_A_filterB": {
+  "status": 200,
+  "body": "[]"
+ },
+ "profiles_anon": {
+  "status": 401
+ },
+ "orders_A": {
+  "count": 2,
+  "ids_prefix": [
+   "065b0006",
+   "f10caf72"
+  ],
+  "own_only": true
+ },
+ "orders_B": {
+  "count": 1,
+  "ids_prefix": [
+   "5a5f5881"
+  ],
+  "own_only": true
+ },
+ "idor_A_reads_B_order": {
+  "status": 200,
+  "body": "[]"
+ },
+ "idor_A_reads_B_items": {
+  "status": 200,
+  "body": "[]"
+ },
+ "idor_B_reads_A_order": {
+  "status": 200,
+  "body": "[]"
+ },
+ "orders_anon": {
+  "status": 401,
+  "body": "{\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.or"
+ },
+ "settings_disable_signup": true,
+ "signup": {
+  "status": 422,
+  "code": "signup_disabled"
+ }
+}

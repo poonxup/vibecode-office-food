@@ -1,0 +1,8 @@
+index.html identical
+js/header.js identical
+js/app.js identical
+js/auth.js identical
+js/config.js identical
+js/orders.js identical
+js/cart.js identical
+styles.css identical
