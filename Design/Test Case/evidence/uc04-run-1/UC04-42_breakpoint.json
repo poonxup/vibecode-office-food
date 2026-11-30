@@ -1,0 +1,52 @@
+[
+ {
+  "lab": "641",
+  "w": 641,
+  "cluster": 1,
+  "toggleVis": false,
+  "exp": "false",
+  "nameVis": true,
+  "logoutVis": true,
+  "ox": false
+ },
+ {
+  "lab": "640",
+  "w": 640,
+  "cluster": 1,
+  "toggleVis": true,
+  "exp": "false",
+  "nameVis": false,
+  "logoutVis": false,
+  "ox": false
+ },
+ {
+  "lab": "640-open",
+  "w": 640,
+  "cluster": 1,
+  "toggleVis": true,
+  "exp": "true",
+  "nameVis": true,
+  "logoutVis": true,
+  "ox": false
+ },
+ {
+  "lab": "641-after",
+  "w": 641,
+  "cluster": 1,
+  "toggleVis": false,
+  "exp": "false",
+  "nameVis": true,
+  "logoutVis": true,
+  "ox": false
+ },
+ {
+  "lab": "640-again",
+  "w": 640,
+  "cluster": 1,
+  "toggleVis": true,
+  "exp": "false",
+  "nameVis": false,
+  "logoutVis": false,
+  "ox": false
+ }
+]

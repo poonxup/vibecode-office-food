@@ -1,0 +1,31 @@
+UC04-33/35 version + headers check, 2026-11-30 16:27:35 ICT
+git main = 0552c8d (pulled); served files identical to repo: index.html js/app.js js/auth.js js/cart.js js/config.js js/orders.js js/header.js styles.css
+3:export const APP_VERSION = "1.3.0";          // เปลี่ยนทุกครั้งที่ Deploy
+4:export const APP_STORY = "UC04";
+12:export const AUTH_PROVIDERS = { google: true, password: true };
+--- response headers v1.3.0 (/)
+HTTP/2 200 
+accept-ranges: bytes
+access-control-allow-origin: *
+age: 117
+cache-control: public, max-age=0, must-revalidate
+content-disposition: inline
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src https://yhcjsgbffgabsmsybnle.supabase.co; frame-ancestors 'none'
+content-type: text/html; charset=utf-8
+date: Mon, 30 Nov 2026 09:12:35 GMT
+etag: "6c09dab40d80075831f5ed6ae232a80a"
+last-modified: Mon, 30 Nov 2026 09:10:38 GMT
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+server: Vercel
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-vercel-cache: HIT
+x-vercel-id: iad1::4rb4w-1796029955924-6bc379e1ed8d
+content-length: 2777
+
+--- CSP v1.2.0 (recorded 2026-11-30 14:50 ICT, UC02 run2)
+default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src https://yhcjsgbffgabsmsybnle.supabase.co; frame-ancestors 'none'
+--- vercel.json diff 6ddabc4..0552c8d:
+(empty = unchanged)

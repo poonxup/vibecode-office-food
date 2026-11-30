@@ -1,0 +1,5 @@
+UC04-15 B email change (admin SQL, approved D-UC04-01 #5)
+changed: 2026-11-30 16:23:06 ICT  uc02.user.b@example.com -> uc04.very.long.email.address.for.ellipsis.testing.b@example.com (auth.users.email + auth.identities.identity_data.email)
+checked: 16:23:09-16:23:22 ICT at 1280/768/360
+restored: 2026-11-30 16:23:29 ICT -> uc02.user.b@example.com (both places), verified by SQL
+verified: 2026-11-30 16:23:40 ICT B password grant 200 + UI 'Mock User B / uc02.user.b@example.com'; long email login rejected

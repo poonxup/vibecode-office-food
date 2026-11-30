@@ -1,0 +1,152 @@
+[
+ {
+  "lab": "out",
+  "w": 360,
+  "ox": false,
+  "sw": 360,
+  "cw": 360,
+  "overlapH1": false,
+  "overlapPill": false,
+  "wideOk": true
+ },
+ {
+  "lab": "out",
+  "w": 640,
+  "ox": false,
+  "sw": 640,
+  "cw": 640,
+  "overlapH1": false,
+  "overlapPill": false,
+  "wideOk": true
+ },
+ {
+  "lab": "out",
+  "w": 641,
+  "ox": false,
+  "sw": 641,
+  "cw": 641,
+  "overlapH1": false,
+  "overlapPill": false,
+  "wideOk": true
+ },
+ {
+  "lab": "out",
+  "w": 768,
+  "ox": false,
+  "sw": 768,
+  "cw": 768,
+  "overlapH1": false,
+  "overlapPill": false,
+  "wideOk": true
+ },
+ {
+  "lab": "out",
+  "w": 1280,
+  "ox": false,
+  "sw": 1280,
+  "cw": 1280,
+  "overlapH1": false,
+  "overlapPill": null,
+  "wideOk": true
+ },
+ {
+  "lab": "M-01",
+  "w": 360,
+  "ox": false,
+  "sw": 360,
+  "cw": 360,
+  "overlapH1": false,
+  "overlapPill": false,
+  "wideOk": true
+ },
+ {
+  "lab": "M-01",
+  "w": 640,
+  "ox": false,
+  "sw": 640,
+  "cw": 640,
+  "overlapH1": false,
+  "overlapPill": false,
+  "wideOk": true
+ },
+ {
+  "lab": "M-01",
+  "w": 641,
+  "ox": false,
+  "sw": 641,
+  "cw": 641,
+  "overlapH1": false,
+  "overlapPill": false,
+  "wideOk": true
+ },
+ {
+  "lab": "M-01",
+  "w": 768,
+  "ox": false,
+  "sw": 768,
+  "cw": 768,
+  "overlapH1": false,
+  "overlapPill": false,
+  "wideOk": true
+ },
+ {
+  "lab": "M-01",
+  "w": 1280,
+  "ox": false,
+  "sw": 1280,
+  "cw": 1280,
+  "overlapH1": false,
+  "overlapPill": null,
+  "wideOk": true
+ },
+ {
+  "lab": "M-10",
+  "w": 360,
+  "ox": false,
+  "sw": 360,
+  "cw": 360,
+  "overlapH1": false,
+  "overlapPill": false,
+  "wideOk": true
+ },
+ {
+  "lab": "M-10",
+  "w": 640,
+  "ox": false,
+  "sw": 640,
+  "cw": 640,
+  "overlapH1": false,
+  "overlapPill": false,
+  "wideOk": true
+ },
+ {
+  "lab": "M-10",
+  "w": 641,
+  "ox": false,
+  "sw": 641,
+  "cw": 641,
+  "overlapH1": false,
+  "overlapPill": false,
+  "wideOk": true
+ },
+ {
+  "lab": "M-10",
+  "w": 768,
+  "ox": false,
+  "sw": 768,
+  "cw": 768,
+  "overlapH1": false,
+  "overlapPill": false,
+  "wideOk": true
+ },
+ {
+  "lab": "M-10",
+  "w": 1280,
+  "ox": false,
+  "sw": 1280,
+  "cw": 1280,
+  "overlapH1": false,
+  "overlapPill": null,
+  "wideOk": true
+ }
+]

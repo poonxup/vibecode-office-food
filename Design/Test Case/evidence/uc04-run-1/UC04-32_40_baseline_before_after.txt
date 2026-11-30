@@ -1,0 +1,13 @@
+UC04 baseline — owner SQL (read-only), Asia/Bangkok
+BEFORE (2026-11-30 16:13:02 ICT, before any write):
+ menu_items 12 / available 10 / sum 1,781.25
+ orders 3 / order_items 6 : 065b0006-ba7a-4f86-a44f-77243d8a7675 (A), f10caf72-510c-4afd-9fb5-a28f09e2dfa4 (A), 5a5f5881-ebb8-47bb-bc76-3f1453f5334b (B)
+ auth.users 2 : A uc02.user.a@example.com meta {"mock":true,"full_name":"Mock User A"} ; B uc02.user.b@example.com meta {"mock":true,"full_name":"Mock User B"}
+ app_metadata both {"mock":true,"provider":"email","providers":["email"]} ; identities email = auth email
+ profiles: A display_name "Mock User A" email uc02.user.a@example.com ; B "Mock User B" uc02.user.b@example.com
+ public schema: 6 tables / 35 columns / md5(columns) 92ddb97e62044e5d6511a6efcb3fb42f
+WRITES during run (all to mock data, no DROP/TRUNCATE/ALTER):
+ 16:14–16:21 A/B user_metadata variants via the user's own PUT /auth/v1/user (exact set, removed keys with null); A profiles.display_name P-1/P-2/P-3 via own PATCH; each restored (log: UC04_p1_mock_changes_log.txt)
+ 16:23:06 B email -> long address (auth.users + identities) ; 16:23:29 restored (UC04-15_b_email_change_restore.txt)
+ ~16:25 one regression order ea8a649d-0806-48cb-a7e3-db14db09bb22 (A, 36.00) ; deleted ~16:26 (1 order / 2 items) by id
+AFTER (verified 2026-11-30 16:27:05 ICT): identical to BEFORE — menu 12/10/1,781.25; orders/items 3/6 same 3 ids; users 2; metadata A/B = M-00 (jsonb equality true); identities/auth emails original; profiles unchanged; schema 6/35 md5 92ddb97e62044e5d6511a6efcb3fb42f

@@ -1,0 +1,31 @@
+2026-11-30 16:15:38 set A meta={"mock":true,"given_name":"John","family_name":"Smith","full_name":"Mock User A","name":"Other Name","picture":"https://lh3.googleusercontent.com/a/uc04-test","email":"uc02.user.a@example.com","email_verified":true}
+2026-11-30 16:15:45 set A meta={"mock":true,"given_name":"สมชาย","family_name":"ใจดี"}
+2026-11-30 16:15:52 set A meta={"mock":true,"given_name":"John"}
+2026-11-30 16:15:59 set A meta={"mock":true,"given_name":"John","full_name":"Mock User A"}
+2026-11-30 16:16:05 set A meta={"mock":true,"family_name":"Smith"}
+2026-11-30 16:16:12 set A meta={"mock":true,"family_name":"Smith","full_name":"Mock User A"}
+2026-11-30 16:16:19 set A meta={"mock":true,"full_name":"Mock User A"}
+2026-11-30 16:16:26 set A meta={"mock":true,"name":"Jane Doe"}
+2026-11-30 16:16:33 set A meta={"mock":true}
+2026-11-30 16:16:34 set A profile.display_name="Profile Name A"
+2026-11-30 16:16:41 set A profile.display_name=null
+2026-11-30 16:16:47 set A profile.display_name="   "
+2026-11-30 16:16:52 restore A profile Mock User A
+2026-11-30 16:16:55 set A meta={"mock":true,"given_name":"   ","family_name":" ","full_name":"Mock User A"}
+2026-11-30 16:17:01 set A meta={"mock":true,"given_name":"   ","family_name":" ","full_name":"  ","name":" "}
+2026-11-30 16:17:08 set A meta={"mock":true,"given_name":"  John  ","family_name":" Smith ","full_name":"  Mock User A "}
+2026-11-30 16:17:16 set A profile.display_name="Profile Name A"
+2026-11-30 16:17:25 restore A profile Mock User A
+2026-11-30 16:17:32 set A meta={"mock":true,"given_name":"John","family_name":"Smith","email":"ceo@evil.example"}
+2026-11-30 16:18:15 set A meta={"mock":true,"given_name":"A"}
+2026-11-30 16:18:21 set A meta={"mock":true,"given_name":"ก"}
+2026-11-30 16:18:27 set A meta={"mock":true,"given_name":"O'Brien & <Co>","family_name":"\"Quote\" >"}
+2026-11-30 16:18:32 set A meta XSS M-14a
+2026-11-30 16:18:46 set A meta={"mock":true,"full_name":"<img src=x onerror=alert(3)>","name":"javascript:alert(4)"}
+2026-11-30 16:19:01 A PUT /auth/v1/user own data {"family_name":"x","full_name":"Mock User A","given_name":"<img src=x onerror=alert(5)>","mock":true}
+2026-11-30 16:19:08 set A meta={"mock":true,"given_name":"john","family_name":"smith"}
+2026-11-30 16:19:14 set A meta={"mock":true,"given_name":" Ann","family_name":"Lee"}
+2026-11-30 16:19:20 set A meta={"mock":true,"given_name":"😀Ann","family_name":"Lee"}
+2026-11-30 16:19:26 set A meta={"mock":true,"given_name":"สมชาย","family_name":"ใจดี"}
+2026-11-30 16:19:33 set A meta={"mock":true,"given_name":"เอกชัย","family_name":"ดี"}
+2026-11-30 16:19:42 restore A/B meta M-00 + A profile

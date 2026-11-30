@@ -1,0 +1,68 @@
+{
+ "g80": "BartholomewBartholomewBartholomewBartholomewBartholomewBartholomewBartholomewBar",
+ "f80": "Montgomery-SmytheMontgomery-SmytheMontgomery-SmytheMontgomery-SmytheMontgomery-S",
+ "tg": "ศักดิ์สิทธิ์ศักดิ์สิทธิ์ศักดิ์สิทธิ์ศักดิ์สิทธิ์ศักดิ์สิทธิ์ศักดิ์สิทธิ์ศักดิ์สิ",
+ "tf": "เจริญรุ่งเรืองกิจเจริญรุ่งเรืองกิจเจริญรุ่งเรืองกิจเจริญรุ่งเรืองกิจเจริญรุ่งเรื",
+ "r14": [
+  {
+   "lab": "EN",
+   "w": 1280,
+   "ok": true,
+   "to": "ellipsis",
+   "sw": 1536,
+   "cw": 200,
+   "titleEq": true,
+   "ox": false
+  },
+  {
+   "lab": "EN",
+   "w": 768,
+   "ok": true,
+   "to": "ellipsis",
+   "sw": 1536,
+   "cw": 200,
+   "titleEq": true,
+   "ox": false
+  },
+  {
+   "lab": "EN",
+   "w": 360,
+   "ok": true,
+   "to": "ellipsis",
+   "sw": 1536,
+   "cw": 256,
+   "titleEq": true,
+   "ox": false
+  },
+  {
+   "lab": "TH",
+   "w": 1280,
+   "ok": true,
+   "to": "ellipsis",
+   "sw": 936,
+   "cw": 200,
+   "titleEq": true,
+   "ox": false
+  },
+  {
+   "lab": "TH",
+   "w": 768,
+   "ok": true,
+   "to": "ellipsis",
+   "sw": 936,
+   "cw": 200,
+   "titleEq": true,
+   "ox": false
+  },
+  {
+   "lab": "TH",
+   "w": 360,
+   "ok": true,
+   "to": "ellipsis",
+   "sw": 936,
+   "cw": 256,
+   "titleEq": true,
+   "ox": false
+  }
+ ]
+}
