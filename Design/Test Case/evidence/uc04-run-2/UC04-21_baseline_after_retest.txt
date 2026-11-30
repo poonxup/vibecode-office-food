@@ -1,0 +1,10 @@
+UC04 Run 2 (retest UC04-21) - quick baseline check via SQL (read-only), 2026-11-30 16:31:12 ICT
+menu_items: 12 rows / 10 available / sum(price where available) = 1781.25 (sum all = 1991.25, last updated 14:58:34 ICT = before this run)
+orders / order_items: 3 / 6  (065b0006-ba7a-4f86-a44f-77243d8a7675, 5a5f5881-ebb8-47bb-bc76-3f1453f5334b, f10caf72-510c-4afd-9fb5-a28f09e2dfa4)
+auth.users: 2
+A raw_user_meta_data = '{"mock":true,"full_name":"Mock User A"}'::jsonb -> true
+B raw_user_meta_data = '{"mock":true,"full_name":"Mock User B"}'::jsonb -> true (B not touched in this run)
+A raw_app_meta_data = {"mock":true,"provider":"email","providers":["email"]} (unchanged)
+profiles: Mock User A/uc02.user.a@example.com, Mock User B/uc02.user.b@example.com (unchanged)
+schema public md5 = 92ddb97e62044e5d6511a6efcb3fb42f (same as Run 1 before/after)
+Version check ~16:30 ICT: main 0552c8d, served js/config.js APP_VERSION "1.3.0", CSP header identical to v1.2.0/Run 1, served index.html/app.js/auth.js/header.js/config.js/styles.css == repo.

@@ -1,0 +1,7 @@
+2026-11-30 16:30:07 BEFORE A user_metadata={"full_name":"Mock User A","mock":true}
+2026-11-30 16:30:10 SET M-15a {"mock":true,"given_name":"john","family_name":"smith"}
+2026-11-30 16:30:21 SET M-15b {"mock":true,"given_name":" Ann","family_name":"Lee"}
+2026-11-30 16:30:31 SET M-15c {"mock":true,"given_name":"😀Ann","family_name":"Lee"}
+2026-11-30 16:30:42 SET M-15d {"mock":true,"given_name":"สมชาย","family_name":"ใจดี"}
+2026-11-30 16:30:53 SET M-15e {"mock":true,"given_name":"เอกชัย","family_name":"ดี"}
+2026-11-30 16:31:04 RESTORE A user_metadata={"full_name":"Mock User A","mock":true} equal_to_before=true

@@ -1,0 +1,24 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ผลทดสอบ UC04 — Run 2 (Retest UC04-21) (รายงาน v1.0)</title><link rel="stylesheet" href="report.css"></head><body><main>
+<h1>ผลทดสอบ UC04 — Run 2 (Retest UC04-21) (รายงาน v1.0)</h1>
+<table class="env">
+<tr><th>เว็บ</th><td>https://vibecode-office-food.vercel.app v1.3.0 commit 0552c8d (main) — ยืนยันซ้ำ ~16:30 ICT: config.js APP_VERSION 1.3.0, CSP เหมือนเดิมทุกตัวอักษร, ไฟล์ที่ serve ตรงกับ repo</td></tr>
+<tr><th>Test cases</th><td>UC04_test_cases_v1.2.md (42 TC; UC04-21a คาด J; UC04-36 = limitation)</td></tr>
+<tr><th>Mock data</th><td>Design/data/UC04_mock_metadata_v1.1.md (ไม่ต้องแก้) — ใช้เฉพาะผู้ใช้ A, M-15a–e, คืนค่าตรงตัวแล้ว</td></tr>
+<tr><th>วันที่</th><td>2026-11-30 16:30–16:31 (Asia/Bangkok)</td></tr>
+<tr><th>ผู้ทดสอบ</th><td>203 Independent Tester</td></tr>
+</table>
+<h2>สรุป</h2><p><b>Pass 1</b> · Fail 0 · Blocked 0 (นับเฉพาะ TC หลัก; ข้อย่อย regression แสดงแยกเป็น TC/ข้อย่อย) · Bug ใหม่: 0 · ข้อสังเกต: 1</p>
+<p>Retest เฉพาะ UC04-21 ด้วยผู้ใช้ A เท่านั้น (ไม่แตะ B เพราะ 204 อาจใช้อยู่)</p>
+<p>metadata A ก่อน (16:30:07 ICT): {&quot;mock&quot;:true,&quot;full_name&quot;:&quot;Mock User A&quot;} → ตั้ง M-15a 16:30:10, b 16:30:21, c 16:30:31, d 16:30:42, e 16:30:53 ICT → คืนค่า 16:31:04 ICT (ค่าที่ API คืน = ก่อน) → SQL jsonb equality = true 16:31:12 ICT</p>
+<p>Baseline หลังรอบ (SQL 16:31:12 ICT): menu 12/10/1,781.25 · orders/items 3/6 · users 2 · metadata A/B = M-00 · profiles เดิม · schema md5 เดิม</p>
+<p>ผลรวม UC04 สุดท้าย (Run 1 + Retest, 42 TC): Pass 41 · Fail 0 · Blocked 1 (UC04-36 limitation รอบัญชี Google จริงของ owner) · Bug 0</p>
+<p>ไม่มี console error / CSP violation / dialog ระหว่าง retest</p>
+<h2>ข้อสังเกต / การรบกวนจากการทดสอบคู่ขนาน</h2><table><tr><th>ID</th><th>ระดับ</th><th>TC</th><th>รายละเอียด</th><th>ผู้รับผิดชอบ / ขั้นต่อไป</th></tr>
+<tr><td>OBS-UC04-01</td><td>Closed</td><td>UC04-21a</td><td>201 ตัดสิน 2026-11-30: avatar ตัวพิมพ์ใหญ่เสมอ ไม่ใช่บั๊ก → TC v1.2 → retest Pass</td><td>— — ปิด</td></tr>
+</table>
+<h2>ผลรายข้อ</h2><table><tr><th>TC</th><th>ผล</th><th>ที่คาดหวัง</th><th>ที่ได้จริง</th><th>หลักฐาน</th></tr>
+<tr><td>UC04-21</td><td class="Pass">Pass</td><td>(TC v1.2) a john smith→J · b &quot; Ann&quot;→A (ชื่อ Ann Lee) · c 😀 ครบตัว · d ส · e เ · วงกลม 40x40 ที่ 1280 และ 360; คืน metadata A ตรงตัว</td><td>a@1280: &quot;john smith&quot; avatar=J 40x40 r=50% ✔ | a@360: &quot;john smith&quot; avatar=J 40x40 r=50% ✔ | b@1280: &quot;Ann Lee&quot; avatar=A 40x40 r=50% ✔ | b@360: &quot;Ann Lee&quot; avatar=A 40x40 r=50% ✔ | c@1280: &quot;😀Ann Lee&quot; avatar=😀 40x40 r=50% ✔ | c@360: &quot;😀Ann Lee&quot; avatar=😀 40x40 r=50% ✔ | d@1280: &quot;สมชาย ใจดี&quot; avatar=ส 40x40 r=50% ✔ | d@360: &quot;สมชาย ใจดี&quot; avatar=ส 40x40 r=50% ✔ | e@1280: &quot;เอกชัย ดี&quot; avatar=เ 40x40 r=50% ✔ | e@360: &quot;เอกชัย ดี&quot; avatar=เ 40x40 r=50% ✔ ; restored 2026-11-30 16:31:04 equal=true</td><td><a href="evidence/uc04-run-2/UC04-21_a_1280.png">UC04-21_a_1280.png</a>, <a href="evidence/uc04-run-2/UC04-21_a_360.png">UC04-21_a_360.png</a>, <a href="evidence/uc04-run-2/UC04-21_c_1280.png">UC04-21_c_1280.png</a>, <a href="evidence/uc04-run-2/UC04-21_e_360.png">UC04-21_e_360.png</a>, <a href="evidence/uc04-run-2/UC04-21_avatar_matrix.json">UC04-21_avatar_matrix.json</a>, <a href="evidence/uc04-run-2/UC04-21_mock_changes_log.txt">UC04-21_mock_changes_log.txt</a>, <a href="evidence/uc04-run-2/UC04-21_baseline_after_retest.txt">UC04-21_baseline_after_retest.txt</a></td></tr>
+<tr><td>UC04-36/carry-over</td><td class="Blocked">Blocked-limitation</td><td>(ไม่ได้ทดสอบซ้ำ) ตาม TC v1.2 เป็นข้อจำกัด รอบัญชี Google จริงของ owner</td><td>ยกจาก Run 1: ทดสอบถึงหน้า Google Sign in (accounts.google.com) แล้ว — ไม่ใช่ Fail</td><td></td></tr>
+</table>
+<h2>ภาพหลักฐาน</h2><p><a href="evidence/uc04-run-2/UC04-21_a_1280.png"><img src="evidence/uc04-run-2/UC04-21_a_1280.png" alt="UC04-21_a_1280.png"></a><a href="evidence/uc04-run-2/UC04-21_a_360.png"><img src="evidence/uc04-run-2/UC04-21_a_360.png" alt="UC04-21_a_360.png"></a><a href="evidence/uc04-run-2/UC04-21_c_1280.png"><img src="evidence/uc04-run-2/UC04-21_c_1280.png" alt="UC04-21_c_1280.png"></a><a href="evidence/uc04-run-2/UC04-21_d_1280.png"><img src="evidence/uc04-run-2/UC04-21_d_1280.png" alt="UC04-21_d_1280.png"></a><a href="evidence/uc04-run-2/UC04-21_e_360.png"><img src="evidence/uc04-run-2/UC04-21_e_360.png" alt="UC04-21_e_360.png"></a></p>
+<h2>สคริปต์</h2><p>scripts/uc04_run2_r21.mjs (ใช้ uc04_common.mjs), build_uc04_r2.py, gen_report.py — รหัสผ่านอ่านจาก tester/.env.test นอก git</p></main></body></html>
