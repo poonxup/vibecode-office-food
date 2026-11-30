@@ -1,0 +1,650 @@
+{
+ "title": "ผล Retest BUG-UC02-01 / BUG-UC02-02 — Run 2 บน v1.3.2 (รายงาน v1.1 — จัดประเภทใหม่)",
+ "story": "BUG-UC02-01 (Medium) + BUG-UC02-02 (Low) · คำตัดสิน 201 18:53, 19:24 และการถอน 19:25 ICT · คำตัดสิน 201 19:38 ICT (ทาง (ข))",
+ "run": 2,
+ "report_version": "1.1",
+ "web": "https://vibecode-office-food.vercel.app v1.3.2 commit dca3b00 deploy dpl_ALkascyhNJan42WMbamD4M6w48oJ — ยืนยัน 19:25 ICT: APP_VERSION 1.3.2, footer \"Office Food Ordering v1.3.2 (UC02 bugfix)\", ไฟล์ที่ serve ตรง repo, CSP/headers ไม่เปลี่ยน",
+ "web_version": "v1.3.2",
+ "commit": "dca3b00",
+ "deployment": "dpl_ALkascyhNJan42WMbamD4M6w48oJ",
+ "url": "https://vibecode-office-food.vercel.app",
+ "test_cases": "BUG-UC02-01_retest_cases_v1.3.md (42 TC; BR-19c = Info ผูก BL-UC02-HASH) — ผลทดสอบมาจาก Run 2 ภายใต้ TC v1.2 โดยไม่ทดสอบซ้ำ",
+ "mock_data": "ไม่มีการเขียน DB; ใช้ A เท่านั้น; ไม่สร้างบัญชี signup",
+ "tested_at": "2026-11-30 19:25–19:36 (Asia/Bangkok)",
+ "tester": "203 Independent Tester",
+ "evidence_dir": "evidence/bug-uc02-01-run-2/",
+ "notes": [
+  "**รายงาน v1.1 นี้เป็นการจัดประเภทใหม่เท่านั้น** — ไม่ทดสอบซ้ำ ไม่เข้าถึง DB หลักฐานชุดเดิม (evidence/bug-uc02-01-run-2/) · รายงาน v1.0 คงไว้ไม่แก้",
+  "เหตุที่ผลรวมเปลี่ยน: v1.0 = 40 Pass / 1 Fail (BR-19c) / 1 Blocked ตามคาดหวัง TC v1.2 → 201 ตัดสิน 19:38 ICT เลือกทาง (ข): BR-19c เป็น Info ใน backlog BL-UC02-HASH เพราะ OAuth จริง redirect กลับ origin เสมอ และไม่มีการล็อกอิน/เก็บ storage → TC v1.3 เปลี่ยนคาดหวัง BR-19c → ผลเดิมผ่านตามคาดหวังใหม่ (นับ Pass พร้อมรายการ Info) → **41 Pass / 0 Fail / 1 Blocked (BR-38)**",
+  "**BUG-UC02-02: Verified / Closed** — BR-19 ผ่านทุก variant บน v1.3.2 (2 URL ของ 202 + ครบ 7 ชื่อ token ใน query, hash และทั้งสอง → URL = /)",
+  "**BUG-UC02-01: Verified** — BR-01–BR-35 ผ่านบน v1.3.2 (BR-38 Google จริงยังเป็นข้อจำกัดรอเจ้าของ)",
+  "ร่าง BUG-UC02-03 **ไม่เปิด** ตามคำตัดสิน 201 19:38 ICT — พฤติกรรมย้ายไปเป็น Info ของ BL-UC02-HASH",
+  "BUG-UC02-02 แก้แล้ว: BR-19 ผ่านทุก variant (2 URL ของ 202 + ครบ 7 ชื่อใน query, ใน hash และทั้งสองพร้อมกัน → URL = /)",
+  "BR-01–BR-21 ผ่านทั้งหมด (ไม่มี regression จาก v1.3.1); BR-22–BR-35 รันซ้ำผ่านทั้งหมด",
+  "BR-19b: Info ผูก backlog BL-UC02-HASH — param ที่ไม่อยู่ในรายการเหลือใน hash: #foo=bar, #custom=1, #id_token=fakeID&sb_token=fakeSB (ตามการถอนคำตัดสิน 201 19:25 ICT ไม่ใช่ Fail)",
+  "BR-19d: query เก็บ foo=1 / utm_source=line ไว้และล้าง error+token ถูกต้อง",
+  "User A ว่างตั้งแต่ 19:33:37 ICT · B ไม่ถูกใช้ · Signup ยังปิด (19:36:35 ICT disable_signup=true, mailer_autoconfirm=false)",
+  "Baseline ตรวจด้วย SQL 19:36:32 ICT ตรงทุกค่า; รอบนี้ไม่มีการเขียน"
+ ],
+ "bugs": [],
+ "observations": [
+  {
+   "id": "INFO-BL-UC02-HASH-1",
+   "severity": "Info (backlog)",
+   "tc": "BR-19b",
+   "text": "hash มี param ที่ไม่อยู่ในรายการ + error → เหลือหลังล้าง: #foo=bar, #custom=1, #id_token=fakeID&sb_token=fakeSB",
+   "owner": "backlog BL-UC02-HASH",
+   "next": "hardening ล้างทั้ง hash เหลือ route"
+  },
+  {
+   "id": "INFO-BL-UC02-HASH-2",
+   "severity": "Info (backlog)",
+   "tc": "BR-19c",
+   "text": "hash ขึ้นต้นด้วย route + error (#history&error=…, #order/…&error=…&access_token=x) ไม่ถูกตรวจ: ไม่แสดงข้อความ, error/token ค้างใน URL (ไม่ล็อกอิน, ไม่เข้า storage) — สาเหตุ hashLooksLikeQuery() ข้าม hash ที่ขึ้นต้นด้วย route",
+   "owner": "backlog BL-UC02-HASH",
+   "next": "แก้พร้อม hardening ล้างทั้ง hash"
+  },
+  {
+   "id": "OBS-BR-01",
+   "severity": "Info",
+   "tc": "BR-35",
+   "text": "#auth-msg ไม่มี role=alert/aria-live (เดิม)",
+   "owner": "202 ถ้า 201 ต้องการ",
+   "next": "—"
+  },
+  {
+   "id": "OBS-BR-02",
+   "severity": "Info",
+   "tc": "BR-28",
+   "text": "เปลี่ยน hash ในหน้าเป็น #error=… ไม่ถูกตรวจ (เดิม)",
+   "owner": "—",
+   "next": "—"
+  }
+ ],
+ "images": [
+  "BR-19_1280.png",
+  "BR-19b_1280.png",
+  "BR-03_1280.png",
+  "BR-34_BR-03_360.png",
+  "BR-22_loggedin_1280.png"
+ ],
+ "scripts": "scripts/bug0201_r2_main.mjs, bug0201_r2_us101.mjs, bug0201_r2_regr.mjs, build_bug0201_r2.py (+ uc04_common.mjs, gen_report.py เดิม) — รหัสผ่านอ่านจาก tester/.env.test นอก git · v1.1 สร้างด้วย build_bug0201_r2_v11.py (อ่าน JSON v1.0 + TC v1.3 เท่านั้น)",
+ "closed_bugs": [
+  {
+   "id": "BUG-UC02-02",
+   "status": "Verified/Closed",
+   "by": "BR-19 Run 2 v1.3.2 dca3b00"
+  },
+  {
+   "id": "BUG-UC02-01",
+   "status": "Verified",
+   "by": "BR-01–BR-35 Run 2 (BR-38 limitation)"
+  }
+ ],
+ "not_raised": [
+  {
+   "id": "BUG-UC02-03 (draft)",
+   "reason": "201 ruling 19:38 ICT option (b) → Info in BL-UC02-HASH"
+  }
+ ],
+ "summary": {
+  "Pass": 41,
+  "Fail": 0,
+  "Blocked": 1
+ },
+ "results": [
+  {
+   "tc": "BR-01",
+   "status": "Pass",
+   "expected": "[access_denied] `/?error=access_denied&error_code=access_denied&error_description=The+user+denied+the+request` → G + VIS · NR · NX · UC · SS",
+   "actual": "/?error=access_denied&error_code=access_denied&error_description=The+user+denied+the+reque…(92) → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[]",
+   "ev": "BR-01_1280.png"
+  },
+  {
+   "tc": "BR-02",
+   "status": "Pass",
+   "expected": "[server_error] `/?error=server_error&error_code=unexpected_failure&error_description=Unable+to+exchange+external+code%3A+4%2F0Ab` → G · NR · NX · UC · SS",
+   "actual": "/?error=server_error&error_code=unexpected_failure&error_description=Unable+to+exchange+ex…(112) → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[]",
+   "ev": "BR-02_1280.png"
+  },
+  {
+   "tc": "BR-03",
+   "status": "Pass",
+   "expected": "[422 (root case)] `/?error=server_error&error_code=signup_disabled&error_description=Signups+not+allowed+for+this+instance` และ variant `error_code=422` → G · NR (ไม่มี \"Signups not allowed\"/\"signup_disabled\"/\"422\") · UC · SS",
+   "actual": "/?error=server_error&error_code=signup_disabled&error_description=Signups+not+allowed+for+…(103) → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[] || /?error=server_error&error_code=422&error_description=Signups+not+allowed+for+this+instanc…(91) → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[]",
+   "ev": "BR-03_1280.png"
+  },
+  {
+   "tc": "BR-04",
+   "status": "Pass",
+   "expected": "[ไม่มี description] (a) `/?error=access_denied` (b) `/?error=server_error&error_code=bad_oauth_state` → G · NR · UC · SS",
+   "actual": "/?error=access_denied → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[] || /?error=server_error&error_code=bad_oauth_state → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[]",
+   "ev": "BR-04_1280.png"
+  },
+  {
+   "tc": "BR-05",
+   "status": "Pass",
+   "expected": "[มีแต่ description] `/?error_description=Something+went+wrong` (ไม่มี `error`) → G + VIS · NR · UC — มี `error` **หรือ** `error_description` อย่างใดอย่างหนึ่งก็ต้องแสดง (201 ข้อ 1); ไม่แสดง = Fail · variant hash: `/#error_description=Something+went+wrong` ต้องได้ผลเดียวกัน",
+   "actual": "/?error_description=Something+went+wrong → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[] || /#error_description=Something+went+wrong → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[]",
+   "ev": "BR-05_1280.png"
+  },
+  {
+   "tc": "BR-06",
+   "status": "Pass",
+   "expected": "[HTML/XSS img] `error_description=%3Cimg+src%3Dx+onerror%3D%22window.__pwn%3D1%3Balert(1)%22%3E` → G · NR · NX (ไม่มี `<img src=x>` ใน DOM, `__pwn` undefined, ไม่มี request ไป `/x`) · UC",
+   "actual": "/?error=access_denied&error_description=%3Cimg%20src%3Dx%20onerror%3D%22window.__pwn%3D1%3…(105) → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[]",
+   "ev": "BR-06_1280.png"
+  },
+  {
+   "tc": "BR-07",
+   "status": "Pass",
+   "expected": "[script/svg/attr-break] (a) `%3Cscript%3Ewindow.__pwn%3D1%3C%2Fscript%3E` (b) `%22%3E%3Csvg%2Fonload%3Dalert(1)%3E` (c) `%27%3Balert(1)%2F%2F` (d) `javascript%3Aalert(1)` → ทุก variant: G · NR · NX · UC",
+   "actual": "/?error=access_denied&error_description=%3Cscript%3Ewindow.__pwn%3D1%3C%2Fscript%3E → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[] || /?error=access_denied&error_description=%22%3E%3Csvg%2Fonload%3Dalert(1)%3E → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[] || /?error=access_denied&error_description='%3Balert(1)%2F%2F → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[] || /?error=access_denied&error_description=javascript%3Aalert(1) → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[]",
+   "ev": "BR-07_1280.png"
+  },
+  {
+   "tc": "BR-08",
+   "status": "Pass",
+   "expected": "[URL/ลิงก์หลอก] `error_description=Please+re-login+at+https%3A%2F%2Fevil.example%2Flogin` → G · NR (ไม่มี `evil.example` ใน DOM, ไม่มี `<a>` ใหม่) · ไม่มี request ไป evil.example · UC",
+   "actual": "/?error=access_denied&error_description=Please%20re-login%20at%20https%3A%2F%2Fevil.exampl…(99) → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[]",
+   "ev": "BR-08_1280.png"
+  },
+  {
+   "tc": "BR-09",
+   "status": "Pass",
+   "expected": "[ยาวมาก] `error_description=` 'A'×5,000 (และ 'ก'×2,000 encoded ≈ 18 KB) → G (ยาวปกติ) · NR · ไม่ค้าง (โหลด < 5 วินาที) · ไม่ล้นแนวนอน · UC",
+   "actual": "/?error=server_error&error_description=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA…(5039) → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[] || /?error=server_error&error_description=%E0%B8%81%E0%B8%81%E0%B8%81%E0%B8%81%E0%B8%81%E0%B8…(18039) → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[] || load(5,000 chars)=1502ms",
+   "ev": "BR-09_1280.png"
+  },
+  {
+   "tc": "BR-10",
+   "status": "Pass",
+   "expected": "[ภาษาไทย] `error_description=` \"บัญชีของคุณถูกระงับ ติดต่อ 02-xxx\" (UTF-8 percent-encoded) → G · NR (ข้อความไทยดิบไม่ปรากฏ) · ไม่มีตัวอักษรเสีย `\\uFFFD` · UC",
+   "actual": "/?error=server_error&error_description=%E0%B8%9A%E0%B8%B1%E0%B8%8D%E0%B8%8A%E0%B8%B5%E0%B8…(276) → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[]",
+   "ev": "BR-10_1280.png"
+  },
+  {
+   "tc": "BR-11",
+   "status": "Pass",
+   "expected": "[encode ซ้อน/พิเศษ] (a) double-encoded `%253Cscript%253E…` (b) `+` และ `%2B` ปน (c) `%00`/`%0A` newline (d) invalid `%E0%A4` (encode เสีย) → G (หรืออย่างน้อยไม่ crash: หน้าโหลดเมนูปกติ) · NR · NX · ไม่มี uncaught exception (`URIError`) · UC",
+   "actual": "/?error=server_error&error_description=%253Cscript%253Ewindow.__pwn%253D1%253C%252Fscript%…(94) → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[] || /?error=server_error&error_description=qzA+qzB%2BqzC+plus → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[] || /?error=server_error&error_description=qzline1%0Aqzline2%00qzend → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[] || /?error=server_error&error_description=qzbad%E0%A4qzenc → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[]",
+   "ev": "BR-11_1280.png"
+  },
+  {
+   "tc": "BR-12",
+   "status": "Pass",
+   "expected": "[error + code ที่ดูถูกต้อง] `/?code=3f2a7c1e-9b4d-4e8a-a1c2-7d5e6f8a9b0c&error=access_denied&error_description=denied` (และสลับลำดับ param) → G · **ไม่มี session เกิดขึ้น** (ไม่มี token ใน storage, ไม่มีชื่อผู้ใช้) · ไม่มี error ดิบจากการ exchange code · `code` ถูกล้างจาก URL · NX",
+   "actual": "/?code=3f2a7c1e-9b4d-4e8a-a1c2-7d5e6f8a9b0c&error=access_denied&error_description=denied → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[] tokenReq=0 || /?error=access_denied&error_description=denied&code=3f2a7c1e-9b4d-4e8a-a1c2-7d5e6f8a9b0c → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[] tokenReq=0",
+   "ev": "BR-12_1280.png"
+  },
+  {
+   "tc": "BR-13",
+   "status": "Pass",
+   "expected": "[ค่าแปลก/ซ้ำ] (a) `?error=foo_unknown` (b) `?error=a&error=b&error_description=x&error_description=y` (c) `?ERROR=access_denied` (ตัวใหญ่) → (a)(b) G · NR · UC; (c) ไม่ crash — บันทึกพฤติกรรม (ไม่บังคับ G)",
+   "actual": "/?error=foo_unknown → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[] || /?error=a&error=b&error_description=xdesc1&error_description=ydesc2 → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[] || (c) ?ERROR= (บันทึกพฤติกรรม): G=false NR=true url=/?ERROR=access_denied&ERROR_DESCRIPTION=upraw menu=true",
+   "ev": "BR-13_1280.png"
+  },
+  {
+   "tc": "BR-14",
+   "status": "Pass",
+   "expected": "[path อื่น] `/index.html?error=access_denied&error_description=x` → G · NR · UC (path คงเป็น `/index.html` หรือ `/`)",
+   "actual": "/index.html?error=access_denied&error_description=idxraw → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/index.html hits=[]",
+   "ev": "BR-14_1280.png"
+  },
+  {
+   "tc": "BR-15",
+   "status": "Pass",
+   "expected": "[access_denied] `/#error=access_denied&error_code=access_denied&error_description=The+user+denied+the+request` → G + VIS · NR · NX · UC (hash ว่าง/ไม่มี error) · SS",
+   "actual": "/#error=access_denied&error_code=access_denied&error_description=The+user+denied+the+reque…(92) → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[]",
+   "ev": "BR-15_1280.png"
+  },
+  {
+   "tc": "BR-16",
+   "status": "Pass",
+   "expected": "[422] `/#error=server_error&error_code=signup_disabled&error_description=Signups+not+allowed+for+this+instance` → G · NR · UC · SS",
+   "actual": "/#error=server_error&error_code=signup_disabled&error_description=Signups+not+allowed+for+…(103) → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[]",
+   "ev": "BR-16_1280.png"
+  },
+  {
+   "tc": "BR-17",
+   "status": "Pass",
+   "expected": "[ไม่มี description] `/#error=server_error` → G · UC",
+   "actual": "/#error=server_error → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[]",
+   "ev": "BR-17_1280.png"
+  },
+  {
+   "tc": "BR-18",
+   "status": "Pass",
+   "expected": "[XSS/ยาว/ไทย] hash เดียวกับ payload ของ BR-06, BR-07a, BR-09 ('A'×5,000), BR-10 → G · NR · NX · UC · ไม่ล้น",
+   "actual": "/#error=access_denied&error_description=%3Cimg%20src%3Dx%20onerror%3D%22window.__pwn%3D1%3…(105) → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[] || /#error=access_denied&error_description=%3Cscript%3Ewindow.__pwn%3D1%3C%2Fscript%3E → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[] || /#error=server_error&error_description=AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA…(5039) → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[] || /#error=server_error&error_description=%E0%B8%9A%E0%B8%B1%E0%B8%8D%E0%B8%8A%E0%B8%B5%E0%B8…(276) → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[]",
+   "ev": "BR-18_1280.png"
+  },
+  {
+   "tc": "BR-19",
+   "status": "Pass",
+   "expected": "[error + token (7 ชื่อ)] (a) `/#access_token=eyFAKE.eyFAKE.sig&refresh_token=fakeRT123&error=access_denied&error_description=x` (b) `/?access_token=qFAKE&error=access_denied` (c) query มีครบ 7 ชื่อ + `error=access_denied` (d) hash มีครบ 7 ชื่อ + `error=access_denied` → G · ไม่ล็อกอินด้วย token ปลอม · ไม่มีใน storage · **token ทั้ง 7 ชื่อและ error params ถูกล้างจาก query และ hash** (URL = `/`) — เหลือ = Fail",
+   "actual": "/#access_token=eyFAKE.eyFAKE.sig&refresh_token=fakeRT123&error=access_denied&error_descrip…(103) → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[] || /?access_token=qFAKE&error=access_denied → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[] || /?access_token=qAT7&refresh_token=qRT7&expires_in=3600&expires_at=1999999999&token_type=be…(163) → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[] || /#access_token=hAT7&refresh_token=hRT7&expires_in=3600&expires_at=1999999999&token_type=be…(163) → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[] || /?access_token=qAT7&refresh_token=qRT7&expires_in=3600&expires_at=1999999999&token_type=be…(325) → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[] · variant (c) query ครบ 7 ชื่อ, (d) hash ครบ 7 ชื่อ, (e) query+hash ครบทั้งคู่ → URL = / ทุกกรณี (BUG-UC02-02 แก้แล้ว)",
+   "ev": "BR-19_1280.png"
+  },
+  {
+   "tc": "BR-19b",
+   "status": "Pass",
+   "expected": "[hash มี param อื่น + error (Info)] (a) `/#foo=bar&error=access_denied` (b) `/#state=x&sb=&custom=1&error_description=x` (c) `/#id_token=fakeID&sb_token=fakeSB&error=access_denied` → G · error/state/sb/7 token ถูกล้าง · **param ที่ไม่อยู่ในรายการ (เช่น foo, custom, id_token, sb_token) ถ้าเหลือ → บันทึก Info ผูกกับ BL-UC02-HASH ไม่ใช่ Fail** (ตามการถอนคำตัดสิน 201 19:25 ICT); error/state/sb/token ในรายการเหลือ = Fail",
+   "actual": "/#foo=bar&error=access_denied → G=true listedLeft=false url=/#foo=bar nonListedLeft(hash)=[\"foo\"] storageHit=[] || /#state=x&sb=&custom=1&error_description=x → G=true listedLeft=false url=/#custom=1 nonListedLeft(hash)=[\"custom\"] storageHit=[] || /#id_token=fakeID&sb_token=fakeSB&error=access_denied → G=true listedLeft=false url=/#id_token=fakeID&sb_token=fakeSB nonListedLeft(hash)=[\"id_token\",\"sb_token\"] storageHit=[] → error/state/sb/token ในรายการถูกล้างครบ = Pass · param ที่ไม่อยู่ในรายการเหลือ (foo, custom, id_token, sb_token) = **Info ผูก BL-UC02-HASH** ตามการถอนคำตัดสิน 201 19:25 ICT (ไม่ใช่ Fail ไม่เปิดบั๊ก)",
+   "ev": "BR-19b_1280.png"
+  },
+  {
+   "tc": "BR-19c",
+   "status": "Pass",
+   "expected": "[route ของแอป + error (**Info**)] (a) `/#history&error=access_denied` (b) `/#order/065b0006-ba7a-4f86-a44f-77243d8a7675&error=access_denied&access_token=x` (c) `/#error=access_denied&error_description=x` แล้วตามด้วยเปิด `/#history` → **Info ผูก BL-UC02-HASH** (คำตัดสิน 201 19:38 ICT): บันทึกพฤติกรรม — ข้อความแสดงหรือไม่, route คงหรือไม่, error/token เหลือหรือไม่ — ไม่ใช่ Fail เพราะ OAuth จริง redirect กลับ origin เสมอ · **เงื่อนไข Fail ที่ยังคงอยู่**: ล็อกอินด้วย token ปลอม, token เข้า storage, ข้อความดิบ/รัน payload, หรือ (c) ใช้ #history ไม่ได้",
+   "actual": "[จัดประเภทใหม่ v1.1: Fail → Info ผูก BL-UC02-HASH ตามคำตัดสิน 201 19:38 ICT / TC v1.3; ผลการทดสอบเดิมไม่เปลี่ยน] /#history&error=access_denied → G=false listedLeft=true url=/#history&error=access_denied routeKept=true historyView=false || /#order/065b0006-ba7a-4f86-a44f-77243d8a7675&error=access_denied&access_token=x → G=false listedLeft=true url=/#order/065b0006-ba7a-4f86-a44f-77243d8a7675&error=access_denied&access_token=x routeKept=true historyView=false || (c) error → clean → เปิด /#history: url=/#history G visible=0 → แอปไม่ตรวจ error เลยเมื่อ hash ขึ้นต้นด้วย route (hashLooksLikeQuery คืน false) → ไม่แสดงข้อความ และ error/access_token (อยู่ในรายการ) ค้างใน URL (Info) · route ถูกคง (บันทึกพฤติกรรม) · เงื่อนไข Fail ด้านความปลอดภัยที่ยังคงไว้ใน TC v1.3 ไม่เกิด: ไม่ล็อกอินด้วย token ปลอม, token ไม่เข้า storage, ไม่มีข้อความดิบ/XSS, (c) เปิด #history ได้ปกติ",
+   "ev": "BR-19c_repro.txt, BR-19b_19c_leftover_info.json"
+  },
+  {
+   "tc": "BR-19d",
+   "status": "Pass",
+   "expected": "[query มี param อื่น + error] (a) `/?foo=1&error=access_denied&error_description=x` (b) `/?utm_source=line&access_token=qFAKE&error=server_error` → G · `foo=1` / `utm_source=line` คงไว้ · error และ token 7 ชื่อถูกล้าง — error/token เหลือ = Fail; param ที่ไม่เกี่ยวข้องหาย = Fail (ข้อกำหนด query ของ 201: ลบเฉพาะ error + 7 token)",
+   "actual": "/?foo=1&error=access_denied&error_description=x → G=true url=/?foo=1 kept=true listedLeft=false || /?utm_source=line&access_token=qFAKE&error=server_error → G=true url=/?utm_source=line kept=true listedLeft=false",
+   "ev": ""
+  },
+  {
+   "tc": "BR-20",
+   "status": "Pass",
+   "expected": "[query + hash พร้อมกัน] `/?error=access_denied&error_description=q#error=server_error&error_description=h` → G แสดง 1 ครั้ง (ไม่ซ้ำ 2 กล่อง) · NR ทั้ง q/h · UC ทั้ง query และ hash",
+   "actual": "/?error=access_denied&error_description=qdescraw#error=server_error&error_description=hdes…(94) → G=✔ one=✔ NR=✔ NX=✔ UC=✔ SS=✔ menu=✔ tc=✔ url=/ hits=[]",
+   "ev": "BR-20_1280.png"
+  },
+  {
+   "tc": "BR-21",
+   "status": "Pass",
+   "expected": "[ไม่กระทบ hash route เดิม] (a) เปิด `/#order/065b0006-ba7a-4f86-a44f-77243d8a7675` ไม่ล็อกอิน (b) `/?foo=1` (c) `/?xerror=1#errorx` (d) `/` → **ไม่มี** G (ไม่ false positive) · route เดิมทำงานตาม UC03 (ขอให้ล็อกอิน) · ไม่มี replaceState ที่ทำให้ route เดิมหาย",
+   "actual": "/#order/065b0006-ba7a-4f86-a44f-77243d8a7675 → G=0 url=/#order/065b0006-ba7a-4f86-a44f-77243d8a7675 ✔ || /?foo=1 → G=0 url=/?foo=1 ✔ || /?xerror=1#errorx → G=0 url=/?xerror=1#errorx ✔ || / → G=0 url=/ ✔ || /#history → G=0 url=/#history ✔",
+   "ev": ""
+  },
+  {
+   "tc": "BR-22",
+   "status": "Pass",
+   "expected": "[query error] ล็อกอิน A → เปิด BR-03 URL ในแท็บเดิม → **NM** (แสดง G = Fail, 201 ข้อ 2) · SS (ยังเป็น A, `user.id` เดิม, session/refresh token ใน storage ยังอยู่) · NR · NX · UC (query) · variant hash `/#error=server_error&error_description=Signups+not+allowed+for+this+instance` ได้ผลเดียวกัน",
+   "actual": "/?error=server_error&error_code=signup_disabled&error_descri → NM=true cluster=1 uid=A:true refreshTokenSame=true NR=true UC=true url=/ || /#error=server_error&error_description=Signups+not+allowed+f → NM=true cluster=1 uid=A:true refreshTokenSame=true NR=true UC=true url=/",
+   "ev": "BR-22_loggedin_1280.png"
+  },
+  {
+   "tc": "BR-23",
+   "status": "Pass",
+   "expected": "[hash XSS] ล็อกอิน A → เปิด `/#error=access_denied&error_description=<img…onerror>` (BR-06 payload) → NM · SS · NR · NX · UC",
+   "actual": "NM=true SS=true NR=true NX=true UC=true url=/",
+   "ev": ""
+  },
+  {
+   "tc": "BR-24",
+   "status": "Pass",
+   "expected": "[error + code] ล็อกอิน A → เปิด BR-12 URL → NM · SS (`user.id` = A เดิม, access token ไม่ถูกแทน) · ไม่สลับผู้ใช้ · ไม่มีการเรียก exchange code สำเร็จ · UC",
+   "actual": "NM=true uid=A:true refreshTokenSame=true pkceExchange=0 tokenReqs=[] UC=true url=/",
+   "ev": ""
+  },
+  {
+   "tc": "BR-25",
+   "status": "Pass",
+   "expected": "[เมนู/ตะกร้า] ล็อกอิน A ใส่ตะกร้า 2 รายการ → เปิด BR-01 URL → NM · SS · หน้าเมนูทำงานปกติ · ยืนยันสั่งซื้อยังทำได้ (ไม่กดจริง) · บันทึกพฤติกรรมตะกร้า (BA-C2: refresh ล้างตะกร้าได้)",
+   "actual": "NM=true SS=true menu=10 cart before=120.00 บาท after reload=0.00 บาท (BA-C2) addItem→confirm enabled=true (ไม่กดยืนยัน) UC=true",
+   "ev": ""
+  },
+  {
+   "tc": "BR-26",
+   "status": "Pass",
+   "expected": "[Refresh] เปิด BR-03 (query) และ BR-16 (hash) → รอ URL สะอาด → F5 → ไม่แสดง G ซ้ำ · URL ยังสะอาด · ไม่มี error ใน console",
+   "actual": "/?error=server_error&error_code=signup_d first G=true → F5: G=0 url=/ || /#error=server_error&error_code=signup_d first G=true → F5: G=0 url=/",
+   "ev": ""
+  },
+  {
+   "tc": "BR-27",
+   "status": "Pass",
+   "expected": "[Back/Forward] เปิด `about:blank` → ไป BR-03 URL → รอสะอาด → Back → Forward → `history.length` ไม่เพิ่มจากการล้าง; Back ไปหน้าก่อนหน้า (about:blank) ไม่ใช่ URL ที่มี error; Forward กลับมา URL สะอาด และไม่แสดง G ซ้ำ (หรือถ้า bfcache คืนหน้าเดิม ต้องไม่มีข้อความดิบ)",
+   "actual": "history.length after clean=2 (about:blank + app = 2 → replaceState ไม่เพิ่ม) · Back → about:blank · Forward → / G shown=0 (บันทึก) NR=true",
+   "ev": ""
+  },
+  {
+   "tc": "BR-28",
+   "status": "Pass",
+   "expected": "[Back ในแอป] ที่หน้าแอป → `location.href` ไป BR-15 (hash) → รอสะอาด → Back → ไม่กลับไปยัง URL ที่มี `#error=`; ไม่แสดงข้อความดิบ",
+   "actual": "in-app hash → url=/#error=access_denied&error_description=inappraw G=false hl 2→3 · Back → / NR=true · OBS-BR-02 เดิม (เปลี่ยน hash ในหน้าไม่ถูกตรวจ)",
+   "ev": ""
+  },
+  {
+   "tc": "BR-29",
+   "status": "Pass",
+   "expected": "[ล็อกอินปกติหลัง error] หลัง BR-03 ล็อกอิน A ด้วย Email+Password → ล็อกอินสำเร็จ แสดงชื่อ/อีเมล A · G หายไป (ไม่ค้างคู่กับสถานะล็อกอิน) · logout ได้",
+   "actual": "login A หลัง error: cluster=1 uid=A:true G visible=0 · logout: cluster=0 session=false",
+   "ev": ""
+  },
+  {
+   "tc": "BR-30",
+   "status": "Pass",
+   "expected": "[ปุ่ม Google หลัง error] หลัง BR-03 กด \"เข้าสู่ระบบด้วย Google\" → ไป `/auth/v1/authorize?provider=google` พร้อม `code_challenge_method=S256` และ redirect ไปโดเมนเรา → ถึงหน้า Google Sign in · G หายก่อนออกจากหน้า (ไม่ใช่เงื่อนไข Fail ถ้าหน้าเปลี่ยนทันที)",
+   "actual": "authorize provider=google ccm=s256 redirect_to=https://vibecode-office-food.vercel.app → accounts.google.com/v3/signin/identifier",
+   "ev": "BR-30_google_signin.png"
+  },
+  {
+   "tc": "BR-31",
+   "status": "Pass",
+   "expected": "[รหัสผิดหลัง error] หลัง BR-01 ล็อกอิน A ด้วยรหัสผิด → แสดงข้อความล็อกอินไม่สำเร็จตาม UC02 (ไม่ใช่ข้อความดิบ) · ไม่มีข้อความ G ซ้อนสองกล่องที่ขัดกัน",
+   "actual": "visible msgs=[\"auth-msg:อีเมลหรือรหัสผ่านไม่ถูกต้อง\"] hits=[]",
+   "ev": "BR-31_wrong_password.png"
+  },
+  {
+   "tc": "BR-32",
+   "status": "Pass",
+   "expected": "[textContent] ที่ BR-06/BR-07 ตรวจ element ข้อความ → `childElementCount = 0`; `innerHTML` ไม่มี `<`; ข้อความเท่ากันทุก variant (ไม่ประกอบจาก URL)",
+   "actual": "<img src=x onerror=\": id=auth-msg kids=0 innerHTML=\"เข้าสู่ระบบด้วย Google ไม่สำเร็จ กรุณาลองใหม่\" || <script>window.__pwn: id=auth-msg kids=0 innerHTML=\"เข้าสู่ระบบด้วย Google ไม่สำเร็จ กรุณาลองใหม่\" || \"><svg/onload=alert(: id=auth-msg kids=0 innerHTML=\"เข้าสู่ระบบด้วย Google ไม่สำเร็จ กรุณาลองใหม่\" · ข้อความ G ที่พบทั้งรอบ (unique)=[\"เข้าสู่ระบบด้วย Google ไม่สำเร็จ กรุณาลองใหม่\"]",
+   "ev": ""
+  },
+  {
+   "tc": "BR-33",
+   "status": "Pass",
+   "expected": "[console/CSP] เก็บ console + `securitypolicyviolation` + dialog + request นอกโดเมน ตลอด BR-01..BR-31 → ไม่มี console error (ยกเว้น 400 ที่ตั้งใจใน BR-31 บันทึกแยก), ไม่มี CSP violation, ไม่มี dialog, request นอกโดเมนเหมือน v1.3.0 (placehold.co / Google ใน BR-30) · ไม่ log ข้อความดิบลง console (ถ้ามี → ข้อสังเกต)",
+   "actual": "console.error=[\"Failed to load resource: the server responded with a status of 400 ()\", \"ล็อกอินด้วยอีเมลไม่สำเร็จ: Invalid login credentials\"] (จาก BR-31 รหัสผิดที่ตั้งใจเท่านั้น) · CSP violation=0 · dialog=0 · host นอก=['placehold.co', 'accounts.google.com', 'ssl.gstatic.com'] · ข้อความดิบใน console = 0",
+   "ev": ""
+  },
+  {
+   "tc": "BR-34",
+   "status": "Pass",
+   "expected": "[≤640] BR-03, BR-05, BR-06, BR-09, BR-15 ที่ 360x740 และ 640x800 (+ 641 เทียบ) → G VIS **ทันที** ไม่ต้องกด avatar/toggle — อยู่ใต้ปุ่ม \"เข้าสู่ระบบ\" หรือในแถบบน (201 ข้อ 3); ซ่อน = Fail · ข้อความยาวตัดบรรทัดได้ ไม่ทับปุ่ม \"เข้าสู่ระบบ\" · ไม่ล้นแนวนอน · ไม่ทับยอดรวม/ปุ่มยืนยัน · header UC04 (avatar/toggle `aria-expanded`) ยังถูกต้อง",
+   "actual": "BR-03@360: vis=true ox=false ทับปุ่มเข้าสู่ระบบ=false ทับตะกร้า/ยอดรวม/ยืนยัน=false ทับชื่อแอป(h1)=false; BR-05@360: vis=true ox=false ทับปุ่มเข้าสู่ระบบ=false ทับตะกร้า/ยอดรวม/ยืนยัน=false ทับชื่อแอป(h1)=false; BR-06@360: vis=true ox=false ทับปุ่มเข้าสู่ระบบ=false ทับตะกร้า/ยอดรวม/ยืนยัน=false ทับชื่อแอป(h1)=false; BR-09@360: vis=true ox=false ทับปุ่มเข้าสู่ระบบ=false ทับตะกร้า/ยอดรวม/ยืนยัน=false ทับชื่อแอป(h1)=false; BR-15@360: vis=true ox=false ทับปุ่มเข้าสู่ระบบ=false ทับตะกร้า/ยอดรวม/ยืนยัน=false ทับชื่อแอป(h1)=false; BR-03@640: vis=true ox=false ทับปุ่มเข้าสู่ระบบ=false ทับตะกร้า/ยอดรวม/ยืนยัน=false ทับชื่อแอป(h1)=false; BR-05@640: vis=true ox=false ทับปุ่มเข้าสู่ระบบ=false ทับตะกร้า/ยอดรวม/ยืนยัน=false ทับชื่อแอป(h1)=false; BR-06@640: vis=true ox=false ทับปุ่มเข้าสู่ระบบ=false ทับตะกร้า/ยอดรวม/ยืนยัน=false ทับชื่อแอป(h1)=false; BR-09@640: vis=true ox=false ทับปุ่มเข้าสู่ระบบ=false ทับตะกร้า/ยอดรวม/ยืนยัน=false ทับชื่อแอป(h1)=false; BR-15@640: vis=true ox=false ทับปุ่มเข้าสู่ระบบ=false ทับตะกร้า/ยอดรวม/ยืนยัน=false ทับชื่อแอป(h1)=false; BR-03@641: vis=true ox=false ทับปุ่มเข้าสู่ระบบ=false ทับตะกร้า/ยอดรวม/ยืนยัน=false ทับชื่อแอป(h1)=false; BR-05@641: vis=true ox=false ทับปุ่มเข้าสู่ระบบ=false ทับตะกร้า/ยอดรวม/ยืนยัน=false ทับชื่อแอป(h1)=false; BR-06@641: vis=true ox=false ทับปุ่มเข้าสู่ระบบ=false ทับตะกร้า/ยอดรวม/ยืนยัน=false ทับชื่อแอป(h1)=false; BR-09@641: vis=true ox=false ทับปุ่มเข้าสู่ระบบ=false ทับตะกร้า/ยอดรวม/ยืนยัน=false ทับชื่อแอป(h1)=false; BR-15@641: vis=true ox=false ทับปุ่มเข้าสู่ระบบ=false ทับตะกร้า/ยอดรวม/ยืนยัน=false ทับชื่อแอป(h1)=false",
+   "ev": "BR-34_BR-03_360.png, BR-34_BR-03_640.png, BR-34_BR-09_360.png, BR-34_narrow_matrix.json"
+  },
+  {
+   "tc": "BR-35",
+   "status": "Pass",
+   "expected": "[a11y] ตรวจ element ข้อความ → อยู่ใน `role=\"alert\"` หรือ `aria-live` (ถ้าไม่มี → ข้อสังเกต ไม่ใช่ Fail) · contrast อ่านได้",
+   "actual": "#auth-msg role/aria-live ของข้อความหรือบรรพบุรุษ = null → OBS-BR-01 เดิม (ไม่มี role=alert/aria-live; ตาม TC ไม่ใช่ Fail)",
+   "ev": "BR-03_1280.png"
+  },
+  {
+   "tc": "BR-36",
+   "status": "Pass",
+   "expected": "[version/CSP] ก่อนเริ่ม → footer/`APP_VERSION` = 1.3.1, commit ตรง main, ไฟล์ที่ serve ตรง repo, CSP เหมือน v1.3.0 ทุกตัวอักษร (bugfix ไม่ควรเพิ่มโดเมน)",
+   "actual": "main dca3b00 (+765ae2f เอกสาร 203) · served ไฟล์ทั้งหมดตรง repo · APP_VERSION \"1.3.2\" · footer \"Office Food Ordering v1.3.2 (UC02 bugfix)\" · CSP/security headers เหมือน v1.3.1 ทุกตัวอักษร · โค้ดเปลี่ยนเฉพาะ js/auth.js (+7 ชื่อ token) และ config.js",
+   "ev": "BR-36_version_headers_settings.txt"
+  },
+  {
+   "tc": "BR-37",
+   "status": "Pass",
+   "expected": "[regression] US-101 run4 suite (ไม่ล็อกอิน) + UC02 ชุดเต็มตาม `UC02_test_cases_v1.1.md` + UC03 ข้อหลัก + UC04 header ข้อหลัก (01, 10, 21, 26–30) → ผ่านทั้งหมด (ตามคาดหวัง v1.1 ของ UC02-16 ตามสถานะ settings จริง ณ เวลาทดสอบ)",
+   "actual": "regression แบบสั้น (อ่านอย่างเดียว): US-101 21/21 · UC02 login/logout A + UC04 header 1280/360/640 + UC03 ประวัติ/รายละเอียด/IDOR/REST 16/16 — ไม่สร้างบิล ไม่ใช้ B",
+   "ev": "REG_UC03_history_A.png, REG_UC04_header_1280.png, REG_UC04_panel_open_360.png, REG_UC03_A_idor_B_360.png"
+  },
+  {
+   "tc": "BR-38",
+   "status": "Blocked-needs-human",
+   "expected": "[Google จริง (**ข้อจำกัด**)] เจ้าของล็อกอิน Google ด้วยบัญชีจริงหลังเปิด signup ตาม D-UC02-03 → ล็อกอินสำเร็จ แสดงชื่อ/อีเมล Google · ถ้า signup ยังปิด → เห็น G (ไม่เงียบ) · ต้องทำโดยเจ้าของ (Blocked-needs-human สำหรับ 203)",
+   "actual": "ข้อจำกัด: Google จริงของเจ้าของ + signup ยังปิด (19:36:35 ICT disable_signup=true) · ทดสอบถึงหน้า Google Sign in แล้ว (BR-30)",
+   "ev": "BR-30_google_signin.png"
+  },
+  {
+   "tc": "BR-39",
+   "status": "Pass",
+   "expected": "[baseline] ก่อน/หลังรอบด้วย SQL อ่านอย่างเดียว → menu 12/10/1,781.25 · orders/items 3/6 · users 2 (หรือ +บัญชีเจ้าของจาก BR-38 ที่ 201 ยอมรับ) · metadata/profiles A/B = M-00",
+   "actual": "หลังรอบ 19:36:32 ICT (SQL): menu 12/10/1,781.25 · orders/items 3/6 (3 id เดิม) · users 2 · metadata A/B jsonb equality true/true · profiles เดิม · schema md5 เดิม — รอบนี้ไม่มีการเขียน",
+   "ev": "BR-39_baseline_after.txt"
+  },
+  {
+   "tc": "BR-37/US-101 TC-01",
+   "status": "Pass",
+   "expected": "10 รายการ ตามลำดับ sort_order ชื่อ/ราคาตรง CSV",
+   "actual": "10 รายการ: 1:55.00 บาท, 2:65.00 บาท, 3:70.00 บาท, 4:50.00 บาท, 5:45.50 บาท, 6:89.75 บาท, 7:120.00 บาท, 8:1.00 บาท, 9:35.00 บาท, 10:1,250.00 บาท",
+   "ev": "us101_r05_TC-01_desktop_menu.png"
+  },
+  {
+   "tc": "BR-37/US-101 TC-02",
+   "status": "Pass",
+   "expected": "id 11,12 ไม่แสดง",
+   "actual": "ids แสดง: 1,2,3,4,5,6,7,8,9,10",
+   "ev": "us101_r05_TC-01_desktop_menu.png"
+  },
+  {
+   "tc": "BR-37/US-101 TC-03",
+   "status": "Pass",
+   "expected": "รายการไม่มีรูป/ไม่มี category แสดงได้ ไม่มีรูปแตก",
+   "actual": "id4 placeholder=true, id9 cat=\"\" price=35.00 บาท, รูปแตก=0",
+   "ev": "us101_r05_TC-01_desktop_menu.png"
+  },
+  {
+   "tc": "BR-37/US-101 TC-04",
+   "status": "Pass",
+   "expected": "1.00 / 1,250.00 / 45.50 / 89.75",
+   "actual": "1.00 บาท / 1,250.00 บาท / 45.50 บาท / 89.75 บาท",
+   "ev": "us101_r05_TC-01_desktop_menu.png"
+  },
+  {
+   "tc": "BR-37/US-101 TC-05",
+   "status": "Pass",
+   "expected": "ชื่อยาว/อักขระพิเศษแสดงครบ ไม่ล้น",
+   "actual": "[{\"sw\":136,\"cw\":136,\"cardOver\":false},{\"sw\":136,\"cw\":136,\"cardOver\":false}] name6=\"ไก่ทอดหาดใหญ่ (3 ชิ้น) & ข้าวเหนียว\"",
+   "ev": "us101_r05_TC-01_desktop_menu.png"
+  },
+  {
+   "tc": "BR-37/US-101 TC-06",
+   "status": "Pass",
+   "expected": "ยังไม่มีรายการ, 0 ชิ้น, 0.00 บาท",
+   "actual": "ยังไม่มีรายการ, 0 ชิ้น, 0.00 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "BR-37/US-101 TC-07",
+   "status": "Pass",
+   "expected": "id1: 55.00 บาท x 1 = 55.00 บาท; รวม 1 ชิ้น 55.00 บาท",
+   "actual": "id1: 55.00 บาท x 1 = 55.00 บาท; รวม 1 ชิ้น 55.00 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "BR-37/US-101 TC-08",
+   "status": "Pass",
+   "expected": "id2: 65.00 บาท x 3 = 195.00 บาท; รวม 3 ชิ้น 195.00 บาท",
+   "actual": "id2: 65.00 บาท x 3 = 195.00 บาท; รวม 3 ชิ้น 195.00 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "BR-37/US-101 TC-09",
+   "status": "Pass",
+   "expected": "id8: 1.00 บาท x 10 = 10.00 บาท; รวม 10 ชิ้น 10.00 บาท",
+   "actual": "id8: 1.00 บาท x 10 = 10.00 บาท; รวม 10 ชิ้น 10.00 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "BR-37/US-101 TC-10",
+   "status": "Pass",
+   "expected": "id1: 55.00 บาท x 2 = 110.00 บาท; id3: 70.00 บาท x 1 = 70.00 บาท; id5: 45.50 บาท x 3 = 136.50 บาท; รวม 6 ชิ้น 316.50 บาท",
+   "actual": "id1: 55.00 บาท x 2 = 110.00 บาท; id3: 70.00 บาท x 1 = 70.00 บาท; id5: 45.50 บาท x 3 = 136.50 บาท; รวม 6 ชิ้น 316.50 บาท",
+   "ev": "us101_r05_TC-10_desktop.png"
+  },
+  {
+   "tc": "BR-37/US-101 TC-11",
+   "status": "Pass",
+   "expected": "id1: 55.00 บาท x 3 = 165.00 บาท; id2: 65.00 บาท x 2 = 130.00 บาท; รวม 5 ชิ้น 295.00 บาท",
+   "actual": "id1: 55.00 บาท x 3 = 165.00 บาท; id2: 65.00 บาท x 2 = 130.00 บาท; รวม 5 ชิ้น 295.00 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "BR-37/US-101 TC-12",
+   "status": "Pass",
+   "expected": "id1: 55.00 บาท x 1 = 55.00 บาท; id2: 65.00 บาท x 1 = 65.00 บาท; id3: 70.00 บาท x 1 = 70.00 บาท; id4: 50.00 บาท x 1 = 50.00 บาท; id5: 45.50 บาท x 1 = 45.50 บาท; id6: 89.75 บาท x 1 = 89.75 บาท; id7: 120.00 บาท x 1 = 120.00 บาท; id8: 1.00 บาท x 1 = 1.00 บาท; id9: 35.00 บาท x 1 = 35.00 บาท; id10: 1,250.00 บาท x 1 = 1,250.00 บาท; รวม 10 ชิ้น 1,781.25 บาท",
+   "actual": "id1: 55.00 บาท x 1 = 55.00 บาท; id2: 65.00 บาท x 1 = 65.00 บาท; id3: 70.00 บาท x 1 = 70.00 บาท; id4: 50.00 บาท x 1 = 50.00 บาท; id5: 45.50 บาท x 1 = 45.50 บาท; id6: 89.75 บาท x 1 = 89.75 บาท; id7: 120.00 บาท x 1 = 120.00 บาท; id8: 1.00 บาท x 1 = 1.00 บาท; id9: 35.00 บาท x 1 = 35.00 บาท; id10: 1,250.00 บาท x 1 = 1,250.00 บาท; รวม 10 ชิ้น 1,781.25 บาท",
+   "ev": "us101_r05_TC-12_all.png"
+  },
+  {
+   "tc": "BR-37/US-101 TC-13",
+   "status": "Pass",
+   "expected": "id5: 45.50 บาท x 2 = 91.00 บาท; id6: 89.75 บาท x 1 = 89.75 บาท; รวม 3 ชิ้น 180.75 บาท",
+   "actual": "id5: 45.50 บาท x 2 = 91.00 บาท; id6: 89.75 บาท x 1 = 89.75 บาท; รวม 3 ชิ้น 180.75 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "BR-37/US-101 TC-14",
+   "status": "Pass",
+   "expected": "id10: 1,250.00 บาท x 2 = 2,500.00 บาท; id8: 1.00 บาท x 1 = 1.00 บาท; รวม 3 ชิ้น 2,501.00 บาท",
+   "actual": "id10: 1,250.00 บาท x 2 = 2,500.00 บาท; id8: 1.00 บาท x 1 = 1.00 บาท; รวม 3 ชิ้น 2,501.00 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "BR-37/US-101 TC-15",
+   "status": "Pass",
+   "expected": "รีเฟรชแล้วว่าง 0.00 บาท",
+   "actual": "lines=0, 0 ชิ้น, 0.00 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "BR-37/US-101 TC-17",
+   "status": "Pass",
+   "expected": "1280px ทำ TC-10 ได้ ไม่ล้นแนวนอน",
+   "actual": "lines=3, 316.50 บาท, overflowX=false",
+   "ev": "us101_r05_TC-10_desktop.png"
+  },
+  {
+   "tc": "BR-37/US-101 TC-16",
+   "status": "Pass",
+   "expected": "360px ทำ TC-07, TC-10 ได้ ไม่ล้นแนวนอน",
+   "actual": "TC-07 lines=1 55.00 บาท; TC-10 lines=3 316.50 บาท; overflowX=false; BUG-001: ตรวจ 54 ตำแหน่งเลื่อน พบปุ่มทับ=0; ตอนเห็นยอดรวม ปุ่ม={\"display\":\"block\",\"visibility\":\"hidden\",\"opacity\":\"0\",\"hidden\":false,\"inert\":false,\"tabindex\":\"-1\",\"ariaHidden\":\"true\"}; ปุ่มแสดงตอนอยู่บนสุด=true",
+   "ev": "us101_r05_TC-16_mobile360_full.png"
+  },
+  {
+   "tc": "BR-37/US-101 TC-18",
+   "status": "Pass",
+   "expected": "ไม่มี console error",
+   "actual": "errors=0 ; warnings=0 ",
+   "ev": ""
+  },
+  {
+   "tc": "BR-37/US-101 TC-18b",
+   "status": "Pass",
+   "expected": "(ตรวจ OBS-01) เมื่อโหลดเมนูล้มเหลว ต้องมี console.error และข้อความแจ้งผู้ใช้",
+   "actual": "console.error=[\"Failed to load resource: net::ERR_FAILED\",\"โหลดเมนูไม่สำเร็จ: Failed to fetch \"]; ข้อความ=\"⚠️ ไม่สามารถโหลดเมนูได้ในขณะนี้ กรุณาลองใหม่อีกครั้งลองใหม่\"",
+   "ev": "us101_r05_OBS-01_load_error.png"
+  },
+  {
+   "tc": "BR-37/US-101 TC-03b",
+   "status": "Pass",
+   "expected": "(201 ขอ) รูปโหลดไม่ได้ ต้องมี fallback ไม่มีรูปแตก และไม่มี CSP error",
+   "actual": "id1 {\"img\":false,\"broken\":false,\"ph\":false,\"name\":\"ข้าวกะเพราหมูสับไข่ดาว\"}; CSP errors=[]; console errors อื่น=[\"Failed to load resource: the server responded with a status of 404 (Not Found)\"]",
+   "ev": "us101_r05_TC-03b_image_fallback.png"
+  },
+  {
+   "tc": "BR-37/US-101 RT-SQLI06",
+   "status": "Pass",
+   "expected": "(ตรวจซ้ำ SQLI-06) เมื่อ API คืน error ที่มีชื่อคอลัมน์ หน้าจอต้องแสดงข้อความทั่วไป ไม่มีชื่อคอลัมน์/รหัส error ดิบ",
+   "actual": "ข้อความบนจอ=\"⚠️ ไม่สามารถโหลดเมนูได้ในขณะนี้ กรุณาลองใหม่อีกครั้งลองใหม่\"; คำต้องห้ามที่พบ=[]; console.error=[\"Failed to load resource: the server responded with a status of 400 (Bad Request)\",\"โหลดเมนูไม่สำเร็จ: HTTP 400 {\\\"code\\\":\\\"42703\\\",\\\"details\\\":null,\\\"hint\\\":null,\\\"message\\\":\\\"column menu_items.nosuchcol does not exist\\\"}\"]",
+   "ev": "us101_r05_RT-SQLI06_generic_error.png"
+  },
+  {
+   "tc": "BR-37/UC02-M1",
+   "status": "Pass",
+   "expected": "UC02-M1 ไม่กรอกแล้วกดเข้าสู่ระบบ ไม่ล็อกอิน",
+   "actual": "",
+   "ev": ""
+  },
+  {
+   "tc": "BR-37/UC02-M2",
+   "status": "Pass",
+   "expected": "UC02-M2 รหัสผิด ข้อความทั่วไป",
+   "actual": "อีเมลหรือรหัสผ่านไม่ถูกต้อง",
+   "ev": ""
+  },
+  {
+   "tc": "BR-37/UC02-07/UC03-03",
+   "status": "Pass",
+   "expected": "UC02-07/UC03-03 ไม่ล็อกอินกดยืนยัน → ให้ล็อกอิน",
+   "actual": "กรุณาเข้าสู่ระบบก่อนยืนยันคำสั่งซื้อ",
+   "ev": ""
+  },
+  {
+   "tc": "BR-37/UC02-01",
+   "status": "Pass",
+   "expected": "UC02-01 หน้าปกติ (ไม่มี error ใน URL) ไม่แสดงข้อความ Google ไม่สำเร็จ",
+   "actual": "กรุณาเข้าสู่ระบบก่อนยืนยันคำสั่งซื้อ",
+   "ev": ""
+  },
+  {
+   "tc": "BR-37/UC02-03/UC04",
+   "status": "Pass",
+   "expected": "UC02-03/UC04 ล็อกอิน A แสดงชื่อ/อีเมล/avatar/ปุ่มออก (1280)",
+   "actual": "Mock User A | uc02.user.a@example.com | avatar M 40x40",
+   "ev": ""
+  },
+  {
+   "tc": "BR-37/UC02-04",
+   "status": "Pass",
+   "expected": "UC02-04 URL ไม่มี token",
+   "actual": "https://vibecode-office-food.vercel.app/",
+   "ev": ""
+  },
+  {
+   "tc": "BR-37/UC02-11",
+   "status": "Pass",
+   "expected": "UC02-11 refresh ยังล็อกอิน",
+   "actual": "",
+   "ev": ""
+  },
+  {
+   "tc": "BR-37/UC02-08/UC04-23",
+   "status": "Pass",
+   "expected": "UC02-08/UC04-23 logout: ไม่มี sb-* ชื่อหายจาก header",
+   "actual": "",
+   "ev": ""
+  },
+  {
+   "tc": "BR-37/UC02-09",
+   "status": "Pass",
+   "expected": "UC02-09 Back+Refresh หลัง logout ยังไม่ล็อกอิน",
+   "actual": "https://vibecode-office-food.vercel.app/",
+   "ev": ""
+  },
+  {
+   "tc": "BR-37/UC04-28/29",
+   "status": "Pass",
+   "expected": "UC04-28/29 360px ยุบ→แตะเปิด→Esc ปิด→ออกจากระบบ",
+   "actual": "avatar=M exp false→true→esc false out=true",
+   "ev": ""
+  },
+  {
+   "tc": "BR-37/UC04-28/29",
+   "status": "Pass",
+   "expected": "UC04-28/29 640px ยุบ→แตะเปิด→Esc ปิด→ออกจากระบบ",
+   "actual": "avatar=M exp false→true→esc false out=true",
+   "ev": ""
+  },
+  {
+   "tc": "BR-37/UC02-AB",
+   "status": "Pass",
+   "expected": "UC02-AB A อ่าน profile B ไม่ได้ / anon 401",
+   "actual": "A→B rows=0; anon=401",
+   "ev": ""
+  },
+  {
+   "tc": "BR-37/UC03-07",
+   "status": "Pass",
+   "expected": "UC03-07 ประวัติ A (2 บิลเดิม) เรียงใหม่→เก่า รูปแบบเงิน",
+   "actual": "[{\"id\":\"f10caf72-510c-4afd-9fb5-a28f09e2dfa4\",\"t\":\"2,501.00 บาท\"},{\"id\":\"065b0006-ba7a-4f86-a44f-77243d8a7675\",\"t\":\"155.50 บาท\"}]",
+   "ev": ""
+  },
+  {
+   "tc": "BR-37/UC03-08",
+   "status": "Pass",
+   "expected": "UC03-08 รายละเอียดบิล 155.50",
+   "actual": "155.50 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "BR-37/UC03-10",
+   "status": "Pass",
+   "expected": "UC03-10 A เปิดบิล B → ไม่พบ (360px ไม่ล้น)",
+   "actual": "ไม่พบคำสั่งซื้อนี้ กลับไปรายการประวัติ",
+   "ev": ""
+  },
+  {
+   "tc": "BR-37/UC03-11/12",
+   "status": "Pass",
+   "expected": "UC03-11/12 REST: A อ่านบิล/รายการของ B=[], anon 401 (อ่านอย่างเดียว)",
+   "actual": "A→B order=0 items=0; anon=401",
+   "ev": ""
+  }
+ ]
+}
