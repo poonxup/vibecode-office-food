@@ -1,6 +1,6 @@
-# Data Model — Office Food Ordering (US-101 + UC02 + UC03)
+# Data Model — Office Food Ordering (US-101 + UC02 + UC03 + UC04)
 
-- เวอร์ชันเอกสาร: 1.2 (App v1.2.0, UC03) | ผู้จัดทำ: 202 Dev | วันที่: 2026-11-30
+- เวอร์ชันเอกสาร: 1.3 (App v1.3.0, UC04) | ผู้จัดทำ: 202 Dev | วันที่: 2026-11-30
 - Supabase project: `vibecode-office-food` (ref `yhcjsgbffgabsmsybnle`, region ap-southeast-1) | schema: `public` + `auth` (ผู้ใช้)
 - ไฟล์ SQL: `db/001_us101_menu_schema.sql` (โครงสร้างเมนู), `db/002_us101_seed_sample.sql` (ข้อมูลตัวอย่าง), `db/003`–`db/004` (สิทธิ์/RLS เมนู), `db/005_uc02_profiles.sql` (โปรไฟล์ผู้ใช้ UC02), `db/006_uc03_orders.sql` (คำสั่งซื้อ UC03)
 
@@ -211,3 +211,15 @@ select 1, id from public.categories where code = 'rice';
 **สิทธิ์และ RLS:** RLS เปิดทั้งสองตาราง; `authenticated` มีเฉพาะ `SELECT` — `orders` เห็นแถวที่ `user_id = auth.uid()`, `order_items` เห็นเฉพาะรายการของบิลที่เป็นของตน; `anon` ไม่มีสิทธิ์ใด ๆ (REVOKE ALL); ไม่มี INSERT/UPDATE/DELETE ตรงให้ client (เขียนผ่าน RPC เท่านั้น)
 
 **เส้นทางหน้าเว็บ (UC03-OD4):** `#history` = ประวัติ, `#order/<uuid>` = รายละเอียดบิล (ต้องล็อกอิน; บิลที่ไม่ใช่ของตนจะได้ผลเหมือนไม่มีบิล)
+
+## 11. UC04 — แสดงข้อมูลผู้ใช้ที่มุมขวาบน (v1.3.0)
+
+**ไม่เปลี่ยน schema** และไม่มีตาราง/คอลัมน์/สิทธิ์ใหม่
+
+หน้าเว็บอ่านข้อมูลที่แสดงใน header ดังนี้ (คำตัดสินของ 201 วันที่ 2026-11-30):
+- ชื่อจาก `auth.user.user_metadata` ก่อน: `given_name` + `family_name` เมื่อมีทั้งคู่ (หลัง trim; ช่องว่างอย่างเดียวถือว่าไม่มี), ไม่เช่นนั้น `full_name`, ไม่เช่นนั้น `name`; ถ้ามีแค่ given หรือ family และไม่มี `full_name` (และไม่มี `name`) ให้แสดงเฉพาะค่าที่มี
+- ถ้า metadata ไม่มีชื่อเลย จึงอ่าน `profiles.display_name` ของตนเอง (SELECT ตาม RLS แถว `id = auth.uid()`) เป็นทางสำรอง — ถ้า metadata กับ profiles ไม่ตรงกัน ให้ใช้ metadata
+- ถ้ายังไม่มีชื่อ แสดงอีเมลอย่างเดียว (บรรทัดเดียว) ห้ามแสดง `undefined`/`null`
+- อีเมลจาก `auth.user.email` เท่านั้น ไม่ดึงจากช่องกรอกของ client
+- Avatar เป็นตัวอักษรแรกของชื่อที่แสดง (หลัง trim, ตัวพิมพ์ใหญ่) หรือตัวอักษรแรกของอีเมลถ้าไม่มีชื่อ — เป็นวงกลม CSS ไม่ใช้รูปจาก Google และไม่ผ่อน CSP
+- ไม่บันทึก PII เพิ่มในฐานข้อมูล, log, หรือ localStorage นอกเหนือเซสชันที่ supabase-js เก็บอยู่แล้ว

@@ -2,6 +2,7 @@
 // ใช้ supabase-js แบบ vendor (PKCE, flowType 'pkce') ไม่มี secret ฝั่ง client
 import { createClient } from "./vendor/supabase.js";
 import { SUPABASE_URL, SUPABASE_KEY, AUTH_PROVIDERS, AUTH_REDIRECT_URL } from "./config.js";
+import { resolveDisplayName } from "./header.js";
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: {
@@ -21,10 +22,24 @@ const MSG_SIGNOUT_FAILED = "ออกจากระบบไม่สำเร�
 
 export { AUTH_PROVIDERS };
 
-export function displayNameOf(user) {
-  if (!user) return "";
-  const meta = user.user_metadata || {};
-  return meta.full_name || meta.name || meta.display_name || user.email || "";
+export function displayNameOf(user, profile) {
+  const view = resolveDisplayName(user, profile);
+  return view.name || view.email || "";
+}
+
+/** อ่าน display_name ของตนเองจาก profiles (RLS own-row) — ไม่เขียน และไม่เก็บลง localStorage */
+export async function fetchOwnProfile(userId) {
+  if (!userId) return null;
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("display_name")
+    .eq("id", userId)
+    .maybeSingle();
+  if (error) {
+    console.error("อ่านโปรไฟล์ไม่สำเร็จ:", error.message);
+    return null;
+  }
+  return data;
 }
 
 export async function getSession() {

@@ -1,7 +1,7 @@
 # Office Food Ordering
 
 Web App สั่งอาหารในออฟฟิศ: แสดงเมนู + ราคา (บาท) ให้เลือก และแสดงสรุปรายการที่สั่ง
-เวอร์ชัน **1.2.0** — UC03 ยืนยันสั่งซื้อ + ประวัติการสั่งซื้อ; UC02 เข้าสู่ระบบ (Email+Password และ Google OAuth) และ US-101 ยังใช้ได้เช่นเดิม
+เวอร์ชัน **1.3.0** — UC04 แสดงชื่อ/อีเมล/avatar ของผู้ใช้ที่มุมขวาบน; UC03 ยืนยันสั่งซื้อ + ประวัติการสั่งซื้อ; UC02 เข้าสู่ระบบ (Email+Password และ Google OAuth) และ US-101 ยังใช้ได้เช่นเดิม
 
 - Hosting: Vercel (static site, ไม่มี build) — project `vibecode-office-food`, team rattakorn-1187
 - Database: Supabase project `vibecode-office-food` (ref `yhcjsgbffgabsmsybnle`, ap-southeast-1), schema `public`
@@ -10,13 +10,14 @@ Web App สั่งอาหารในออฟฟิศ: แสดงเม�
 
 ```
 index.html            หน้าเว็บหลัก (มีแถบเข้าสู่ระบบ, ปุ่มยืนยันสั่งซื้อแบบกันสถานะล็อกอิน)
-styles.css            สไตล์ (responsive มือถือ ≥360px / เดสก์ท็อป)
+styles.css            สไตล์ (responsive มือถือ ≥360px / เดสก์ท็อป; UC04 ย่อ header ที่ ≤640px)
 js/config.js          ชื่อแอป, เวอร์ชัน, Supabase URL + publishable key, AUTH_PROVIDERS
-js/auth.js            ล็อกอิน OAuth/PKCE + Email+Password, ออกจากระบบ, ตัวช่วย requireAuth สำหรับ UC03
+js/auth.js            ล็อกอิน OAuth/PKCE + Email+Password, ออกจากระบบ, ตัวช่วย requireAuth สำหรับ UC03, อ่าน profiles.display_name ของตนเอง
+js/header.js          UC04: จัดชื่อที่แสดง / ตัวอักษร avatar / ตัวช่วย textContent ของกลุ่มผู้ใช้มุมขวาบน
 js/vendor/            supabase-js 2.119.2 แบบไฟล์เดียว (CSP script-src 'self')
 js/orders.js          UC03: เรียก RPC place_order, อ่านประวัติ/รายละเอียดบิล (RLS), จัดรูปแบบวันเวลา Asia/Bangkok, แปลง error เป็นข้อความไทย
 js/cart.js            logic ตะกร้า (pure functions, ทดสอบด้วย Node ได้)
-js/app.js             โหลดเมนูจาก Supabase REST, แสดงผล, ข้อความ error ภาษาไทย, UI ล็อกอิน
+js/app.js             โหลดเมนูจาก Supabase REST, แสดงผล, ข้อความ error ภาษาไทย, UI ล็อกอินและกลุ่มผู้ใช้ UC04
 db/001_*.sql          โครงสร้างตารางเมนู + RLS + comment
 db/002_*.sql          ข้อมูลตัวอย่าง (categories apply แล้ว, menu_items ไม่ apply)
 db/003_*.sql          ถอนสิทธิ์เขียนจาก anon/authenticated (เหลือ SELECT) — v1.0.2
@@ -68,7 +69,7 @@ Deploy อัตโนมัติจาก GitHub: push เข้า branch `ma
 
 - ดูเมนูและใช้สรุปรายการได้โดยไม่ต้องล็อกอิน (พฤติกรรม US-101 เหมือนเดิม)
 - ปุ่ม "เข้าสู่ระบบด้วย Google" ใช้ OAuth 2.0 + PKCE โดย `redirectTo` คงที่ที่ `https://vibecode-office-food.vercel.app` (`AUTH_REDIRECT_URL` ใน `js/config.js`)
-- หลังล็อกอินแสดงชื่อ/อีเมลและปุ่มออกจากระบบ; ออกจากระบบแล้วเซสชันถูกยกเลิกจริง
+- หลังล็อกอินแสดงชื่อ/อีเมลและปุ่มออกจากระบบที่มุมขวาบน (UC04); ออกจากระบบแล้วเซสชันถูกยกเลิกจริงและข้อมูลใน header หายทันที
 - ปุ่ม "ยืนยันสั่งซื้อ" และ "ประวัติการสั่งซื้อ" ต้องล็อกอินก่อน; ยืนยันแล้วบันทึกออเดอร์ผ่าน RPC และดูประวัติได้ตาม UC03
 - บัญชีทดสอบ: ดู `Design/data/UC02_mock_accounts_v1.0.md` (รหัสผ่านไม่อยู่ใน repo)
 - ความเสี่ยงที่ยอมรับ OBS-UC02-01: ดู `Design/Security/UC02_accepted_risks.md`
@@ -85,6 +86,13 @@ Deploy อัตโนมัติจาก GitHub: push เข้า branch `ma
 ## ฐานข้อมูล
 
 ดูรายละเอียดใน `Design/Data_Model.md` — แก้/เพิ่มเมนูที่ตาราง `menu_items` ผ่าน Supabase Dashboard ได้ทันที ไม่ต้อง Deploy ใหม่
+
+## แสดงข้อมูลผู้ใช้ (UC04, v1.3.0)
+- มุมขวาบน: ยังไม่ล็อกอินมีแค่ปุ่ม "เข้าสู่ระบบ" (กดแล้วเปิดแผง Google + อีเมล/รหัสผ่าน)
+- หลังล็อกอิน: avatar วงกลมตัวอักษรแรก, ชื่อบรรทัดบน, อีเมลบรรทัดล่าง, ปุ่มออกจากระบบในกลุ่มเดียวกัน
+- ชื่อจาก `user_metadata` (`given_name`+`family_name` เมื่อมีทั้งคู่, ไม่เช่นนั้น `full_name`, ไม่เช่นนั้น `name`) ถ้า metadata ไม่มีชื่อจึงใช้ `profiles.display_name` ของตนเอง; ไม่มีชื่อแสดงอีเมลอย่างเดียว; metadata มีน้ำหนักสูงกว่า profiles; อีเมลจาก `auth.user.email` เท่านั้น
+- จอ `max-width: 640px` ย่อเป็นปุ่ม avatar (กดเปิดแผง, ปิดด้วยกดซ้ำ / Escape / คลิกนอกแผง)
+- แสดงผลด้วย `textContent` ไม่ใช้รูป Google avatar และไม่ผ่อน CSP; ไม่เปลี่ยน schema
 
 ## ยืนยันสั่งซื้อและประวัติ (UC03, v1.2.0)
 - ปุ่ม "ยืนยันสั่งซื้อ" ในสรุปรายการ: ต้องล็อกอิน, ปิดเมื่อตะกร้าว่าง, บันทึกผ่าน RPC `place_order` เท่านั้น (ส่งแค่ `menu_item_id` + `qty`; ราคา/ยอดรวม/เจ้าของบิล DB กำหนดเอง)

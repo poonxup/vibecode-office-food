@@ -1,4 +1,5 @@
 import { APP_NAME, APP_VERSION, APP_STORY, SUPABASE_URL, SUPABASE_KEY, AUTH_PROVIDERS } from "./config.js";
+import { resolveDisplayName, metadataNameOf, setText, HEADER_COLLAPSE_MQ, isCompactHeader } from "./header.js";
 import { createCart, addItem, lineTotal, totals, formatBaht } from "./cart.js";
 import {
   consumeAuthCallback,
@@ -7,11 +8,11 @@ import {
   signInWithGoogle,
   signInWithPassword,
   signOut,
-  displayNameOf,
   isLoggedIn,
   requireAuth,
   authErrorMessage,
   clearAuthStorage,
+  fetchOwnProfile,
   supabase,
 } from "./auth.js";
 import {
@@ -32,6 +33,10 @@ let currentSession = null;
 let authBusy = false;
 let ordering = false;
 let routeSeq = 0;
+let cachedProfile = null;
+let profileFetchSeq = 0;
+let headerDismissBound = false;
+let headerMediaBound = false;
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -128,6 +133,7 @@ function renderSummary() {
 }
 
 function setAuthMessage(text, kind) {
+  if (text) openLoginPanel();
   const box = document.getElementById("auth-msg");
   if (!box) return;
   if (!text) {
@@ -286,14 +292,168 @@ function clearRouteHash() {
   }
 }
 
+function clearProfileCache() {
+  cachedProfile = null;
+  profileFetchSeq += 1;
+}
+
+function closeUserPanel() {
+  const cluster = $("user-cluster");
+  const toggle = $("user-menu-toggle");
+  if (cluster) cluster.classList.remove("is-open");
+  if (toggle) toggle.setAttribute("aria-expanded", "false");
+}
+
+function toggleUserPanel() {
+  const cluster = $("user-cluster");
+  const toggle = $("user-menu-toggle");
+  if (!cluster || !toggle) return;
+  const open = !cluster.classList.contains("is-open");
+  cluster.classList.toggle("is-open", open);
+  toggle.setAttribute("aria-expanded", open ? "true" : "false");
+}
+
+function openLoginPanel() {
+  const panel = $("login-panel");
+  const toggle = $("btn-login-toggle");
+  if (!panel || !toggle) return;
+  panel.hidden = false;
+  toggle.setAttribute("aria-expanded", "true");
+}
+
+function closeLoginPanel() {
+  const panel = $("login-panel");
+  const toggle = $("btn-login-toggle");
+  if (!panel) return;
+  panel.hidden = true;
+  if (toggle) toggle.setAttribute("aria-expanded", "false");
+}
+
+function toggleLoginPanel() {
+  const panel = $("login-panel");
+  if (!panel) return;
+  if (panel.hidden) openLoginPanel();
+  else closeLoginPanel();
+}
+
+function bindHeaderDismiss() {
+  if (headerDismissBound) return;
+  headerDismissBound = true;
+  document.addEventListener("click", (event) => {
+    const cluster = $("user-cluster");
+    if (cluster && cluster.classList.contains("is-open") && !cluster.contains(event.target)) {
+      closeUserPanel();
+    }
+    const panel = $("login-panel");
+    const loginToggle = $("btn-login-toggle");
+    if (
+      panel &&
+      !panel.hidden &&
+      !panel.contains(event.target) &&
+      !(loginToggle && loginToggle.contains(event.target))
+    ) {
+      closeLoginPanel();
+    }
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    closeUserPanel();
+    closeLoginPanel();
+  });
+}
+
+function bindHeaderMedia() {
+  if (headerMediaBound || typeof window === "undefined" || !window.matchMedia) return;
+  headerMediaBound = true;
+  const mq = window.matchMedia(HEADER_COLLAPSE_MQ);
+  const onChange = () => { if (!mq.matches) closeUserPanel(); };
+  if (mq.addEventListener) mq.addEventListener("change", onChange);
+  else if (mq.addListener) mq.addListener(onChange);
+}
+
 function focusLogin() {
+  openLoginPanel();
   const email = document.getElementById("auth-email");
-  if (email) {
-    email.focus();
-    $("auth-bar").scrollIntoView({ behavior: "smooth", block: "start" });
-    return;
-  }
+  if (email) email.focus();
   $("auth-bar").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function renderLoggedInBar(root, view) {
+  root.replaceChildren();
+  const cluster = document.createElement("div");
+  cluster.className = "user-cluster";
+  cluster.id = "user-cluster";
+
+  const avatarWide = document.createElement("span");
+  avatarWide.className = "user-avatar user-avatar-wide";
+  avatarWide.id = "user-avatar-wide";
+  avatarWide.setAttribute("aria-hidden", "true");
+  setText(avatarWide, view.avatarLetter);
+
+  const toggle = document.createElement("button");
+  toggle.type = "button";
+  toggle.className = "user-menu-toggle";
+  toggle.id = "user-menu-toggle";
+  toggle.setAttribute("aria-expanded", "false");
+  toggle.setAttribute("aria-haspopup", "true");
+  toggle.setAttribute("aria-controls", "user-panel");
+  toggle.setAttribute("aria-label", view.name || view.email || "ข้อมูลผู้ใช้");
+  const avatarNarrow = document.createElement("span");
+  avatarNarrow.className = "user-avatar";
+  avatarNarrow.id = "user-avatar-narrow";
+  setText(avatarNarrow, view.avatarLetter);
+  toggle.appendChild(avatarNarrow);
+
+  const panel = document.createElement("div");
+  panel.className = "user-panel";
+  panel.id = "user-panel";
+
+  const meta = document.createElement("div");
+  meta.className = "user-meta";
+  const nameEl = document.createElement("p");
+  nameEl.className = "user-name";
+  nameEl.id = "user-name";
+  if (view.name) setText(nameEl, view.name, true);
+  else { nameEl.hidden = true; setText(nameEl, ""); }
+  const emailEl = document.createElement("p");
+  emailEl.className = "user-email";
+  emailEl.id = "user-email";
+  if (view.email) setText(emailEl, view.email, true);
+  else { emailEl.hidden = true; setText(emailEl, ""); }
+  meta.append(nameEl, emailEl);
+
+  const actions = document.createElement("div");
+  actions.className = "user-actions";
+  const hist = document.createElement("button");
+  hist.type = "button";
+  hist.className = "btn-history";
+  hist.id = "btn-history";
+  hist.textContent = "ประวัติการสั่งซื้อ";
+  const logout = document.createElement("button");
+  logout.type = "button";
+  logout.className = "btn-logout";
+  logout.id = "btn-logout";
+  logout.textContent = "ออกจากระบบ";
+  actions.append(hist, logout);
+  panel.append(meta, actions);
+
+  const msg = document.createElement("p");
+  msg.id = "auth-msg";
+  msg.className = "auth-msg";
+  msg.hidden = true;
+
+  cluster.append(avatarWide, toggle, panel, msg);
+  root.appendChild(cluster);
+
+  hist.addEventListener("click", onHistoryClick);
+  logout.addEventListener("click", onLogoutClick);
+  toggle.addEventListener("click", (event) => {
+    event.stopPropagation();
+    if (!isCompactHeader()) return;
+    toggleUserPanel();
+  });
+  bindHeaderDismiss();
+  bindHeaderMedia();
 }
 
 function renderAuthBar() {
@@ -301,46 +461,54 @@ function renderAuthBar() {
   const loggedIn = isLoggedIn(currentSession);
   const user = currentSession && currentSession.user;
   if (loggedIn && user) {
-    const name = displayNameOf(user);
-    const email = user.email || "";
-    root.innerHTML = `
-      <div class="auth-user">
-        <p class="auth-hello">เข้าสู่ระบบแล้ว</p>
-        <p class="auth-name">${esc(name)}</p>
-        ${email && email !== name ? `<p class="auth-email">${esc(email)}</p>` : ""}
-        <div class="auth-actions">
-          <button type="button" class="btn-history" id="btn-history">ประวัติการสั่งซื้อ</button>
-          <button type="button" class="btn-logout" id="btn-logout">ออกจากระบบ</button>
-        </div>
-        <p id="auth-msg" class="auth-msg" hidden></p>
-      </div>`;
-    $("btn-logout").addEventListener("click", onLogoutClick);
-    $("btn-history").addEventListener("click", onHistoryClick);
+    const fromMeta = metadataNameOf(user);
+    const profile = cachedProfile && cachedProfile.id === user.id && !fromMeta ? cachedProfile : null;
+    const view = resolveDisplayName(user, profile);
+    renderLoggedInBar(root, view);
+    if (!fromMeta) {
+      const seq = ++profileFetchSeq;
+      const uid = user.id;
+      fetchOwnProfile(uid).then((data) => {
+        if (seq !== profileFetchSeq) return;
+        cachedProfile = { id: uid, display_name: data && data.display_name };
+        const next = resolveDisplayName(user, cachedProfile);
+        if (next.name !== view.name) renderAuthBar();
+      });
+    }
     return;
   }
+  clearProfileCache();
   const googleDisabled = !AUTH_PROVIDERS.google;
   root.innerHTML = `
     <div class="auth-guest">
-      <p id="auth-msg" class="auth-msg" hidden></p>
-      <button type="button" class="btn-google${googleDisabled ? " is-disabled" : ""}" id="btn-google" ${googleDisabled ? 'aria-disabled="true"' : ""}>
-        ${GOOGLE_ICON}
-        <span>เข้าสู่ระบบด้วย Google</span>
-      </button>
-      ${googleDisabled ? `<p class="google-note">ยังไม่พร้อมใช้งาน — ใช้ได้เมื่อเจ้าของเปิด Google OAuth</p>` : ""}
-      ${AUTH_PROVIDERS.password ? `
-      <form class="auth-form" id="auth-form" autocomplete="on">
-        <label>อีเมล
-          <input id="auth-email" name="email" type="email" inputmode="email" autocomplete="username" required>
-        </label>
-        <label>รหัสผ่าน
-          <input id="auth-password" name="password" type="password" autocomplete="current-password" required>
-        </label>
-        <button type="submit" class="btn-login" id="btn-login">เข้าสู่ระบบ</button>
-      </form>` : ""}
+      <button type="button" class="btn-login-toggle" id="btn-login-toggle" aria-expanded="false" aria-controls="login-panel">เข้าสู่ระบบ</button>
+      <div class="login-panel" id="login-panel" hidden>
+        <p id="auth-msg" class="auth-msg" hidden></p>
+        <button type="button" class="btn-google${googleDisabled ? " is-disabled" : ""}" id="btn-google" ${googleDisabled ? 'aria-disabled="true"' : ""}>
+          ${GOOGLE_ICON}
+          <span>เข้าสู่ระบบด้วย Google</span>
+        </button>
+        ${googleDisabled ? `<p class="google-note">ยังไม่พร้อมใช้งาน — ใช้ได้เมื่อเจ้าของเปิด Google OAuth</p>` : ""}
+        ${AUTH_PROVIDERS.password ? `
+        <form class="auth-form" id="auth-form" autocomplete="on">
+          <label>อีเมล
+            <input id="auth-email" name="email" type="email" inputmode="email" autocomplete="username" required>
+          </label>
+          <label>รหัสผ่าน
+            <input id="auth-password" name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <button type="submit" class="btn-login" id="btn-login">เข้าสู่ระบบ</button>
+        </form>` : ""}
+      </div>
     </div>`;
+  $("btn-login-toggle").addEventListener("click", (event) => {
+    event.stopPropagation();
+    toggleLoginPanel();
+  });
   $("btn-google").addEventListener("click", onGoogleClick);
   const form = $("auth-form");
   if (form) form.addEventListener("submit", onPasswordSubmit);
+  bindHeaderDismiss();
 }
 
 async function onGoogleClick() {
@@ -406,6 +574,7 @@ async function onLogoutClick() {
     if (error) console.error("ออกจากระบบไม่สำเร็จ:", error.message);
     currentSession = null;
     clearAuthStorage();
+    clearProfileCache();
     renderAuthBar();
     setOrderGuard("");
     setOrderSuccess("");
@@ -415,6 +584,7 @@ async function onLogoutClick() {
   } catch (err) {
     currentSession = null;
     clearAuthStorage();
+    clearProfileCache();
     renderAuthBar();
     console.error("ออกจากระบบไม่สำเร็จ:", err && err.message);
     setAuthMessage(authErrorMessage(err, "signout"));
@@ -525,6 +695,7 @@ async function bootAuth() {
   onAuthChange((_event, session) => {
     const changed = isLoggedIn(currentSession) !== isLoggedIn(session);
     currentSession = session;
+    if (!isLoggedIn(session)) clearProfileCache();
     renderAuthBar();
     if (changed && !isLoggedIn(session)) { setOrderSuccess(""); hideHistory(); clearRouteHash(); }
   });
