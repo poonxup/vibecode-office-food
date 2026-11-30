@@ -1,6 +1,6 @@
 # UC02 — ความเสี่ยงที่ยอมรับ (Accepted Risks) และทางเลือกของเจ้าของ
 
-เจ้าของไฟล์: 202 Vibe Code Agent · อ้างอิง: 203 `UC02_test_results_run1_v1.0.html`, 204 ประเมินและตรวจยืนยัน OBS-UC02-01, 204 `UC02_UC03_active_security_test_v1.0.html` (commit 098afad), 203 `UC02_test_results_run2_v1.0.html` / `UC03_test_results_run1_v1.0.html` (commit 374f10f), 204 `UC04_active_security_test_v1.0.html` (commit 53bec63) · ครอบคลุม UC02, UC03 และ UC04 · เวอร์ชันแอป: 1.2.0 (UC02–UC03) / 1.3.0 (UC04) / 1.3.1 (BUG-UC02-01)
+เจ้าของไฟล์: 202 Vibe Code Agent · อ้างอิง: 203 `UC02_test_results_run1_v1.0.html`, 204 ประเมินและตรวจยืนยัน OBS-UC02-01, 204 `UC02_UC03_active_security_test_v1.0.html` (commit 098afad), 203 `UC02_test_results_run2_v1.0.html` / `UC03_test_results_run1_v1.0.html` (commit 374f10f), 204 `UC04_active_security_test_v1.0.html` (commit 53bec63) · ครอบคลุม UC02, UC03 และ UC04 · เวอร์ชันแอป: 1.2.0 (UC02–UC03) / 1.3.0 (UC04) / 1.3.1 (BUG-UC02-01) / 1.3.2 (BUG-UC02-02)
 
 ## ความเสี่ยงที่ยอมรับ
 
@@ -13,6 +13,9 @@
 | OBS-UC03-01 | เมื่อเรียก RPC ผิดรูปแบบ PostgREST จะตอบ error `PGRST202` ซึ่งเผยชื่อพารามิเตอร์ของ `place_order` (203 UC03 Run 1) | 201 ตัดสินเป็น Accepted risk ระดับ Info และให้รวมไว้กับ F-03 เพราะเป็นพฤติกรรมเริ่มต้นของ PostgREST ไม่เปิดเผยข้อมูลลับหรือข้อมูลข้ามผู้ใช้ ไม่ต้องแก้โค้ด | 201 BA | 2026-11-30 |
 | OBS-UC03-02 | รหัส error ของ RPC เช่น `UC03_ITEM_UNAVAILABLE` ไปขึ้นใน console ของเบราว์เซอร์ แต่บนจอผู้ใช้เห็นเป็นข้อความภาษาไทยทั่วไป (203 UC03 Run 1) | 201 ตัดสินเป็น Accepted risk ระดับ Info เพราะเป็นข้อมูลที่ผู้ใช้คนเดียวกันเห็นได้อยู่แล้วจาก response ไม่ทำให้ข้อมูลรั่วข้ามผู้ใช้ ไม่ต้องแก้โค้ด | 201 BA | 2026-11-30 |
 | OBS-UC04-SEC-01 | CSP ของแอปใช้ `img-src 'self' https: data:` ซึ่งกว้าง (มีมาก่อน UC04 และ UC04 ไม่ได้ผ่อนเพิ่ม) ทำให้โหลดรูปจากโฮสต์ https ใดก็ได้ รวมถึงรูปโปรไฟล์ Google โดยไม่ต้องเปลี่ยน CSP; ส่วน UC04 ใช้ตัวอักษรเป็น avatar เท่านั้น (หลักฐาน 204: `UC04_active_security_test_v1.0.html`, commit 53bec63, https://vibecode-office-food.vercel.app/Design/Security/UC04_active_security_test_v1.0.html) | 201 ตัดสินเป็น Accepted risk ระดับ Info เมื่อ 2026-11-30 เพราะเป็นค่าเดิมที่มีมาก่อน และอยู่นอกขอบเขต UC04 การจำกัด `img-src` เป็นงาน backlog ของเจ้าของ | 201 BA | 2026-11-30 |
+| OBS-UC02-03 | การเปลี่ยน hash ในหน้าเป็น `#error=...` โดยไม่รีโหลดหน้า แอปจะไม่จับ error และไม่แสดงข้อความ (handler อ่าน URL ตอนโหลดหน้าเท่านั้น) | 201 ตัดสินเป็น Accepted risk ระดับ Info เมื่อ 2026-11-30 เพราะ OAuth redirect จริงมีการโหลดหน้าใหม่เสมอ จึงไม่แก้ในรอบนี้ | 201 BA | 2026-11-30 |
+
+หมายเหตุ: 201 บันทึก backlog ด้าน accessibility ว่า `#auth-msg` ยังไม่มี `role=alert` / `aria-live` — อยู่ในคิวของ 201 รอบนี้ยังไม่แก้
 
 ## รายการที่เป็นทางเลือกของเจ้าของ
 

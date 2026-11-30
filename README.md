@@ -1,7 +1,7 @@
 # Office Food Ordering
 
 Web App สั่งอาหารในออฟฟิศ: แสดงเมนู + ราคา (บาท) ให้เลือก และแสดงสรุปรายการที่สั่ง
-เวอร์ชัน **1.3.1** — แก้ BUG-UC02-01 (แสดงข้อความไทยเมื่อ OAuth redirect กลับมาพร้อม error); UC04 แสดงชื่อ/อีเมล/avatar ของผู้ใช้ที่มุมขวาบน; UC03 ยืนยันสั่งซื้อ + ประวัติการสั่งซื้อ; UC02 เข้าสู่ระบบ (Email+Password และ Google OAuth) และ US-101 ยังใช้ได้เช่นเดิม
+เวอร์ชัน **1.3.2** — แก้ BUG-UC02-02 (ล้าง token ที่ปนมากับ error ใน URL) และ BUG-UC02-01 (แสดงข้อความไทยเมื่อ OAuth redirect กลับมาพร้อม error); UC04 แสดงชื่อ/อีเมล/avatar ของผู้ใช้ที่มุมขวาบน; UC03 ยืนยันสั่งซื้อ + ประวัติการสั่งซื้อ; UC02 เข้าสู่ระบบ (Email+Password และ Google OAuth) และ US-101 ยังใช้ได้เช่นเดิม
 
 - Hosting: Vercel (static site, ไม่มี build) — project `vibecode-office-food`, team rattakorn-1187
 - Database: Supabase project `vibecode-office-food` (ref `yhcjsgbffgabsmsybnle`, ap-southeast-1), schema `public`

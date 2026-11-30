@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.3.2 — 2026-11-30 — BUG-UC02-02 ล้าง token ที่ปนมากับ error ใน URL
+- เมื่อ URL มี error ร่วมกับ token ให้ล้างเพิ่ม 7 พารามิเตอร์นี้ทั้งใน query และ hash: `access_token`, `refresh_token`, `expires_in`, `expires_at`, `token_type`, `provider_token`, `provider_refresh_token`
+- ไม่เปลี่ยนพฤติกรรมอื่นของ v1.3.1 (ข้อความไทยทั่วไป, ไม่สะท้อนค่าดิบ, ไม่แลก code, ผู้ใช้ที่ล็อกอินอยู่แล้วไม่แสดงข้อความและไม่สลับเซสชัน) และไม่ลบ hash param ที่ไม่ใช่รายการนี้
+- บันทึก OBS-UC02-03 (Info, 201 ยอมรับ 2026-11-30): การเปลี่ยน hash เป็น `#error=...` ในหน้าโดยไม่รีโหลดยังไม่ถูกจัดการ เพราะ OAuth redirect จริงมีการโหลดหน้าใหม่เสมอ จึงไม่แก้
+- ไฟล์ที่แก้: `js/auth.js`, `js/config.js` (1.3.2), CHANGELOG.md, README.md, `Design/Security/UC02_accepted_risks.md`
+
+
 ## v1.3.1 — 2026-11-30 — BUG-UC02-01 แสดงข้อความเมื่อ OAuth redirect กลับมาพร้อม error
 - เมื่อหน้าเว็บโหลดแล้วมี `error` และ/หรือ `error_description` ใน query หรือ hash (รวมกรณีมีแค่ `error_description`) ให้แสดงข้อความไทยทั่วไปในแถบเข้าสู่ระบบ: "เข้าสู่ระบบด้วย Google ไม่สำเร็จ กรุณาลองใหม่" ด้วย `textContent` เท่านั้น ไม่สะท้อน `error_description` หรือค่าดิบจาก URL ขึ้น DOM
 - ล้าง `error`, `error_description`, `error_code` (และ leftover เช่น `state` / `sb` / `code` ถ้ามี error) ทั้งใน query และ hash ด้วย `history.replaceState` โดยคง path และพารามิเตอร์อื่นไว้

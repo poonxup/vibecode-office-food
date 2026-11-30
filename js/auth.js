@@ -8,7 +8,19 @@ import { resolveDisplayName } from "./header.js";
 export const MSG_OAUTH_REDIRECT_FAILED = "เข้าสู่ระบบด้วย Google ไม่สำเร็จ กรุณาลองใหม่";
 
 const AUTH_ERROR_PARAMS = ["error", "error_description", "error_code", "error_uri"];
-const AUTH_ERROR_LEFTOVER_PARAMS = ["state", "sb", "code"];
+const AUTH_ERROR_LEFTOVER_PARAMS = [
+  "state",
+  "sb",
+  "code",
+  // BUG-UC02-02: token ที่อาจปนมากับ error (ล้างเฉพาะ 7 ชื่อนี้ ไม่ลบ hash param อื่น)
+  "access_token",
+  "refresh_token",
+  "expires_in",
+  "expires_at",
+  "token_type",
+  "provider_token",
+  "provider_refresh_token",
+];
 
 function hashLooksLikeQuery(raw) {
   if (!raw) return false;
