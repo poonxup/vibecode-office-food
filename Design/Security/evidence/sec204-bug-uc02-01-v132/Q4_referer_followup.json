@@ -1,0 +1,73 @@
+{
+  "afterClean": "/",
+  "navReferrer": "",
+  "firstPartyFirstLoad": [
+    {
+      "url": "https://vibecode-office-food.vercel.app/styles.css",
+      "referer": "https://vibecode-office-food.vercel.app/?access_token=qFAKE&refresh_token=fakeRT123&error=access_denied"
+    },
+    {
+      "url": "https://vibecode-office-food.vercel.app/js/app.js",
+      "referer": "https://vibecode-office-food.vercel.app/?access_token=qFAKE&refresh_token=fakeRT123&error=access_denied"
+    }
+  ],
+  "crossWithTok": [],
+  "crossSamples": [
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&display=swap",
+      "referer": "https://vibecode-office-food.vercel.app/",
+      "sameOrigin": false,
+      "cross": true
+    },
+    {
+      "url": "https://yhcjsgbffgabsmsybnle.supabase.co/rest/v1/menu_items?select=id,name,price,category,image_url,is_available,sort_order&is_available=eq.true&order=sort_order.asc,id.asc",
+      "referer": "https://vibecode-office-food.vercel.app/",
+      "sameOrigin": false,
+      "cross": true
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/prompt/v12/-W__XJnvUD7dzB2KYNod.woff2",
+      "referer": "https://fonts.googleapis.com/",
+      "sameOrigin": false,
+      "cross": true
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/prompt/v12/-W_8XJnvUD7dzB2C2_8IaWMu.woff2",
+      "referer": "https://fonts.googleapis.com/",
+      "sameOrigin": false,
+      "cross": true
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/prompt/v12/-W_8XJnvUD7dzB2Cv_4IfWMuQ5Q.woff2",
+      "referer": "https://fonts.googleapis.com/",
+      "sameOrigin": false,
+      "cross": true
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/prompt/v12/-W__XJnvUD7dzB2KdNodVkI.woff2",
+      "referer": "https://fonts.googleapis.com/",
+      "sameOrigin": false,
+      "cross": true
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/prompt/v12/-W_8XJnvUD7dzB2Cv_4IaWMu.woff2",
+      "referer": "https://fonts.googleapis.com/",
+      "sameOrigin": false,
+      "cross": true
+    },
+    {
+      "url": "https://fonts.gstatic.com/s/prompt/v12/-W_8XJnvUD7dzB2C2_8IfWMuQ5Q.woff2",
+      "referer": "https://fonts.googleapis.com/",
+      "sameOrigin": false,
+      "cross": true
+    }
+  ],
+  "postCleanupRequests": [
+    {
+      "url": "https://vibecode-office-food.vercel.app/styles.css",
+      "referer": "",
+      "sameOrigin": true,
+      "cross": false
+    }
+  ]
+}

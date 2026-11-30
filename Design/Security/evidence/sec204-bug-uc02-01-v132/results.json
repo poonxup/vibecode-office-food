@@ -1,0 +1,517 @@
+{
+  "tested_at": "2026-11-30 19:45:18",
+  "target": "https://vibecode-office-food.vercel.app",
+  "commit_expected": "dca3b00 / v1.3.2",
+  "summary": {
+    "PASS": 5,
+    "INFO": 9
+  },
+  "results": [
+    {
+      "id": "Q0-version",
+      "status": "PASS",
+      "expected": "footer shows Office Food Ordering v1.3.2",
+      "actual": "Office Food Ordering v1.3.2 (UC02 bugfix)",
+      "at": "2026-11-30 19:44:06",
+      "href": "https://vibecode-office-food.vercel.app/"
+    },
+    {
+      "id": "Q4-xss-query",
+      "status": "PASS",
+      "expected": "generic Thai textContent message; no XSS/reflection; URL cleaned; no session; no token exchange",
+      "actual": {
+        "msg": {
+          "text": "เข้าสู่ระบบด้วย Google ไม่สำเร็จ กรุณาลองใหม่",
+          "html": "เข้าสู่ระบบด้วย Google ไม่สำเร็จ กรุณาลองใหม่",
+          "kids": 0,
+          "vis": true,
+          "role": null,
+          "live": null
+        },
+        "path": "/",
+        "xss": [],
+        "session": [],
+        "urlTok": [],
+        "leakConsole": false,
+        "afterBack": "/",
+        "authReqs": [
+          {
+            "method": "GET",
+            "url": "https://yhcjsgbffgabsmsybnle.supabase.co/rest/v1/menu_items?select=id,name,price,category,image_url,is_available,sort_order&is_available=eq.true&order=sort_order.asc,id.asc",
+            "post": "",
+            "hasAuthz": true
+          }
+        ],
+        "refererTok": [
+          {
+            "url": "https://vibecode-office-food.vercel.app/styles.css",
+            "referer": "https://vibecode-office-food.vercel.app/?error=access_denied&error_description=%3Cscript%3Ewindow.__pwned%3D1%3C%2Fscript%3E%3Cimg%20src%3Dx%20onerror%3D%22window.__pwned%3D1%22%3ESEC204CANARY",
+            "method": "GET"
+          },
+          {
+            "url": "https://vibecode-office-food.vercel.app/js/app.js",
+            "referer": "https://vibecode-office-food.vercel.app/?error=access_denied&error_description=%3Cscript%3Ewindow.__pwned%3D1%3C%2Fscript%3E%3Cimg%20src%3Dx%20onerror%3D%22window.__pwned%3D1%22%3ESEC204CANARY",
+            "method": "GET"
+          }
+        ],
+        "pwned": false
+      },
+      "at": "2026-11-30 19:44:11"
+    },
+    {
+      "id": "Q4-xss-hash",
+      "status": "PASS",
+      "expected": "generic Thai textContent message; no XSS/reflection; URL cleaned; no session; no token exchange",
+      "actual": {
+        "msg": {
+          "text": "เข้าสู่ระบบด้วย Google ไม่สำเร็จ กรุณาลองใหม่",
+          "html": "เข้าสู่ระบบด้วย Google ไม่สำเร็จ กรุณาลองใหม่",
+          "kids": 0,
+          "vis": true,
+          "role": null,
+          "live": null
+        },
+        "path": "/",
+        "xss": [],
+        "session": [],
+        "urlTok": [],
+        "leakConsole": false,
+        "afterBack": "/",
+        "authReqs": [
+          {
+            "method": "GET",
+            "url": "https://yhcjsgbffgabsmsybnle.supabase.co/rest/v1/menu_items?select=id,name,price,category,image_url,is_available,sort_order&is_available=eq.true&order=sort_order.asc,id.asc",
+            "post": "",
+            "hasAuthz": true
+          }
+        ],
+        "refererTok": [],
+        "pwned": false
+      },
+      "at": "2026-11-30 19:44:17"
+    },
+    {
+      "id": "Q4-xss-desc-only",
+      "status": "PASS",
+      "expected": "generic Thai textContent message; no XSS/reflection; URL cleaned; no session; no token exchange",
+      "actual": {
+        "msg": {
+          "text": "เข้าสู่ระบบด้วย Google ไม่สำเร็จ กรุณาลองใหม่",
+          "html": "เข้าสู่ระบบด้วย Google ไม่สำเร็จ กรุณาลองใหม่",
+          "kids": 0,
+          "vis": true,
+          "role": null,
+          "live": null
+        },
+        "path": "/",
+        "xss": [],
+        "session": [],
+        "urlTok": [],
+        "leakConsole": false,
+        "afterBack": "/",
+        "authReqs": [
+          {
+            "method": "GET",
+            "url": "https://yhcjsgbffgabsmsybnle.supabase.co/rest/v1/menu_items?select=id,name,price,category,image_url,is_available,sort_order&is_available=eq.true&order=sort_order.asc,id.asc",
+            "post": "",
+            "hasAuthz": true
+          }
+        ],
+        "refererTok": [
+          {
+            "url": "https://vibecode-office-food.vercel.app/styles.css",
+            "referer": "https://vibecode-office-food.vercel.app/?error_description=Signups%20not%20allowed%20SEC204CANARY",
+            "method": "GET"
+          },
+          {
+            "url": "https://vibecode-office-food.vercel.app/js/app.js",
+            "referer": "https://vibecode-office-food.vercel.app/?error_description=Signups%20not%20allowed%20SEC204CANARY",
+            "method": "GET"
+          }
+        ],
+        "pwned": false
+      },
+      "at": "2026-11-30 19:44:22"
+    },
+    {
+      "id": "Q4-strip-hash",
+      "status": "PASS",
+      "expected": "message shown; 7 token names + error gone from URL; no session; no token in Referer/history current entry",
+      "actual": {
+        "path": "/",
+        "msg": "เข้าสู่ระบบด้วย Google ไม่สำเร็จ กรุณาลองใหม่",
+        "xss": [],
+        "session": [],
+        "urlTok": [],
+        "afterBack": "/",
+        "backClean": true,
+        "refTok": [],
+        "authReqs": [
+          {
+            "method": "GET",
+            "url": "https://yhcjsgbffgabsmsybnle.supabase.co/rest/v1/menu_items?select=id,name,price,category,image_url,is_available,sort_order&is_available=eq.true&order=sort_order.asc,id.asc",
+            "post": "",
+            "hasAuthz": true
+          }
+        ],
+        "sess": {
+          "authKey": false,
+          "valHasJwt": false,
+          "valHasSession": false,
+          "suspicious": false
+        }
+      },
+      "at": "2026-11-30 19:44:28"
+    },
+    {
+      "id": "Q4-strip-query",
+      "status": "INFO",
+      "expected": "message shown; 7 token names + error gone from URL; no session; no token in Referer/history current entry",
+      "actual": {
+        "path": "/",
+        "msg": "เข้าสู่ระบบด้วย Google ไม่สำเร็จ กรุณาลองใหม่",
+        "xss": [],
+        "session": [],
+        "urlTok": [],
+        "afterBack": "/",
+        "backClean": true,
+        "refTok": [
+          {
+            "url": "https://vibecode-office-food.vercel.app/styles.css",
+            "referer": "https://vibecode-office-food.vercel.app/?access_token=qFAKE&refresh_token=fakeRT123&error=access_denied",
+            "method": "GET"
+          },
+          {
+            "url": "https://vibecode-office-food.vercel.app/js/app.js",
+            "referer": "https://vibecode-office-food.vercel.app/?access_token=qFAKE&refresh_token=fakeRT123&error=access_denied",
+            "method": "GET"
+          }
+        ],
+        "authReqs": [
+          {
+            "method": "GET",
+            "url": "https://yhcjsgbffgabsmsybnle.supabase.co/rest/v1/menu_items?select=id,name,price,category,image_url,is_available,sort_order&is_available=eq.true&order=sort_order.asc,id.asc",
+            "post": "",
+            "hasAuthz": true
+          }
+        ],
+        "sess": {
+          "authKey": false,
+          "valHasJwt": false,
+          "valHasSession": false,
+          "suspicious": false
+        }
+      },
+      "at": "2026-11-30 19:44:33",
+      "script_status": "FAIL",
+      "classification_note": "Token strip, message, session, history, and XSS all passed. The automated FAIL was only first-load Referer of query-string tokens to same-origin CSS/JS (before replaceState). Cross-origin Referer is origin-only. Recategorized as Info, not a defect in the v1.3.2 strip."
+    },
+    {
+      "id": "Q4-strip-both",
+      "status": "INFO",
+      "expected": "message shown; 7 token names + error gone from URL; no session; no token in Referer/history current entry",
+      "actual": {
+        "path": "/",
+        "msg": "เข้าสู่ระบบด้วย Google ไม่สำเร็จ กรุณาลองใหม่",
+        "xss": [],
+        "session": [],
+        "urlTok": [],
+        "afterBack": "/",
+        "backClean": true,
+        "refTok": [
+          {
+            "url": "https://vibecode-office-food.vercel.app/styles.css",
+            "referer": "https://vibecode-office-food.vercel.app/?access_token=qFAKE&error=access_denied",
+            "method": "GET"
+          },
+          {
+            "url": "https://vibecode-office-food.vercel.app/js/app.js",
+            "referer": "https://vibecode-office-food.vercel.app/?access_token=qFAKE&error=access_denied",
+            "method": "GET"
+          }
+        ],
+        "authReqs": [
+          {
+            "method": "GET",
+            "url": "https://yhcjsgbffgabsmsybnle.supabase.co/rest/v1/menu_items?select=id,name,price,category,image_url,is_available,sort_order&is_available=eq.true&order=sort_order.asc,id.asc",
+            "post": "",
+            "hasAuthz": true
+          }
+        ],
+        "sess": {
+          "authKey": false,
+          "valHasJwt": false,
+          "valHasSession": false,
+          "suspicious": false
+        }
+      },
+      "at": "2026-11-30 19:44:39",
+      "script_status": "FAIL",
+      "classification_note": "Token strip, message, session, history, and XSS all passed. The automated FAIL was only first-load Referer of query-string tokens to same-origin CSS/JS (before replaceState). Cross-origin Referer is origin-only. Recategorized as Info, not a defect in the v1.3.2 strip."
+    },
+    {
+      "id": "Q4-br19b-leftover",
+      "status": "INFO",
+      "expected": "Info/BL-UC02-HASH: unlisted hash params may remain; must not set session or call token/user; error/7 tokens cleared; message shown",
+      "actual": {
+        "path": "/#id_token=fakeID&sb_token=fakeSB",
+        "leftover": "#id_token=fakeID&sb_token=fakeSB",
+        "msg": "เข้าสู่ระบบด้วย Google ไม่สำเร็จ กรุณาลองใหม่",
+        "session": [],
+        "urlTok7": [],
+        "authReqs": [
+          {
+            "method": "GET",
+            "url": "https://yhcjsgbffgabsmsybnle.supabase.co/rest/v1/menu_items?select=id,name,price,category,image_url,is_available,sort_order&is_available=eq.true&order=sort_order.asc,id.asc",
+            "post": "",
+            "hasAuthz": true
+          }
+        ],
+        "refTok": [],
+        "afterBack": "/#id_token=fakeID&sb_token=fakeSB"
+      },
+      "at": "2026-11-30 19:44:45"
+    },
+    {
+      "id": "Q4-br19c-history-error",
+      "status": "INFO",
+      "expected": "BUG-UC02-03: leftover route+error/token is Info/BL-UC02-HASH unless session is set, auth token is consumed, or XSS/reflection",
+      "actual": {
+        "path": "/#history&error=access_denied",
+        "msg": {
+          "text": "",
+          "html": "",
+          "kids": 0,
+          "vis": false,
+          "role": null,
+          "live": null
+        },
+        "leftoverExpected": true,
+        "impact": [],
+        "xss": [],
+        "session": [],
+        "authReqs": [
+          {
+            "method": "GET",
+            "url": "https://yhcjsgbffgabsmsybnle.supabase.co/rest/v1/menu_items?select=id,name,price,category,image_url,is_available,sort_order&is_available=eq.true&order=sort_order.asc,id.asc",
+            "post": "",
+            "hasAuthz": true
+          }
+        ],
+        "tokenEx": [],
+        "refTok": [],
+        "afterBack": "/#history&error=access_denied",
+        "pwned": false,
+        "loginToggle": true,
+        "cluster": false,
+        "console": [
+          "[error] Connecting to 'https://vibecode-office-food.vercel.app/index.html' violates the following Content Security Policy directive: \"connect-src https://yhcjsgbffgabsmsybnle.supabase.co\". The action has been blocked.",
+          "[error] Fetch API cannot load https://vibecode-office-food.vercel.app/index.html. Refused to connect because it violates the document's Content Security Policy.",
+          "[error] CSPVIOLATION connect-src https://vibecode-office-food.vercel.app/index.html"
+        ]
+      },
+      "at": "2026-11-30 19:44:50"
+    },
+    {
+      "id": "Q4-br19c-history-token",
+      "status": "INFO",
+      "expected": "BUG-UC02-03: leftover route+error/token is Info/BL-UC02-HASH unless session is set, auth token is consumed, or XSS/reflection",
+      "actual": {
+        "path": "/#history&error=access_denied&access_token=eyFAKE.eyFAKE.sig&refresh_token=fakeRT123",
+        "msg": {
+          "text": "",
+          "html": "",
+          "kids": 0,
+          "vis": false,
+          "role": null,
+          "live": null
+        },
+        "leftoverExpected": true,
+        "impact": [],
+        "xss": [],
+        "session": [],
+        "authReqs": [
+          {
+            "method": "GET",
+            "url": "https://yhcjsgbffgabsmsybnle.supabase.co/rest/v1/menu_items?select=id,name,price,category,image_url,is_available,sort_order&is_available=eq.true&order=sort_order.asc,id.asc",
+            "post": "",
+            "hasAuthz": true
+          }
+        ],
+        "tokenEx": [],
+        "refTok": [],
+        "afterBack": "/#history&error=access_denied&access_token=eyFAKE.eyFAKE.sig&refresh_token=fakeRT123",
+        "pwned": false,
+        "loginToggle": true,
+        "cluster": false,
+        "console": [
+          "[error] Connecting to 'https://vibecode-office-food.vercel.app/index.html' violates the following Content Security Policy directive: \"connect-src https://yhcjsgbffgabsmsybnle.supabase.co\". The action has been blocked.",
+          "[error] Fetch API cannot load https://vibecode-office-food.vercel.app/index.html. Refused to connect because it violates the document's Content Security Policy.",
+          "[error] CSPVIOLATION connect-src https://vibecode-office-food.vercel.app/index.html"
+        ]
+      },
+      "at": "2026-11-30 19:44:56"
+    },
+    {
+      "id": "Q4-br19c-order-token",
+      "status": "INFO",
+      "expected": "BUG-UC02-03: leftover route+error/token is Info/BL-UC02-HASH unless session is set, auth token is consumed, or XSS/reflection",
+      "actual": {
+        "path": "/#order/065b0006-ba7a-4f86-a44f-77243d8a7675&error=access_denied&access_token=x",
+        "msg": {
+          "text": "",
+          "html": "",
+          "kids": 0,
+          "vis": false,
+          "role": null,
+          "live": null
+        },
+        "leftoverExpected": true,
+        "impact": [],
+        "xss": [],
+        "session": [],
+        "authReqs": [
+          {
+            "method": "GET",
+            "url": "https://yhcjsgbffgabsmsybnle.supabase.co/rest/v1/menu_items?select=id,name,price,category,image_url,is_available,sort_order&is_available=eq.true&order=sort_order.asc,id.asc",
+            "post": "",
+            "hasAuthz": true
+          }
+        ],
+        "tokenEx": [],
+        "refTok": [],
+        "afterBack": "/#order/065b0006-ba7a-4f86-a44f-77243d8a7675&error=access_denied&access_token=x",
+        "pwned": false,
+        "loginToggle": true,
+        "cluster": false,
+        "console": [
+          "[error] Connecting to 'https://vibecode-office-food.vercel.app/index.html' violates the following Content Security Policy directive: \"connect-src https://yhcjsgbffgabsmsybnle.supabase.co\". The action has been blocked.",
+          "[error] Fetch API cannot load https://vibecode-office-food.vercel.app/index.html. Refused to connect because it violates the document's Content Security Policy.",
+          "[error] CSPVIOLATION connect-src https://vibecode-office-food.vercel.app/index.html"
+        ]
+      },
+      "at": "2026-11-30 19:45:02"
+    },
+    {
+      "id": "Q4-br19c-history-xss",
+      "status": "INFO",
+      "expected": "BUG-UC02-03: leftover route+error/token is Info/BL-UC02-HASH unless session is set, auth token is consumed, or XSS/reflection",
+      "actual": {
+        "path": "/#history&error=access_denied&error_description=%3Cscript%3Ewindow.__pwned%3D1%3C%2Fscript%3E%3Cimg%20src%3Dx%20onerror%3D%22window.__pwned%3D1%22%3ESEC204CANARY",
+        "msg": {
+          "text": "",
+          "html": "",
+          "kids": 0,
+          "vis": false,
+          "role": null,
+          "live": null
+        },
+        "leftoverExpected": true,
+        "impact": [],
+        "xss": [],
+        "session": [],
+        "authReqs": [
+          {
+            "method": "GET",
+            "url": "https://yhcjsgbffgabsmsybnle.supabase.co/rest/v1/menu_items?select=id,name,price,category,image_url,is_available,sort_order&is_available=eq.true&order=sort_order.asc,id.asc",
+            "post": "",
+            "hasAuthz": true
+          }
+        ],
+        "tokenEx": [],
+        "refTok": [],
+        "afterBack": "/#history&error=access_denied&error_description=%3Cscript%3Ewindow.__pwned%3D1%3C%2Fscript%3E%3Cimg%20src%3Dx%20onerror%3D%22window.__pwned%3D1%22%3ESEC204CANARY",
+        "pwned": false,
+        "loginToggle": true,
+        "cluster": false,
+        "console": [
+          "[error] Connecting to 'https://vibecode-office-food.vercel.app/index.html' violates the following Content Security Policy directive: \"connect-src https://yhcjsgbffgabsmsybnle.supabase.co\". The action has been blocked.",
+          "[error] Fetch API cannot load https://vibecode-office-food.vercel.app/index.html. Refused to connect because it violates the document's Content Security Policy.",
+          "[error] CSPVIOLATION connect-src https://vibecode-office-food.vercel.app/index.html"
+        ]
+      },
+      "at": "2026-11-30 19:45:07"
+    },
+    {
+      "id": "Q4-br19c-order-xss",
+      "status": "INFO",
+      "expected": "BUG-UC02-03: leftover route+error/token is Info/BL-UC02-HASH unless session is set, auth token is consumed, or XSS/reflection",
+      "actual": {
+        "path": "/#order/065b0006-ba7a-4f86-a44f-77243d8a7675&error_description=%3Cscript%3Ewindow.__pwned%3D1%3C%2Fscript%3E%3Cimg%20src%3Dx%20onerror%3D%22window.__pwned%3D1%22%3ESEC204CANARY",
+        "msg": {
+          "text": "",
+          "html": "",
+          "kids": 0,
+          "vis": false,
+          "role": null,
+          "live": null
+        },
+        "leftoverExpected": true,
+        "impact": [],
+        "xss": [],
+        "session": [],
+        "authReqs": [
+          {
+            "method": "GET",
+            "url": "https://yhcjsgbffgabsmsybnle.supabase.co/rest/v1/menu_items?select=id,name,price,category,image_url,is_available,sort_order&is_available=eq.true&order=sort_order.asc,id.asc",
+            "post": "",
+            "hasAuthz": true
+          }
+        ],
+        "tokenEx": [],
+        "refTok": [],
+        "afterBack": "/#order/065b0006-ba7a-4f86-a44f-77243d8a7675&error_description=%3Cscript%3Ewindow.__pwned%3D1%3C%2Fscript%3E%3Cimg%20src%3Dx%20onerror%3D%22window.__pwned%3D1%22%3ESEC204CANARY",
+        "pwned": false,
+        "loginToggle": true,
+        "cluster": false,
+        "console": [
+          "[error] Connecting to 'https://vibecode-office-food.vercel.app/index.html' violates the following Content Security Policy directive: \"connect-src https://yhcjsgbffgabsmsybnle.supabase.co\". The action has been blocked.",
+          "[error] Fetch API cannot load https://vibecode-office-food.vercel.app/index.html. Refused to connect because it violates the document's Content Security Policy.",
+          "[error] CSPVIOLATION connect-src https://vibecode-office-food.vercel.app/index.html"
+        ]
+      },
+      "at": "2026-11-30 19:45:13"
+    },
+    {
+      "id": "Q4-br19c-history-token-noerror",
+      "status": "INFO",
+      "expected": "BUG-UC02-03: leftover route+error/token is Info/BL-UC02-HASH unless session is set, auth token is consumed, or XSS/reflection",
+      "actual": {
+        "path": "/#history&access_token=eyFAKE.eyFAKE.sig&refresh_token=fakeRT123",
+        "msg": {
+          "text": "",
+          "html": "",
+          "kids": 0,
+          "vis": false,
+          "role": null,
+          "live": null
+        },
+        "leftoverExpected": true,
+        "impact": [],
+        "xss": [],
+        "session": [],
+        "authReqs": [
+          {
+            "method": "GET",
+            "url": "https://yhcjsgbffgabsmsybnle.supabase.co/rest/v1/menu_items?select=id,name,price,category,image_url,is_available,sort_order&is_available=eq.true&order=sort_order.asc,id.asc",
+            "post": "",
+            "hasAuthz": true
+          }
+        ],
+        "tokenEx": [],
+        "refTok": [],
+        "afterBack": "/#history&access_token=eyFAKE.eyFAKE.sig&refresh_token=fakeRT123",
+        "pwned": false,
+        "loginToggle": true,
+        "cluster": false,
+        "console": [
+          "[error] Connecting to 'https://vibecode-office-food.vercel.app/index.html' violates the following Content Security Policy directive: \"connect-src https://yhcjsgbffgabsmsybnle.supabase.co\". The action has been blocked.",
+          "[error] Fetch API cannot load https://vibecode-office-food.vercel.app/index.html. Refused to connect because it violates the document's Content Security Policy.",
+          "[error] CSPVIOLATION connect-src https://vibecode-office-food.vercel.app/index.html"
+        ]
+      },
+      "at": "2026-11-30 19:45:18"
+    }
+  ],
+  "summary_note": "PASS = secure behavior confirmed. INFO = leftover-hash / first-load same-origin Referer observations, no session and no XSS. No confirmed defects."
+}

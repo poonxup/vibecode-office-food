@@ -1,0 +1,146 @@
+{
+  "id": "Q4-strip-both",
+  "opened": "https://vibecode-office-food.vercel.app/?access_token=qFAKE&error=access_denied#refresh_token=fakeRT123&provider_token=pFAKE&error_code=access_denied",
+  "snap": {
+    "href": "https://vibecode-office-food.vercel.app/",
+    "path": "/",
+    "search": "",
+    "hash": "",
+    "title": "Office Food Ordering",
+    "footer": "Office Food Ordering v1.3.2 (UC02 bugfix)",
+    "authMsg": {
+      "text": "เข้าสู่ระบบด้วย Google ไม่สำเร็จ กรุณาลองใหม่",
+      "html": "เข้าสู่ระบบด้วย Google ไม่สำเร็จ กรุณาลองใหม่",
+      "kids": 0,
+      "vis": true,
+      "role": null,
+      "live": null
+    },
+    "loginToggleVis": true,
+    "clusterVis": false,
+    "loggedInUi": false,
+    "pwned": false,
+    "localKeys": [],
+    "sessionKeys": [],
+    "local": {},
+    "session": {},
+    "cookie": "",
+    "hits": {
+      "eyFAKE": {
+        "html": false,
+        "text": false,
+        "title": false,
+        "attrs": false,
+        "storage": false
+      },
+      "fakeRT123": {
+        "html": false,
+        "text": false,
+        "title": false,
+        "attrs": false,
+        "storage": false
+      },
+      "qFAKE": {
+        "html": false,
+        "text": false,
+        "title": false,
+        "attrs": false,
+        "storage": false
+      },
+      "pFAKE": {
+        "html": false,
+        "text": false,
+        "title": false,
+        "attrs": false,
+        "storage": false
+      },
+      "fakedesc": {
+        "html": false,
+        "text": false,
+        "title": false,
+        "attrs": false,
+        "storage": false
+      }
+    },
+    "scriptCount": 1,
+    "historyLen": 2
+  },
+  "afterBack": "/",
+  "console": [
+    "[error] Connecting to 'https://vibecode-office-food.vercel.app/index.html' violates the following Content Security Policy directive: \"connect-src https://yhcjsgbffgabsmsybnle.supabase.co\". The action has been blocked.",
+    "[error] Fetch API cannot load https://vibecode-office-food.vercel.app/index.html. Refused to connect because it violates the document's Content Security Policy.",
+    "[error] CSPVIOLATION connect-src https://vibecode-office-food.vercel.app/index.html"
+  ],
+  "dialogs": [],
+  "authReqs": [
+    {
+      "method": "GET",
+      "url": "https://yhcjsgbffgabsmsybnle.supabase.co/rest/v1/menu_items?select=id,name,price,category,image_url,is_available,sort_order&is_available=eq.true&order=sort_order.asc,id.asc",
+      "post": "",
+      "hasAuthz": true
+    }
+  ],
+  "referersWithTok": [
+    {
+      "url": "https://vibecode-office-food.vercel.app/styles.css",
+      "referer": "https://vibecode-office-food.vercel.app/?access_token=qFAKE&error=access_denied",
+      "method": "GET"
+    },
+    {
+      "url": "https://vibecode-office-food.vercel.app/js/app.js",
+      "referer": "https://vibecode-office-food.vercel.app/?access_token=qFAKE&error=access_denied",
+      "method": "GET"
+    }
+  ],
+  "refererSamples": [
+    {
+      "url": "https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&display=swap",
+      "referer": "https://vibecode-office-food.vercel.app/",
+      "method": "GET"
+    },
+    {
+      "url": "https://vibecode-office-food.vercel.app/styles.css",
+      "referer": "https://vibecode-office-food.vercel.app/?access_token=qFAKE&error=access_denied",
+      "method": "GET"
+    },
+    {
+      "url": "https://vibecode-office-food.vercel.app/js/app.js",
+      "referer": "https://vibecode-office-food.vercel.app/?access_token=qFAKE&error=access_denied",
+      "method": "GET"
+    },
+    {
+      "url": "https://vibecode-office-food.vercel.app/js/config.js",
+      "referer": "https://vibecode-office-food.vercel.app/js/app.js",
+      "method": "GET"
+    },
+    {
+      "url": "https://vibecode-office-food.vercel.app/js/header.js",
+      "referer": "https://vibecode-office-food.vercel.app/js/app.js",
+      "method": "GET"
+    },
+    {
+      "url": "https://vibecode-office-food.vercel.app/js/cart.js",
+      "referer": "https://vibecode-office-food.vercel.app/js/app.js",
+      "method": "GET"
+    },
+    {
+      "url": "https://vibecode-office-food.vercel.app/js/auth.js",
+      "referer": "https://vibecode-office-food.vercel.app/js/app.js",
+      "method": "GET"
+    },
+    {
+      "url": "https://vibecode-office-food.vercel.app/js/orders.js",
+      "referer": "https://vibecode-office-food.vercel.app/js/app.js",
+      "method": "GET"
+    }
+  ],
+  "csp": [
+    "CSPVIOLATION connect-src https://vibecode-office-food.vercel.app/index.html"
+  ],
+  "sess": {
+    "authKey": false,
+    "valHasJwt": false,
+    "valHasSession": false,
+    "suspicious": false
+  }
+}
