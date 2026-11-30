@@ -1,7 +1,7 @@
 # Office Food Ordering
 
 Web App สั่งอาหารในออฟฟิศ: แสดงเมนู + ราคา (บาท) ให้เลือก และแสดงสรุปรายการที่สั่ง
-เวอร์ชัน **1.2.0** (branch `uc03`, ยังไม่ขึ้น Production — Production ยังเป็น 1.1.0) — UC03 ยืนยันสั่งซื้อ + ประวัติการสั่งซื้อ; UC02 เข้าสู่ระบบ และ US-101 ยังใช้ได้เช่นเดิม
+เวอร์ชัน **1.2.0** — UC03 ยืนยันสั่งซื้อ + ประวัติการสั่งซื้อ; UC02 เข้าสู่ระบบ (Email+Password และ Google OAuth) และ US-101 ยังใช้ได้เช่นเดิม
 
 - Hosting: Vercel (static site, ไม่มี build) — project `vibecode-office-food`, team rattakorn-1187
 - Database: Supabase project `vibecode-office-food` (ref `yhcjsgbffgabsmsybnle`, ap-southeast-1), schema `public`
@@ -58,21 +58,22 @@ Deploy อัตโนมัติจาก GitHub: push เข้า branch `ma
 - ฐานข้อมูล: หน้าเว็บอ่านได้อย่างเดียว ทั้งระดับ RLS และระดับ GRANT
 - (v1.0.3) anon อ่านได้เฉพาะเมนูที่ is_available = true (บังคับที่ RLS) และอ่าน categories / menu_item_categories ไม่ได้
 - (v1.0.3) ห้ามแสดงข้อความ error ดิบจากเซิร์ฟเวอร์บนหน้าจอ ให้ใช้ข้อความไทยทั่วไป และ log รายละเอียดที่ console.error
-- ความเสี่ยงที่ยอมรับและรายการที่รอแก้ด้วยการตั้งค่า: ดู `Design/Security/US-101_accepted_risks.md`
+- ความเสี่ยงที่ยอมรับและรายการที่รอแก้ด้วยการตั้งค่า: ดู `Design/Security/US-101_accepted_risks.md` และ `Design/Security/UC02_accepted_risks.md`
 - (v1.1.0) ล็อกอินใช้ publishable key + PKCE เท่านั้น ห้ามใส่ service_role ในโค้ดฝั่ง client; ตาราง `profiles` อ่านได้เฉพาะเจ้าของแถว และ anon เข้าไม่ถึง
 
 
 ## เข้าสู่ระบบ (UC02)
 
-ทางที่ใช้งานได้ในเวอร์ชันนี้คือ **Email+Password** ด้วยบัญชีที่ผู้ดูแลสร้างให้ (ไม่เปิดสมัครเอง, ACT-05 ยังปิด)
+ทางที่ใช้งานได้ในเวอร์ชันนี้คือ **Email+Password** ด้วยบัญชีที่ผู้ดูแลสร้างให้ (ไม่เปิดสมัครเอง, ACT-05 ยังปิด) และ **Google OAuth** (เจ้าของเปิด provider ใน Supabase แล้ว)
 
 - ดูเมนูและใช้สรุปรายการได้โดยไม่ต้องล็อกอิน (พฤติกรรม US-101 เหมือนเดิม)
-- ปุ่ม "เข้าสู่ระบบด้วย Google" มีและเดินสาย OAuth 2.0 + PKCE ไว้แล้ว แต่ยังไม่พร้อมจนกว่าเจ้าของจะเปิด Google provider ใน Supabase Dashboard
+- ปุ่ม "เข้าสู่ระบบด้วย Google" ใช้ OAuth 2.0 + PKCE โดย `redirectTo` คงที่ที่ `https://vibecode-office-food.vercel.app` (`AUTH_REDIRECT_URL` ใน `js/config.js`)
 - หลังล็อกอินแสดงชื่อ/อีเมลและปุ่มออกจากระบบ; ออกจากระบบแล้วเซสชันถูกยกเลิกจริง
-- ปุ่ม "ยืนยันสั่งซื้อ" และ "ประวัติการสั่งซื้อ" ต้องล็อกอินก่อน (ยังไม่บันทึกออเดอร์ — อยู่ใน UC03)
+- ปุ่ม "ยืนยันสั่งซื้อ" และ "ประวัติการสั่งซื้อ" ต้องล็อกอินก่อน; ยืนยันแล้วบันทึกออเดอร์ผ่าน RPC และดูประวัติได้ตาม UC03
 - บัญชีทดสอบ: ดู `Design/data/UC02_mock_accounts_v1.0.md` (รหัสผ่านไม่อยู่ใน repo)
+- ความเสี่ยงที่ยอมรับ OBS-UC02-01: ดู `Design/Security/UC02_accepted_risks.md`
 
-วิธีเปิด Google OAuth เมื่อเจ้าของพร้อม (แล้วตั้ง `AUTH_PROVIDERS.google = true` ใน `js/config.js` แล้ว push):
+ขั้นตอนที่เจ้าของตั้งค่า Google OAuth ไว้แล้ว (คงไว้เป็นคู่มือ):
 
 1. Google Cloud Console → สร้าง OAuth Client ชนิด Web application
 2. Authorized JavaScript origins: `https://yhcjsgbffgabsmsybnle.supabase.co`

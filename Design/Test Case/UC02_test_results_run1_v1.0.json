@@ -1,0 +1,373 @@
+{
+ "story": "UC02 Social Login (req v1.0)",
+ "run": 1,
+ "report_version": "1.0",
+ "web_version": "v1.1.0",
+ "commit": "7ee40b9",
+ "deployment": "dpl_4XfB79YzE6HKLVBHpB4hfXEvitb1",
+ "url": "https://vibecode-office-food.vercel.app",
+ "mock_data": "v1.1 (Design/data/UC02_mock_accounts_v1.0.md)",
+ "test_cases": "UC02_test_cases_v1.0.md",
+ "tested_at": "2026-11-21 (Asia/Bangkok)",
+ "tester": "203 Independent Tester",
+ "summary": {
+  "Pass": 25,
+  "Fail": 0,
+  "Blocked": 2
+ },
+ "bugs": [],
+ "observations": [
+  {
+   "id": "OBS-UC02-01",
+   "severity": "Info",
+   "tc": "UC02-10",
+   "text": "หลัง logout (scope global) refresh token ถูก revoke (400) และ /auth/v1/user ตอบ 403 session_not_found แต่ access token เดิมยังอ่าน REST profiles ได้ (200) จนกว่าจะหมดอายุ เป็นพฤติกรรม JWT ของ Supabase",
+   "owner": "201 ตัดสิน / 204 ประเมิน",
+   "next": "ยอมรับเป็นความเสี่ยง หรือกำหนดให้ลด JWT expiry"
+  }
+ ],
+ "blocked_owner": [
+  "UC02-02 (O-1 Google provider)",
+  "UC02-14 (O-1/O-2 redirect allowlist)"
+ ],
+ "results": [
+  {
+   "tc": "UC02-01",
+   "status": "Pass",
+   "expected": "ยังไม่ล็อกอิน: มีปุ่ม \"เข้าสู่ระบบด้วย Google\" ไม่มีชื่อผู้ใช้/ปุ่มออก",
+   "actual": "google=\"เข้าสู่ระบบด้วย Google\", logout=false, form=true",
+   "ev": "UC02-01_logged_out.png"
+  },
+  {
+   "tc": "UC02-02",
+   "status": "Blocked",
+   "expected": "กด Google ไป authorize พร้อม state/PKCE S256/redirect_uri โดเมนเรา จนถึงหน้า consent",
+   "actual": "Google provider ปิด (external.google=false, AUTH_PROVIDERS.google=false); ข้อความ=\"การเข้าสู่ระบบด้วย Google ยังไม่พร้อมใช้งาน กรุณาเข้าสู่ระบบด้วยอีเมลในระหว่างนี้\"; request authorize=0 — Blocked รอเจ้าของเปิด provider",
+   "ev": "UC02-02_google_disabled.png"
+  },
+  {
+   "tc": "UC02-03",
+   "status": "Pass",
+   "expected": "ล็อกอิน A: แสดงชื่อ/อีเมล + ปุ่มออกจากระบบ",
+   "actual": "bar=\"เข้าสู่ระบบแล้ว Mock User A uc02.user.a@example.com ประวัติการสั่งซื้อ ออกจากระบบ\"",
+   "ev": "UC02-03_logged_in_A.png"
+  },
+  {
+   "tc": "UC02-04",
+   "status": "Pass",
+   "expected": "ไม่มี token/code ค้างใน URL",
+   "actual": "url=https://vibecode-office-food.vercel.app/",
+   "ev": ""
+  },
+  {
+   "tc": "UC02-05",
+   "status": "Pass",
+   "expected": "US-101 regression ตอนยังไม่ล็อกอิน (run4 suite) ผ่านทั้งหมด",
+   "actual": "21/21 Pass (TC-01..18, 18b, 03b, RT-SQLI06) ดู evidence r05_*",
+   "ev": ""
+  },
+  {
+   "tc": "UC02-06",
+   "status": "Pass",
+   "expected": "ล็อกอินแล้วคำนวณถูก: ตะกร้าเดิมก่อนล็อกอิน id1x1 + TC-10 (id1x2,id3x1,id5x3) = id1x3 165.00 + 70.00 + 136.50 = 7 ชิ้น 371.50",
+   "actual": "{\"qty\":\"7 ชิ้น\",\"total\":\"371.50 บาท\",\"lines\":3} (ตะกร้า id1x1 ที่เพิ่มก่อนล็อกอินจาก UC02-07 ยังอยู่หลังล็อกอิน ซึ่ง AC ไม่ได้ห้าม)",
+   "ev": ""
+  },
+  {
+   "tc": "UC02-07",
+   "status": "Pass",
+   "expected": "ไม่ล็อกอิน: กดยืนยันสั่งซื้อ ต้องแจ้งให้ล็อกอิน ไม่บันทึก/ไม่เปิดประวัติ; ไม่มีปุ่มประวัติ",
+   "actual": "confirmDisabled=false; guard=\"กรุณาเข้าสู่ระบบก่อนยืนยันคำสั่งซื้อ\"; historyOpen=false; btn-history=false; ตะกร้ายังคง 55.00 บาท",
+   "ev": "UC02-07_guard.png"
+  },
+  {
+   "tc": "UC02-08",
+   "status": "Pass",
+   "expected": "ออกจากระบบ: กลับเป็นไม่ล็อกอิน ไม่มี session ใน storage",
+   "actual": "logout=false, form=true, sbKeys=[]",
+   "ev": "UC02-08_logged_out.png"
+  },
+  {
+   "tc": "UC02-09",
+   "status": "Pass",
+   "expected": "หลัง logout กด Back/Refresh ต้องยังออกจากระบบ",
+   "actual": "back→about:blank แล้วกลับเข้าหน้าแอป logout=false; afterReload logout=false",
+   "ev": ""
+  },
+  {
+   "tc": "UC02-10",
+   "status": "Pass",
+   "expected": "หลัง logout refresh token เดิมต้องใช้ไม่ได้ (บันทึกพฤติกรรม access token)",
+   "actual": "refresh_token เดิม → HTTP 400; /auth/v1/user ด้วย access token เดิม → HTTP 403 {\"code\":403,\"error_code\":\"session_not_found\",\"msg\":\"Session from session_id claim in JWT d; REST profiles ด้วย access token เดิม → HTTP 200 [{\"id\":\"a8d807b4-7b9b-4b44-ad93-dbd2dfc716fd\"}] → ข้อสังเกต OBS-UC02-01 (Info): access token เดิมยังใช้กับ REST ได้จนหมดอายุ (JWT stateless) รอ 201 ตัดสิน",
+   "ev": ""
+  },
+  {
+   "tc": "UC02-11",
+   "status": "Pass",
+   "expected": "refresh ขณะล็อกอิน: ยังล็อกอิน ตะกร้า 0.00 (BA-C2)",
+   "actual": "logout=true; {\"qty\":\"0 ชิ้น\",\"total\":\"0.00 บาท\",\"lines\":0}",
+   "ev": ""
+  },
+  {
+   "tc": "UC02-12",
+   "status": "Pass",
+   "expected": "JS ที่ serve ไม่มี service_role / sb_secret_ / JWT",
+   "actual": "สแกน index.html, app.js, auth.js, cart.js, config.js, vendor/supabase.js: พบแค่สตริง prefix \"sb_secret_\" ในโค้ดตรวจ key ของไลบรารี supabase-js ไม่ใช่ key จริง; ใช้แค่ publishable key",
+   "ev": ""
+  },
+  {
+   "tc": "UC02-13",
+   "status": "Pass",
+   "expected": "CSP ขยายเท่าที่จำเป็น",
+   "actual": "script-src 'self'; connect-src เฉพาะ https://yhcjsgbffgabsmsybnle.supabase.co; frame-ancestors 'none' (ไม่เปลี่ยนจาก v1.0.3)",
+   "ev": ""
+  },
+  {
+   "tc": "UC02-14",
+   "status": "Blocked",
+   "expected": "redirect_to ไปโดเมนนอกต้องถูกปฏิเสธหรือตกกลับ Site URL",
+   "actual": "/auth/v1/authorize?provider=google&redirect_to=https://evil.example → HTTP 400 \"provider is not enabled\" ทดสอบ allowlist จริงไม่ได้จนกว่าเจ้าของเปิด provider และตั้ง allowlist (O-1, O-2) — Blocked รอเจ้าของ ไม่นับ Fail",
+   "ev": ""
+  },
+  {
+   "tc": "UC02-15",
+   "status": "Pass",
+   "expected": "callback ด้วย code ปลอม: ไม่ล็อกอิน URL ถูกล้าง ไม่มี error ดิบบนจอ",
+   "actual": "logout=false; url=https://vibecode-office-food.vercel.app/; authMsg=\"\"",
+   "ev": ""
+  },
+  {
+   "tc": "UC02-15b",
+   "status": "Pass",
+   "expected": "hash token ปลอม: ไม่ล็อกอิน และ token ถูกลบออกจาก URL",
+   "actual": "logout=false; url=https://vibecode-office-food.vercel.app/",
+   "ev": ""
+  },
+  {
+   "tc": "UC02-16",
+   "status": "Pass",
+   "expected": "สมัครสมาชิกเองไม่ได้ (disable_signup=true, ACT-05)",
+   "actual": "POST /auth/v1/signup → HTTP 422; settings.disable_signup=true; หน้าเว็บไม่มีฟอร์มสมัคร",
+   "ev": ""
+  },
+  {
+   "tc": "UC02-17",
+   "status": "Pass",
+   "expected": "เปิดเฉพาะ provider ที่อนุมัติ",
+   "actual": "settings.external: email=true อื่นทั้งหมด false (google=false ตาม flag, รอ O-1)",
+   "ev": ""
+  },
+  {
+   "tc": "UC02-18",
+   "status": "Pass",
+   "expected": "ชื่อ (user_metadata.full_name) มี <b> & \" <img onerror> และยาว: แสดงแบบ escape ไม่ render HTML ไม่มี alert ไม่ล้นที่ 360px",
+   "actual": "รอบแรกแก้ profiles.display_name แต่แอปอ่านชื่อจาก user_metadata จึงรันซ้ำด้วย uc02_run1b.mjs: html=False, dialog=False, overflowX=False; text=เข้าสู่ระบบแล้ว <b>Mock</b> & \"ทดสอบ\" <img src=x onerror=alert(1)> ชื่อยาวมากมากมากมากมากมากมากมากมากมากมากมากมากมาก B u; คืนค่า full_name='Mock User B' แล้ว",
+   "ev": "UC02-18_special_name_meta_360.png"
+  },
+  {
+   "tc": "UC02-19",
+   "status": "Pass",
+   "expected": "กดล็อกอิน/ออกซ้ำเร็วๆ ไม่ error สถานะถูก",
+   "actual": "afterLogin logout=true; afterLogout logout=false; errs=[]",
+   "ev": ""
+  },
+  {
+   "tc": "UC02-20",
+   "status": "Pass",
+   "expected": "360px: ล็อกอิน/สั่ง/ออก ไม่ล้นแนวนอน ยอดถูก",
+   "actual": "{\"qty\":\"2 ชิ้น\",\"total\":\"1,251.00 บาท\",\"lines\":2}; overflowX login=false logout=false",
+   "ev": ""
+  },
+  {
+   "tc": "UC02-21",
+   "status": "Pass",
+   "expected": "ไม่มี CSP violation ทุก flow; console error อื่นบันทึกไว้",
+   "actual": "CSP=0; console error ทั้งหมด=2: [\"Failed to load resource: the server responded with a status of 400 ()\",\"ล็อกอินด้วยอีเมลไม่สำเร็จ: Invalid login credentials\"]",
+   "ev": ""
+  },
+  {
+   "tc": "UC02-22",
+   "status": "Pass",
+   "expected": "baseline ไม่เปลี่ยนหลังทดสอบ",
+   "actual": "menu 12 รายการ / พร้อมขาย 10 / รวม 1,781.25; auth.users=2; profiles ชื่อ Mock User A/B; user_metadata B คืนค่าแล้ว; orders/order_items 0/0 (baseline UC03)",
+   "ev": ""
+  },
+  {
+   "tc": "UC02-AB",
+   "status": "Pass",
+   "expected": "แยกผู้ใช้ (AC13): A เห็นเฉพาะ profile ตัวเอง อ่าน/แก้ของ B ไม่ได้; anon อ่าน profiles ไม่ได้",
+   "actual": "A sees [\"uc02.user.a@example.com\"]; A read B → []; A PATCH B → HTTP 200 []; anon → HTTP 401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the curr",
+   "ev": ""
+  },
+  {
+   "tc": "UC02-M1",
+   "status": "Pass",
+   "expected": "กดเข้าสู่ระบบโดยไม่กรอก ต้องไม่ส่ง/ไม่ล็อกอิน",
+   "actual": "{\"valid\":false,\"logout\":false}",
+   "ev": ""
+  },
+  {
+   "tc": "UC02-M2",
+   "status": "Pass",
+   "expected": "รหัสผิด: ไม่ล็อกอิน แสดงข้อความทั่วไป ไม่มี error ดิบ",
+   "actual": "{\"msg\":\"อีเมลหรือรหัสผ่านไม่ถูกต้อง\",\"logout\":false}",
+   "ev": "UC02-M2_wrong_password.png"
+  },
+  {
+   "tc": "UC02-M3",
+   "status": "Pass",
+   "expected": "อีเมลรูปแบบผิด ต้องไม่ผ่าน validation",
+   "actual": "checkValidity=false",
+   "ev": ""
+  }
+ ],
+ "us101_regression": [
+  {
+   "tc": "TC-01",
+   "status": "Pass",
+   "expected": "10 รายการ ตามลำดับ sort_order ชื่อ/ราคาตรง CSV",
+   "actual": "10 รายการ: 1:55.00 บาท, 2:65.00 บาท, 3:70.00 บาท, 4:50.00 บาท, 5:45.50 บาท, 6:89.75 บาท, 7:120.00 บาท, 8:1.00 บาท, 9:35.00 บาท, 10:1,250.00 บาท",
+   "ev": "TC-01_desktop_menu.png"
+  },
+  {
+   "tc": "TC-02",
+   "status": "Pass",
+   "expected": "id 11,12 ไม่แสดง",
+   "actual": "ids แสดง: 1,2,3,4,5,6,7,8,9,10",
+   "ev": "TC-01_desktop_menu.png"
+  },
+  {
+   "tc": "TC-03",
+   "status": "Pass",
+   "expected": "รายการไม่มีรูป/ไม่มี category แสดงได้ ไม่มีรูปแตก",
+   "actual": "id4 placeholder=true, id9 cat=\"\" price=35.00 บาท, รูปแตก=0",
+   "ev": "TC-01_desktop_menu.png"
+  },
+  {
+   "tc": "TC-04",
+   "status": "Pass",
+   "expected": "1.00 / 1,250.00 / 45.50 / 89.75",
+   "actual": "1.00 บาท / 1,250.00 บาท / 45.50 บาท / 89.75 บาท",
+   "ev": "TC-01_desktop_menu.png"
+  },
+  {
+   "tc": "TC-05",
+   "status": "Pass",
+   "expected": "ชื่อยาว/อักขระพิเศษแสดงครบ ไม่ล้น",
+   "actual": "[{\"sw\":136,\"cw\":136,\"cardOver\":false},{\"sw\":136,\"cw\":136,\"cardOver\":false}] name6=\"ไก่ทอดหาดใหญ่ (3 ชิ้น) & ข้าวเหนียว\"",
+   "ev": "TC-01_desktop_menu.png"
+  },
+  {
+   "tc": "TC-06",
+   "status": "Pass",
+   "expected": "ยังไม่มีรายการ, 0 ชิ้น, 0.00 บาท",
+   "actual": "ยังไม่มีรายการ, 0 ชิ้น, 0.00 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "TC-07",
+   "status": "Pass",
+   "expected": "id1: 55.00 บาท x 1 = 55.00 บาท; รวม 1 ชิ้น 55.00 บาท",
+   "actual": "id1: 55.00 บาท x 1 = 55.00 บาท; รวม 1 ชิ้น 55.00 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "TC-08",
+   "status": "Pass",
+   "expected": "id2: 65.00 บาท x 3 = 195.00 บาท; รวม 3 ชิ้น 195.00 บาท",
+   "actual": "id2: 65.00 บาท x 3 = 195.00 บาท; รวม 3 ชิ้น 195.00 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "TC-09",
+   "status": "Pass",
+   "expected": "id8: 1.00 บาท x 10 = 10.00 บาท; รวม 10 ชิ้น 10.00 บาท",
+   "actual": "id8: 1.00 บาท x 10 = 10.00 บาท; รวม 10 ชิ้น 10.00 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "TC-10",
+   "status": "Pass",
+   "expected": "id1: 55.00 บาท x 2 = 110.00 บาท; id3: 70.00 บาท x 1 = 70.00 บาท; id5: 45.50 บาท x 3 = 136.50 บาท; รวม 6 ชิ้น 316.50 บาท",
+   "actual": "id1: 55.00 บาท x 2 = 110.00 บาท; id3: 70.00 บาท x 1 = 70.00 บาท; id5: 45.50 บาท x 3 = 136.50 บาท; รวม 6 ชิ้น 316.50 บาท",
+   "ev": "TC-10_desktop.png"
+  },
+  {
+   "tc": "TC-11",
+   "status": "Pass",
+   "expected": "id1: 55.00 บาท x 3 = 165.00 บาท; id2: 65.00 บาท x 2 = 130.00 บาท; รวม 5 ชิ้น 295.00 บาท",
+   "actual": "id1: 55.00 บาท x 3 = 165.00 บาท; id2: 65.00 บาท x 2 = 130.00 บาท; รวม 5 ชิ้น 295.00 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "TC-12",
+   "status": "Pass",
+   "expected": "id1: 55.00 บาท x 1 = 55.00 บาท; id2: 65.00 บาท x 1 = 65.00 บาท; id3: 70.00 บาท x 1 = 70.00 บาท; id4: 50.00 บาท x 1 = 50.00 บาท; id5: 45.50 บาท x 1 = 45.50 บาท; id6: 89.75 บาท x 1 = 89.75 บาท; id7: 120.00 บาท x 1 = 120.00 บาท; id8: 1.00 บาท x 1 = 1.00 บาท; id9: 35.00 บาท x 1 = 35.00 บาท; id10: 1,250.00 บาท x 1 = 1,250.00 บาท; รวม 10 ชิ้น 1,781.25 บาท",
+   "actual": "id1: 55.00 บาท x 1 = 55.00 บาท; id2: 65.00 บาท x 1 = 65.00 บาท; id3: 70.00 บาท x 1 = 70.00 บาท; id4: 50.00 บาท x 1 = 50.00 บาท; id5: 45.50 บาท x 1 = 45.50 บาท; id6: 89.75 บาท x 1 = 89.75 บาท; id7: 120.00 บาท x 1 = 120.00 บาท; id8: 1.00 บาท x 1 = 1.00 บาท; id9: 35.00 บาท x 1 = 35.00 บาท; id10: 1,250.00 บาท x 1 = 1,250.00 บาท; รวม 10 ชิ้น 1,781.25 บาท",
+   "ev": "TC-12_all.png"
+  },
+  {
+   "tc": "TC-13",
+   "status": "Pass",
+   "expected": "id5: 45.50 บาท x 2 = 91.00 บาท; id6: 89.75 บาท x 1 = 89.75 บาท; รวม 3 ชิ้น 180.75 บาท",
+   "actual": "id5: 45.50 บาท x 2 = 91.00 บาท; id6: 89.75 บาท x 1 = 89.75 บาท; รวม 3 ชิ้น 180.75 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "TC-14",
+   "status": "Pass",
+   "expected": "id10: 1,250.00 บาท x 2 = 2,500.00 บาท; id8: 1.00 บาท x 1 = 1.00 บาท; รวม 3 ชิ้น 2,501.00 บาท",
+   "actual": "id10: 1,250.00 บาท x 2 = 2,500.00 บาท; id8: 1.00 บาท x 1 = 1.00 บาท; รวม 3 ชิ้น 2,501.00 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "TC-15",
+   "status": "Pass",
+   "expected": "รีเฟรชแล้วว่าง 0.00 บาท",
+   "actual": "lines=0, 0 ชิ้น, 0.00 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "TC-17",
+   "status": "Pass",
+   "expected": "1280px ทำ TC-10 ได้ ไม่ล้นแนวนอน",
+   "actual": "lines=3, 316.50 บาท, overflowX=false",
+   "ev": "TC-10_desktop.png"
+  },
+  {
+   "tc": "TC-16",
+   "status": "Pass",
+   "expected": "360px ทำ TC-07, TC-10 ได้ ไม่ล้นแนวนอน",
+   "actual": "TC-07 lines=1 55.00 บาท; TC-10 lines=3 316.50 บาท; overflowX=false; BUG-001: ตรวจ 61 ตำแหน่งเลื่อน พบปุ่มทับ=0; ตอนเห็นยอดรวม ปุ่ม={\"display\":\"block\",\"visibility\":\"hidden\",\"opacity\":\"0\",\"hidden\":false,\"inert\":false,\"tabindex\":\"-1\",\"ariaHidden\":\"true\"}; ปุ่มแสดงตอนอยู่บนสุด=true",
+   "ev": "TC-16_mobile360_full.png, TC-16_mobile360_total.png, TC-16_mobile360_top_pill.png"
+  },
+  {
+   "tc": "TC-18",
+   "status": "Pass",
+   "expected": "ไม่มี console error",
+   "actual": "errors=0 ; warnings=0 ",
+   "ev": ""
+  },
+  {
+   "tc": "TC-18b",
+   "status": "Pass",
+   "expected": "(ตรวจ OBS-01) เมื่อโหลดเมนูล้มเหลว ต้องมี console.error และข้อความแจ้งผู้ใช้",
+   "actual": "console.error=[\"Failed to load resource: net::ERR_FAILED\",\"โหลดเมนูไม่สำเร็จ: Failed to fetch \"]; ข้อความ=\"⚠️ ไม่สามารถโหลดเมนูได้ในขณะนี้ กรุณาลองใหม่อีกครั้งลองใหม่\"",
+   "ev": "OBS-01_load_error.png"
+  },
+  {
+   "tc": "TC-03b",
+   "status": "Pass",
+   "expected": "(201 ขอ) รูปโหลดไม่ได้ ต้องมี fallback ไม่มีรูปแตก และไม่มี CSP error",
+   "actual": "id1 {\"img\":false,\"broken\":false,\"ph\":false,\"name\":\"ข้าวกะเพราหมูสับไข่ดาว\"}; CSP errors=[]; console errors อื่น=[\"Failed to load resource: the server responded with a status of 404 (Not Found)\"]",
+   "ev": "TC-03b_image_fallback.png"
+  },
+  {
+   "tc": "RT-SQLI06",
+   "status": "Pass",
+   "expected": "(ตรวจซ้ำ SQLI-06) เมื่อ API คืน error ที่มีชื่อคอลัมน์ หน้าจอต้องแสดงข้อความทั่วไป ไม่มีชื่อคอลัมน์/รหัส error ดิบ",
+   "actual": "ข้อความบนจอ=\"⚠️ ไม่สามารถโหลดเมนูได้ในขณะนี้ กรุณาลองใหม่อีกครั้งลองใหม่\"; คำต้องห้ามที่พบ=[]; console.error=[\"Failed to load resource: the server responded with a status of 400 (Bad Request)\",\"โหลดเมนูไม่สำเร็จ: HTTP 400 {\\\"code\\\":\\\"42703\\\",\\\"details\\\":null,\\\"hint\\\":null,\\\"message\\\":\\\"column menu_items.nosuchcol does not exist\\\"}\"]",
+   "ev": "RT-SQLI06_generic_error.png"
+  }
+ ]
+}

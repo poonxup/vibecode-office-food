@@ -1,8 +1,8 @@
-# Data Model — Office Food Ordering (US-101 + UC02)
+# Data Model — Office Food Ordering (US-101 + UC02 + UC03)
 
-- เวอร์ชันเอกสาร: 1.1 (App v1.1.0, UC02) | ผู้จัดทำ: 202 Dev | วันที่: 2026-11-21
+- เวอร์ชันเอกสาร: 1.2 (App v1.2.0, UC03) | ผู้จัดทำ: 202 Dev | วันที่: 2026-11-30
 - Supabase project: `vibecode-office-food` (ref `yhcjsgbffgabsmsybnle`, region ap-southeast-1) | schema: `public` + `auth` (ผู้ใช้)
-- ไฟล์ SQL: `db/001_us101_menu_schema.sql` (โครงสร้างเมนู), `db/002_us101_seed_sample.sql` (ข้อมูลตัวอย่าง), `db/003`–`db/004` (สิทธิ์/RLS เมนู), `db/005_uc02_profiles.sql` (โปรไฟล์ผู้ใช้ UC02)
+- ไฟล์ SQL: `db/001_us101_menu_schema.sql` (โครงสร้างเมนู), `db/002_us101_seed_sample.sql` (ข้อมูลตัวอย่าง), `db/003`–`db/004` (สิทธิ์/RLS เมนู), `db/005_uc02_profiles.sql` (โปรไฟล์ผู้ใช้ UC02), `db/006_uc03_orders.sql` (คำสั่งซื้อ UC03)
 
 ## 1. ภาพรวม (ER Diagram)
 
@@ -53,7 +53,7 @@ erDiagram
 ความสัมพันธ์: **menu_items ↔ categories เป็น Many-to-Many** ผ่านตารางเชื่อม `menu_item_categories`
 (1 เมนูอยู่ได้หลายหมวด, 1 หมวดมีได้หลายเมนู) — เตรียมไว้สำหรับอนาคต
 
-ความสัมพันธ์เพิ่ม (UC02): **`auth.users` (schema `auth`, จัดการโดย Supabase Auth) 1-1 กับ `public.profiles`** — `profiles.id` อ้างอิง `auth.users.id` และลบตามเมื่อลบบัญชี (ON DELETE CASCADE). ในแผนของ UC03 ตาราง `orders.user_id` จะอ้างอิง `auth.users(id)` ซึ่งมีค่าเดียวกับ `profiles.id` และ `auth.uid()` — ยังไม่สร้างในเวอร์ชันนี้
+ความสัมพันธ์เพิ่ม (UC02): **`auth.users` (schema `auth`, จัดการโดย Supabase Auth) 1-1 กับ `public.profiles`** — `profiles.id` อ้างอิง `auth.users.id` และลบตามเมื่อลบบัญชี (ON DELETE CASCADE). ความสัมพันธ์เพิ่ม (UC03): ตาราง `orders.user_id` อ้างอิง `auth.users(id)` ซึ่งมีค่าเดียวกับ `profiles.id` และ `auth.uid()` — ดูหัวข้อ 10
 
 > **US-101 หน้าเว็บใช้เฉพาะตาราง `menu_items` (รวมคอลัมน์ข้อความ `category`)** ยังไม่อ่าน `categories` / `menu_item_categories`
 
@@ -185,7 +185,7 @@ select 1, id from public.categories where code = 'rice';
 | completed | ส่งมอบแล้ว | สำรองอนาคต |
 | cancelled | ยกเลิก | สำรองอนาคต |
 
-(UC03-OD1: ชุดค่านี้เป็นข้อเสนอของ 202 รอ 201 ยืนยัน; UC03 ไม่มี workflow เปลี่ยนสถานะ)
+(UC03-OD1: ตามคำตัดสินของ 201 รอบนี้ใช้สถานะ `confirmed` เท่านั้น หน้าเว็บแสดง "ยืนยันแล้ว"; ค่า preparing/completed/cancelled อยู่ใน constraint ได้ แต่ไม่มี UI หรือขั้นตอนเปลี่ยนสถานะ)
 
 **`order_items`** — รายการในบิล (ความสัมพันธ์ M:N ระหว่างบิลกับเมนู)
 
