@@ -1,0 +1,22 @@
+{
+ "authorize": {
+  "provider": "google",
+  "redirect_to": "https://vibecode-office-food.vercel.app",
+  "code_challenge": "gWhq2pP0…",
+  "code_challenge_method": "s256"
+ },
+ "google": {
+  "host": "accounts.google.com",
+  "redirect_uri": "https://yhcjsgbffgabsmsybnle.supabase.co/auth/v1/callback",
+  "response_type": "code",
+  "scope": "email profile",
+  "state": "474ee3ff…",
+  "client_id": "25866154…"
+ },
+ "final": {
+  "url_host": "accounts.google.com",
+  "path": "/v3/signin/identifier",
+  "title": "Sign in - Google Accounts",
+  "text": "Sign in with Google Sign in to continue to yhcjsgbffgabsmsybnle.supabase.co Email or phone Forgot email? Next Create account Afrikaans azərbaycan bosanski català Čeština Cymraeg Dansk Deutsch eesti English (United Kingdom) English (United States) Español (España) Español (Latinoamérica) euskara "
+ }
+}

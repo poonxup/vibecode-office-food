@@ -1,0 +1,10 @@
+UC03-22 baseline — owner SQL (read-only), v1.2.0 (6ddabc4), Asia/Bangkok
+BEFORE (2026-11-30 ~14:49): menu_items 12 rows / 10 available / sum 1,781.25; orders 0; order_items 0; auth.users 2; profiles Mock User A, Mock User B
+TEMP CHANGE (UC03-18): menu_items id1 name+price changed 14:58:2x (55.00->59.00, name + " (ทดสอบเปลี่ยนชื่อชั่วคราว)"), restored ~14:58:40 to exact original (ข้าวกะเพราหมูสับไข่ดาว, 55.00); verified 12/10/1,781.25
+CLEANUP (~15:06): deleted ONLY 6 extra test orders of A (b43e5250…, 0251fda9…, e5053bcb…, efb3ae37…, 90a32737…, 2957c490…) = 6 orders / 15 order_items; earlier B mock order 0e5c3955… deleted and recreated as 5a5f5881… (for UC03-09 re-run)
+AFTER (~15:07): menu_items 12 / 10 / 1,781.25; orders 3; order_items 6; auth.users 2; profiles Mock User A, Mock User B
+Kept mock orders v1.2:
+ A 065b0006-ba7a-4f86-a44f-77243d8a7675 2026-11-30 14:56:15 total 155.50 (id1x2 @55.00, id5x1 @45.50) confirmed
+ A f10caf72-510c-4afd-9fb5-a28f09e2dfa4 2026-11-30 14:56:18 total 2,501.00 (id8x1 @1.00, id10x2 @1,250.00) confirmed
+ B 5a5f5881-ebb8-47bb-bc76-3f1453f5334b 2026-11-30 14:59:06 total 209.75 (id6x1 @89.75, id7x1 @120.00) confirmed
+Interference (204, parallel security tests 14:50–14:57): B order 862d53f4… (id3x1 70.00, created 14:55:23) and A order 9410a0ff… — created and deleted by 204; A password briefly changed/restored ~14:54; global logouts of A ~14:53/14:55.

@@ -1,0 +1,12 @@
+UC02-14 — owner SQL (read-only) on auth.flow_state, run 2026-11-30 ~14:52 Asia/Bangkok, v1.2.0 (6ddabc4)
+query: select id, referrer, code_challenge_method, created_at from auth.flow_state where id like <state prefixes>
+state id (prefix) | redirect_to sent                                         | referrer stored (where Supabase sends the user after callback) | PKCE
+c9bef427 | https://vibecode-office-food.vercel.app                            | https://vibecode-office-food.vercel.app   | s256
+8bb129b5 | https://evil.example                                               | https://vibecode-office-food.vercel.app/  (Site URL fallback) | s256
+a8c56af7 | https://vibecode-office-food.vercel.app.evil.example               | https://vibecode-office-food.vercel.app/  (Site URL fallback) | s256
+b2684cd5 | https://evil.example/https://vibecode-office-food.vercel.app       | https://vibecode-office-food.vercel.app/  (Site URL fallback) | s256
+2f2cd133 | //evil.example                                                     | https://vibecode-office-food.vercel.app/  (Site URL fallback) | s256
+474ee3ff | (app button, browser) https://vibecode-office-food.vercel.app       | https://vibecode-office-food.vercel.app   | s256
+b7167b97 | (browser) https://evil.example                                     | https://vibecode-office-food.vercel.app/  (Site URL fallback) | s256
+7ff99ef6 | (browser) https://vibecode-office-food.vercel.app.evil.example     | https://vibecode-office-food.vercel.app/  (Site URL fallback) | s256
+Note: the Google authorize URL echoes an extra query param redirect_to=<value sent> (ignored by Google; Google redirect_uri is fixed to the Supabase callback). The post-login redirect uses the stored referrer above.

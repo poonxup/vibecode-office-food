@@ -1,0 +1,74 @@
+[
+ [
+  "A INSERT orders",
+  {
+   "status": 403,
+   "body": {
+    "code": "42501",
+    "details": null,
+    "hint": "Grant the required privileges to the current role with: GRANT INSERT ON public.orders TO authenticated;",
+    "message": "permission denied for table orders"
+   }
+  }
+ ],
+ [
+  "A INSERT order_items",
+  {
+   "status": 403,
+   "body": {
+    "code": "42501",
+    "details": null,
+    "hint": "Grant the required privileges to the current role with: GRANT INSERT ON public.order_items TO authenticated;",
+    "message": "permission denied for table order_items"
+   }
+  }
+ ],
+ [
+  "A UPDATE orders total",
+  {
+   "status": 403,
+   "body": {
+    "code": "42501",
+    "details": null,
+    "hint": "Grant the required privileges to the current role with: GRANT UPDATE ON public.orders TO authenticated;",
+    "message": "permission denied for table orders"
+   }
+  }
+ ],
+ [
+  "A UPDATE order_items price",
+  {
+   "status": 403,
+   "body": {
+    "code": "42501",
+    "details": null,
+    "hint": "Grant the required privileges to the current role with: GRANT UPDATE ON public.order_items TO authenticated;",
+    "message": "permission denied for table order_items"
+   }
+  }
+ ],
+ [
+  "A DELETE orders",
+  {
+   "status": 403,
+   "body": {
+    "code": "42501",
+    "details": null,
+    "hint": "Grant the required privileges to the current role with: GRANT DELETE ON public.orders TO authenticated;",
+    "message": "permission denied for table orders"
+   }
+  }
+ ],
+ [
+  "A DELETE order_items",
+  {
+   "status": 403,
+   "body": {
+    "code": "42501",
+    "details": null,
+    "hint": "Grant the required privileges to the current role with: GRANT DELETE ON public.order_items TO authenticated;",
+    "message": "permission denied for table order_items"
+   }
+  }
+ ]
+]

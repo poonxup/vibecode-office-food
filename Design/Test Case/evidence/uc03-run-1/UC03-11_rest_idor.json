@@ -1,0 +1,37 @@
+[
+ {
+  "n": "A orders?id=eq.B1",
+  "status": 200,
+  "rows": 0
+ },
+ {
+  "n": "A order_items?order_id=eq.B1",
+  "status": 200,
+  "rows": 0
+ },
+ {
+  "n": "A orders?user_id=eq.B",
+  "status": 200,
+  "rows": 0
+ },
+ {
+  "n": "A order_items (all)",
+  "status": 200,
+  "rows": 19
+ },
+ {
+  "n": "B orders?id=eq.A1",
+  "status": 200,
+  "rows": 0
+ },
+ {
+  "n": "B order_items?order_id=eq.A1",
+  "status": 200,
+  "rows": 0
+ },
+ {
+  "n": "B orders (all)",
+  "status": 200,
+  "rows": 1
+ }
+]

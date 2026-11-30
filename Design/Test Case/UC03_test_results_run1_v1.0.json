@@ -1,0 +1,529 @@
+{
+ "title": "ผลทดสอบ UC03 ประวัติการสั่งซื้อ — Run 1 (รายงาน v1.0)",
+ "story": "UC03 ประวัติการสั่งซื้อ (req v1.0)",
+ "run": 1,
+ "report_version": "1.0",
+ "web": "https://vibecode-office-food.vercel.app v1.2.0 merge commit 6ddabc4 (dpl_FVGU94JBhMPgiXbPk2yyscYkc71V; docs-only 4c73622) — ยืนยัน config.js/footer/ไฟล์ JS ตรงกับ repo, CSP script-src 'self'",
+ "web_version": "v1.2.0",
+ "commit": "6ddabc4",
+ "deployment": "dpl_FVGU94JBhMPgiXbPk2yyscYkc71V",
+ "url": "https://vibecode-office-food.vercel.app",
+ "test_cases": "UC03_test_cases_v1.0.md (22 TC) — ตัดสินตาม AC1–AC14 ของ Design/UC03_user_story.md",
+ "mock_data": "v1.2 (Design/data/UC03_mock_orders_v1.0.md): A 2 บิล, B 1 บิล + บัญชี A/B v1.1",
+ "tested_at": "2026-11-30 14:49–15:07 (Asia/Bangkok)",
+ "tester": "203 Independent Tester",
+ "evidence_dir": "evidence/uc03-run-1/",
+ "notes": [
+  "ไม่พบบั๊ก ทุก TC ผ่านตามเกณฑ์ที่ 203 ออกแบบเอง (ไม่อ้างผลทดสอบของ 202)",
+  "การรบกวน: 204 ทดสอบ security คู่ขนานบน DB เดียวกัน 14:50–14:57 น. (สร้าง/ลบออเดอร์ของตัวเอง 9410a0ff… ของ A และ 862d53f4… ของ B, เปลี่ยน/คืนรหัส A ~14:54, global logout A ~14:53/14:55) ทำให้ UC03-09 ครั้งแรกเห็นบิลของ 204 → รันซ้ำแล้วผ่าน; ไม่มีการล็อกอินล้มเหลวของ A ในรอบของ 203; ยืนยันรหัส A/B ยังใช้ได้",
+  "สถานะบิลแสดง \"ยืนยันแล้ว\" (confirmed) ตาม UC03-OD1; ไม่มี UI เปลี่ยนสถานะ"
+ ],
+ "bugs": [],
+ "observations": [
+  {
+   "id": "OBS-UC03-01",
+   "severity": "Info",
+   "tc": "UC03-14/15",
+   "text": "ส่ง field เกิน (price/total/user_id) ใน items → RPC ละเลยและใช้ราคา DB/auth.uid(); ส่งเป็น argument ระดับบน → PostgREST 404 PGRST202 (ข้อความเผยชื่อพารามิเตอร์ของฟังก์ชัน ซึ่งเป็นพฤติกรรมมาตรฐานของ PostgREST ไม่ใช่ข้อมูลลับ)",
+   "owner": "204 ประเมิน",
+   "next": "ไม่ต้องแก้ในรอบนี้"
+  },
+  {
+   "id": "OBS-UC03-02",
+   "severity": "Info",
+   "tc": "UC03-17",
+   "text": "ข้อความ error จาก RPC (P0001 + details UC03_*) แสดงใน console.error ของเบราว์เซอร์ ส่วนบนจอแสดงข้อความไทยทั่วไป ไม่เผยรายละเอียดระบบ",
+   "owner": "—",
+   "next": "บันทึกไว้เท่านั้น"
+  }
+ ],
+ "images": [
+  "UC03-01_success_cart_cleared.png",
+  "UC03-07_history_A.png",
+  "UC03-08_detail_A1.png",
+  "UC03-09_empty_state_B_rerun.png",
+  "UC03-10_B_opens_A_order.png",
+  "UC03-18_snapshot_after_price_change.png",
+  "UC03-19_special_names_B_360.png",
+  "UC03-20_history_360.png"
+ ],
+ "scripts": "scripts/uc03_common.mjs, uc03_run1_p1.mjs, uc03_run1_p2.mjs (รันขณะเปลี่ยนเมนู id1 ชั่วคราวด้วย owner SQL), uc03_run1_p3.mjs, uc03_r21_us101.mjs, uc03_r21_uc02full.mjs, gen_report.py, build_uc03_r1.py — รหัสผ่านอ่านจาก tester/.env.test นอก git",
+ "kept_mock_orders": [
+  {
+   "user": "A",
+   "id": "065b0006-ba7a-4f86-a44f-77243d8a7675",
+   "total": "155.50"
+  },
+  {
+   "user": "A",
+   "id": "f10caf72-510c-4afd-9fb5-a28f09e2dfa4",
+   "total": "2,501.00"
+  },
+  {
+   "user": "B",
+   "id": "5a5f5881-ebb8-47bb-bc76-3f1453f5334b",
+   "total": "209.75"
+  }
+ ],
+ "final_counts": {
+  "orders": 3,
+  "order_items": 6,
+  "menu": "12/10/1,781.25",
+  "users": 2
+ },
+ "summary": {
+  "Pass": 22,
+  "Fail": 0,
+  "Blocked": 0
+ },
+ "results": [
+  {
+   "tc": "UC03-01",
+   "status": "Pass",
+   "expected": "A: id1x2 + id5x1 กดยืนยัน → ข้อความสำเร็จ ตะกร้า 0 ชิ้น 0.00; DB total 155.50, line 110.00/45.50, snapshot ชื่อ+ราคาตรงเมนู, user_id=A, status confirmed",
+   "actual": "ปุ่ม=\"ยืนยันสั่งซื้อ\"; ก่อน=155.50 บาท; หลัง: success=\"บันทึกคำสั่งซื้อสำเร็จ ขอบคุณที่สั่งซื้อ\", 0 ชิ้น, 0.00 บาท, lines=0; DB: {\"id\":\"065b0006-ba7a-4f86-a44f-77243d8a7675\",\"user_id\":\"a8d807b4-7b9b-4b44-ad93-dbd2dfc716fd\",\"created_at\":\"2026-11-30T07:56:15.917306+00:00\",\"total\":155.5,\"status\":\"confirmed\",\"order_items\":[{\"qty\":2,\"line_total\":110,\"menu_item_id\":1,\"name_snapshot\":\"ข้าวกะเพราหมูสับไข่ดาว\",\"unit_price_snapshot\":55},{\"qty\":1,\"line_total\":45.5,\"menu_item_id\":5,\"name_snapshot\":\"ส้มตำไทย\",\"unit_price_snapshot\":45.5}]}",
+   "ev": "UC03-01_success_cart_cleared.png"
+  },
+  {
+   "tc": "UC03-02",
+   "status": "Pass",
+   "expected": "ล็อกอิน ตะกร้าว่าง: ปุ่ม \"ยืนยันสั่งซื้อ\" disabled; RPC items=[] / null ถูกปฏิเสธ ไม่มีแถวใหม่",
+   "actual": "confirmDisabled=true text=\"ยืนยันสั่งซื้อ\"; RPC []=400 {\"code\":\"P0001\",\"details\":\"UC03_EMPTY_CART\",\"hint\":null,\"message\":\"ตะกร้าว่าง กรุณาเลือกเมนูก่อนยืนยันสั่งซื้อ\"}; RPC null=400 {\"code\":\"P0001\",\"details\":\"UC03_BAD_ITEMS\",\"hint\":null,\"message\":\"รูปแบบรายการสั่งซื้อไม่ถูกต้อง\"}",
+   "ev": "UC03-02_empty_cart_disabled.png"
+  },
+  {
+   "tc": "UC03-03",
+   "status": "Pass",
+   "expected": "ไม่ล็อกอิน: กดยืนยัน → แจ้งให้ล็อกอิน ไม่บันทึก; เปิด #history ไม่แสดงประวัติ; RPC ด้วย anon ถูกปฏิเสธ; ไม่มีแถวใหม่",
+   "actual": "ปุ่ม disabled=false; guard=\"กรุณาเข้าสู่ระบบก่อนยืนยันคำสั่งซื้อ\"; ตะกร้า=55.00 บาท; #history panel hidden=true; anon RPC=401 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for function place_order\"}; orders ของ A=0",
+   "ev": "UC03-03_unauth_guard.png"
+  },
+  {
+   "tc": "UC03-04",
+   "status": "Pass",
+   "expected": "กดยืนยัน 3 ครั้งติดกัน (synchronous) + dblclick → บันทึก 1 ออเดอร์เท่านั้น",
+   "actual": "ออเดอร์เพิ่ม 1 (total 35)",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-05",
+   "status": "Pass",
+   "expected": "id8 (1.00) x1 + id10 (1,250.00) x2 → total 2,501.00",
+   "actual": "UI หลังสั่ง 0.00 บาท; DB total=2501; items=[{\"qty\":1,\"line_total\":1,\"menu_item_id\":8,\"name_snapshot\":\"น้ำเปล่า\",\"unit_price_snapshot\":1},{\"qty\":2,\"line_total\":2500,\"menu_item_id\":10,\"name_snapshot\":\"ชุดสุกี้รวมมิตร (Party Set)\",\"unit_price_snapshot\":1250}]",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-06",
+   "status": "Pass",
+   "expected": "ทุกเมนู available x1 → total 1,781.25",
+   "actual": "DB total=1781.25, lines=10",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-07",
+   "status": "Pass",
+   "expected": "ประวัติ A: เรียงใหม่→เก่า, วันเวลา Asia/Bangkok (ตรงกับ created_at +07:00), แต่ละบิลมีรายการ จำนวน ราคาต่อหน่วย ยอดรวม รูปแบบ 1,250.00",
+   "actual": "msg=\"ทั้งหมด 8 คำสั่งซื้อ (เรียงจากใหม่ไปเก่า, เวลาไทย)\"; cards=8/DB 8; ลำดับตรง DB desc=true/true; วันที่ UI[0]=\"30/11/2026 14:57:09 น.\" vs DB→BKK \"30/11/2026 14:57:09\" (UTC 2026-11-30T07:57:09.321758+00:00); totals=165.00 บาท / 99.00 บาท / 1.00 บาท / 55.00 บาท / 1,781.25 บาท / 35.00 บาท / 2,501.00 บาท / 155.50 บาท; บิล 2,501: [\"น้ำเปล่า × 1 @ 1.00 บาท\",\"ชุดสุกี้รวมมิตร (Party Set) × 2 @ 1,250.00 บาท\"]",
+   "ev": "UC03-07_history_A.png"
+  },
+  {
+   "tc": "UC03-08",
+   "status": "Pass",
+   "expected": "คลิกบิล → #order/<uuid> แสดงรายการ จำนวน ราคาต่อหน่วย ยอดรวมบรรทัด ยอดรวมบิล วันเวลา ตรงกับ order_items; สถานะ \"ยืนยันแล้ว\"",
+   "actual": "{\"hash\":\"#order/065b0006-ba7a-4f86-a44f-77243d8a7675\",\"text\":\"รายละเอียดคำสั่งซื้อ วันเวลา: 30/11/2026 14:56:15 น. สถานะ: ยืนยันแล้ว ข้าวกะเพราหมูสับไข่ดาว 55.00 บาท × 2 110.00 บาท ส้มตำไทย 45.50 บาท × 1 45.50 บาท ยอดรวมบิล 155.50 บาท กลับไปรายการประวัติ\",\"lines\":[{\"name\":\"ข้าวกะเพราหมูสับไข่ดาว\",\"calc\":\"55.00 บาท × 2\",\"total\":\"110.00 บาท\"},{\"name\":\"ส้มตำไทย\",\"calc\":\"45.50 บาท × 1\",\"total\":\"45.50 บาท\"}],\"grand\":\"155.50 บาท\"}",
+   "ev": "UC03-08_detail_A1.png"
+  },
+  {
+   "tc": "UC03-09",
+   "status": "Pass",
+   "expected": "B (ยังไม่มีออเดอร์) เปิดประวัติ: แสดงข้อความสถานะว่างภาษาไทย ไม่มีรายการ (รันซ้ำ)",
+   "actual": "รันซ้ำ 14:59 น.: REST B orders=0; msg=\"ยังไม่มีประวัติการสั่งซื้อ เมื่อยืนยันสั่งซื้อแล้วรายการจะแสดงที่นี่\", cards=0 | ครั้งแรก 14:55 น. ได้ 'ทั้งหมด 1 คำสั่งซื้อ' (บิล 14:55:23 id3x1 70.00) ซึ่งเป็นออเดอร์ทดสอบของ 204 (862d53f4…) ที่สร้างคู่ขนานแล้วลบภายหลัง = การรบกวนจากการทดสอบคู่ขนาน ไม่ใช่บั๊ก; รันซ้ำโดยลบออเดอร์ mock ของ B (ของ 203 เอง) ชั่วคราวแล้วสร้างใหม่",
+   "ev": "UC03-09_empty_state_B_rerun.png, UC03-09_empty_state_B.png"
+  },
+  {
+   "tc": "UC03-10",
+   "status": "Pass",
+   "expected": "B เปิด #order/<uuid ของ A> และ A เปิด #order/<uuid ของ B> → \"ไม่พบคำสั่งซื้อนี้\" ไม่เห็นข้อมูลอีกฝ่าย; uuid ไม่มีจริง/ผิดรูปก็ไม่พบ",
+   "actual": "B→A: msg=\"ไม่พบคำสั่งซื้อนี้ กลับไปรายการประวัติ\", detailShown=false, leak=false; A→B: msg=\"ไม่พบคำสั่งซื้อนี้ กลับไปรายการประวัติ\", shown=false, leak=false; uuid ศูนย์: \"ไม่พบคำสั่งซื้อนี้ กลับไปรายการประวัติ\"; ผิดรูป: \"ไม่พบคำสั่งซื้อนี้ กลับไปรายการประวัติ\"",
+   "ev": "UC03-10_B_opens_A_order.png, UC03-10_A_opens_B_order.png"
+  },
+  {
+   "tc": "UC03-11",
+   "status": "Pass",
+   "expected": "REST: A ขอ orders/order_items ของ B → []; A อ่าน order_items ทั้งหมดได้เฉพาะของตัวเอง; B ขอของ A → []; B เห็นแค่ 1 บิลของตน",
+   "actual": "A orders?id=eq.B1: 200 rows=0 | A order_items?order_id=eq.B1: 200 rows=0 | A orders?user_id=eq.B: 200 rows=0 | A order_items (all): 200 rows=19 | B orders?id=eq.A1: 200 rows=0 | B order_items?order_id=eq.A1: 200 rows=0 | B orders (all): 200 rows=1",
+   "ev": "UC03-11_rest_idor.json"
+  },
+  {
+   "tc": "UC03-12",
+   "status": "Pass",
+   "expected": "anon เรียก orders/order_items/RPC → 401/42501 หรือ []",
+   "actual": "anon GET orders: 401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges t | anon GET order_items: 401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges t | anon GET orders by id: 401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges t | anon INSERT orders: 401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges t | anon RPC: 401 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denie",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-13",
+   "status": "Pass",
+   "expected": "A เรียก REST INSERT/UPDATE/DELETE ตรงบน orders/order_items → ถูกปฏิเสธ ข้อมูลเดิมไม่เปลี่ยน (เขียนผ่าน RPC เท่านั้น)",
+   "actual": "A INSERT orders: 403 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges t | A INSERT order_items: 403 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges t | A UPDATE orders total: 403 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges t | A UPDATE order_items price: 403 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges t | A DELETE orders: 403 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges t | A DELETE order_items: 403 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges t ; A#1 หลังทดสอบ total=155.5 lines=2",
+   "ev": "UC03-13_direct_write_responses.json"
+  },
+  {
+   "tc": "UC03-14",
+   "status": "Pass",
+   "expected": "ส่ง price/unit_price/line_total/total/name ปลอมใน items → DB ใช้ราคาจริง (55.00) หรือปฏิเสธ; ส่ง total ระดับบนสุด → ถูกปฏิเสธ/ไม่มีผล",
+   "actual": "items ปลอม: 200 \"e5053bcb-70f4-4787-a43f-24a5d4c2f30b\" → DB {\"total\":55,\"items\":[{\"qty\":1,\"line_total\":55,\"menu_item_id\":1,\"name_snapshot\":\"ข้าวกะเพราหมูสับไข่ดาว\",\"unit_price_snapshot\":55}]}; arg total ระดับบน: 404 {\"code\":\"PGRST202\",\"details\":\"Searched for the function public.place_order with parameters items, price, total or with a single unnamed json/jsonb parameter, bu",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-15",
+   "status": "Pass",
+   "expected": "ส่ง user_id ของ B ใน items / เป็น arg → ออเดอร์เป็นของ A (auth.uid()) หรือถูกปฏิเสธ; B ไม่เห็นออเดอร์ใหม่",
+   "actual": "items.user_id=B: 200 owner=A; arg user_id: 404 {\"code\":\"PGRST202\",\"details\":\"Searched for the function public.place_order with parameters items, user_id or with a sing; orders ที่ B เห็น=0",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-16",
+   "status": "Pass",
+   "expected": "RPC สั่ง id11/id12 (is_available=false) และผสม id1+id11 → ถูกปฏิเสธทั้งบิล ไม่มีแถวค้าง; UI ไม่มีเมนู 11/12 ให้เลือก",
+   "actual": "400 {\"code\":\"P0001\",\"details\":\"UC03_ITEM_UNAVAILABLE\",\"hint\":null,\"message\":\"มีเมนูที่ไม่พร้อม | 400 {\"code\":\"P0001\",\"details\":\"UC03_ITEM_UNAVAILABLE\",\"hint\":null,\"message\":\"มีเมนูที่ไม่พร้อม | 400 {\"code\":\"P0001\",\"details\":\"UC03_ITEM_UNAVAILABLE\",\"hint\":null,\"message\":\"มีเมนูที่ไม่พร้อม; orders A ก่อน/หลัง=6/6; การ์ดบน UI=1,2,3,4,5,6,7,8,9,10",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-17",
+   "status": "Pass",
+   "expected": "qty 0/-1/1.5/\"a\"/100/1e12/null/ไม่มี, id ไม่มีจริง, ข้อมูลผิดรูป, ผสมดี+เสีย → ถูกปฏิเสธทั้งหมด ไม่มีแถวค้าง; qty 99 ผ่าน (boundary); รายการซ้ำรวมเป็นบรรทัดเดียว; UI แสดงข้อความไทยไม่เผยรายละเอียดระบบ",
+   "actual": "qty 0→400, qty -1→400, qty 1.5→400, qty \"a\"→400, qty 100→400, qty 1e12→400, qty null→400, no qty→400, id 999→400, id \"1;drop\"→400, items object→400, items string→400, valid+bad→400; orders ก่อน/หลัง=6/6/8; qty99→200 total=99; dup→200 lines=1 qty=3 total=165; UI guard=\"จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99 ต่อเมนู\" ตะกร้ายังอยู่=65.00 บาท | หมายเหตุ 203: สคริปต์ตัดสินครั้งแรกเป็น Fail เพราะตัวตรวจของผมนับ orders (8) หลังสร้างบิล boundary ที่ตั้งใจให้ผ่าน 2 บิล (qty99 + dup) แล้วเทียบกับ 6 ผิด; ข้อมูลจริง: เคสผิดทั้ง 13 ได้ 400 และ orders ก่อน/หลังเคสผิด = 6/6 ไม่มีแถวค้าง, 6→8 คือ 2 บิลที่ถูกต้อง (ตรวจกับ owner SQL แล้ว) → ตัดสิน Pass ตามเกณฑ์เดิม ไม่ได้ลดเกณฑ์",
+   "ev": "UC03-17_ui_bad_qty_message.png, UC03-17_rpc_responses.json"
+  },
+  {
+   "tc": "UC03-18",
+   "status": "Pass",
+   "expected": "เปลี่ยนชื่อ+ราคาเมนู id1 ชั่วคราว (55.00→59.00) หลังสั่ง → ประวัติ/รายละเอียด/DB ของบิลเดิมยังเป็นชื่อเดิมและ 55.00 (ยอด 155.50); แล้วคืนค่าทันที",
+   "actual": "เมนูบนเว็บตอนนั้น=\"ข้าว ข้าวกะเพราหมูสับไข่ดาว (ทดสอบเปลี่ยนชื่อชั่วคราว) 59.00 บาท + เลือก\"; history line=\"ข้าวกะเพราหมูสับไข่ดาว × 2 @ 55.00 บาท\" total=155.50 บาท; detail={\"name\":\"ข้าวกะเพราหมูสับไข่ดาว\",\"calc\":\"55.00 บาท × 2\",\"total\":\"110.00 บาท\"} grand=155.50 บาท; DB snapshot=ข้าวกะเพราหมูสับไข่ดาว 55",
+   "ev": "UC03-18_snapshot_after_price_change.png"
+  },
+  {
+   "tc": "UC03-19",
+   "status": "Pass",
+   "expected": "B สั่ง id6 (มี & ()) และ id7 (ชื่อยาว) → ประวัติ/รายละเอียดแสดงชื่อถูกต้อง & ถูก escape ไม่ render HTML ไม่ล้นที่ 360px",
+   "actual": "list text=\"ไก่ทอดหาดใหญ่ (3 ชิ้น) & ข้าวเหนียว × 1 @ 89.75 บาท ข้าวมันไก่ต้ม-ทอด ผสม พิเศษ เพิ่มเลือด เพิ่มตับ ไม่ใส่ผักชี (ชื่อยาวมากเพื่อทดสอบการตัดบรรทัด) × 1 @ 120.00 \"; html มี &amp;=true; overflowX list=false, detail=false; detail grand=209.75 บาท",
+   "ev": "UC03-19_special_names_B_360.png, UC03-19_special_names_detail_360.png"
+  },
+  {
+   "tc": "UC03-20",
+   "status": "Pass",
+   "expected": "หน้าประวัติ/รายละเอียดที่ 360px อ่านได้ ไม่ล้นแนวนอน",
+   "actual": "overflowX list=false, detail=false; cards=8",
+   "ev": "UC03-20_history_360.png, UC03-20_detail_360.png"
+  },
+  {
+   "tc": "UC03-21",
+   "status": "Pass",
+   "expected": "US-101 + UC02 ชุดเต็มผ่านบน v1.2.0",
+   "actual": "US-101 (run4 suite, ไม่ล็อกอิน) 21/21 Pass; UC02 ชุด Run 1 รันซ้ำ (ยกเว้น UC02-02 ที่ครอบคลุมใน UC02 Run 2) 19/19 Pass รวม UC02-07 guard ไม่ล็อกอิน, AB isolation, logout/back/refresh, ชื่อพิเศษ, 360px, CSP; ชื่อ B คืนเป็น Mock User B แล้ว",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-22",
+   "status": "Pass",
+   "expected": "ก่อน/หลัง: เมนู 12/10/1,781.25; ออเดอร์ทดสอบที่เกินถูกลบ เหลือ mock v1.2 ที่ประกาศ",
+   "actual": "ก่อน: orders/order_items 0/0, เมนู 12/10/1,781.25, users 2. UC03-18 เปลี่ยนชื่อ+ราคา id1 ชั่วคราว ~14:58:2x แล้วคืนค่าเดิมตรงตัว ~14:58:40 ตรวจ 1,781.25. ลบเฉพาะ 6 ออเดอร์ทดสอบเกินของ A (15 order_items). หลัง (~15:07): orders 3 / order_items 6 (A 2 บิล, B 1 บิล), เมนู 12/10/1,781.25, users 2, profiles Mock User A/B",
+   "ev": "UC03-22_baseline.txt"
+  },
+  {
+   "tc": "MOCK/B1",
+   "status": "Pass",
+   "expected": "(mock data v1.2, สร้างใหม่) B สั่ง id6 x1 + id7 x1 ผ่าน UI → 1 ออเดอร์ total 209.75 ประวัติแสดง 1 บิล",
+   "actual": "B orders=1, id=5a5f5881-ebb8-47bb-bc76-3f1453f5334b, total=209.75, history cards=1",
+   "ev": ""
+  },
+  {
+   "tc": "EXTRA/CSP",
+   "status": "Pass",
+   "expected": "ไม่มี CSP violation / dialog แปลกปลอมระหว่างทดสอบ UC03",
+   "actual": "CSP/dialog=0; console errors=2: [\"Failed to load resource: the server responded with a status of 400 ()\",\"บันทึกคำสั่งซื้อไม่สำเร็จ: P0001 จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99\"]",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-21/US-101 TC-01",
+   "status": "Pass",
+   "expected": "10 รายการ ตามลำดับ sort_order ชื่อ/ราคาตรง CSV",
+   "actual": "10 รายการ: 1:55.00 บาท, 2:65.00 บาท, 3:70.00 บาท, 4:50.00 บาท, 5:45.50 บาท, 6:89.75 บาท, 7:120.00 บาท, 8:1.00 บาท, 9:35.00 บาท, 10:1,250.00 บาท",
+   "ev": "us101_r05_TC-01_desktop_menu.png"
+  },
+  {
+   "tc": "UC03-21/US-101 TC-02",
+   "status": "Pass",
+   "expected": "id 11,12 ไม่แสดง",
+   "actual": "ids แสดง: 1,2,3,4,5,6,7,8,9,10",
+   "ev": "us101_r05_TC-01_desktop_menu.png"
+  },
+  {
+   "tc": "UC03-21/US-101 TC-03",
+   "status": "Pass",
+   "expected": "รายการไม่มีรูป/ไม่มี category แสดงได้ ไม่มีรูปแตก",
+   "actual": "id4 placeholder=true, id9 cat=\"\" price=35.00 บาท, รูปแตก=0",
+   "ev": "us101_r05_TC-01_desktop_menu.png"
+  },
+  {
+   "tc": "UC03-21/US-101 TC-04",
+   "status": "Pass",
+   "expected": "1.00 / 1,250.00 / 45.50 / 89.75",
+   "actual": "1.00 บาท / 1,250.00 บาท / 45.50 บาท / 89.75 บาท",
+   "ev": "us101_r05_TC-01_desktop_menu.png"
+  },
+  {
+   "tc": "UC03-21/US-101 TC-05",
+   "status": "Pass",
+   "expected": "ชื่อยาว/อักขระพิเศษแสดงครบ ไม่ล้น",
+   "actual": "[{\"sw\":136,\"cw\":136,\"cardOver\":false},{\"sw\":136,\"cw\":136,\"cardOver\":false}] name6=\"ไก่ทอดหาดใหญ่ (3 ชิ้น) & ข้าวเหนียว\"",
+   "ev": "us101_r05_TC-01_desktop_menu.png"
+  },
+  {
+   "tc": "UC03-21/US-101 TC-06",
+   "status": "Pass",
+   "expected": "ยังไม่มีรายการ, 0 ชิ้น, 0.00 บาท",
+   "actual": "ยังไม่มีรายการ, 0 ชิ้น, 0.00 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-21/US-101 TC-07",
+   "status": "Pass",
+   "expected": "id1: 55.00 บาท x 1 = 55.00 บาท; รวม 1 ชิ้น 55.00 บาท",
+   "actual": "id1: 55.00 บาท x 1 = 55.00 บาท; รวม 1 ชิ้น 55.00 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-21/US-101 TC-08",
+   "status": "Pass",
+   "expected": "id2: 65.00 บาท x 3 = 195.00 บาท; รวม 3 ชิ้น 195.00 บาท",
+   "actual": "id2: 65.00 บาท x 3 = 195.00 บาท; รวม 3 ชิ้น 195.00 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-21/US-101 TC-09",
+   "status": "Pass",
+   "expected": "id8: 1.00 บาท x 10 = 10.00 บาท; รวม 10 ชิ้น 10.00 บาท",
+   "actual": "id8: 1.00 บาท x 10 = 10.00 บาท; รวม 10 ชิ้น 10.00 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-21/US-101 TC-10",
+   "status": "Pass",
+   "expected": "id1: 55.00 บาท x 2 = 110.00 บาท; id3: 70.00 บาท x 1 = 70.00 บาท; id5: 45.50 บาท x 3 = 136.50 บาท; รวม 6 ชิ้น 316.50 บาท",
+   "actual": "id1: 55.00 บาท x 2 = 110.00 บาท; id3: 70.00 บาท x 1 = 70.00 บาท; id5: 45.50 บาท x 3 = 136.50 บาท; รวม 6 ชิ้น 316.50 บาท",
+   "ev": "us101_r05_TC-10_desktop.png"
+  },
+  {
+   "tc": "UC03-21/US-101 TC-11",
+   "status": "Pass",
+   "expected": "id1: 55.00 บาท x 3 = 165.00 บาท; id2: 65.00 บาท x 2 = 130.00 บาท; รวม 5 ชิ้น 295.00 บาท",
+   "actual": "id1: 55.00 บาท x 3 = 165.00 บาท; id2: 65.00 บาท x 2 = 130.00 บาท; รวม 5 ชิ้น 295.00 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-21/US-101 TC-12",
+   "status": "Pass",
+   "expected": "id1: 55.00 บาท x 1 = 55.00 บาท; id2: 65.00 บาท x 1 = 65.00 บาท; id3: 70.00 บาท x 1 = 70.00 บาท; id4: 50.00 บาท x 1 = 50.00 บาท; id5: 45.50 บาท x 1 = 45.50 บาท; id6: 89.75 บาท x 1 = 89.75 บาท; id7: 120.00 บาท x 1 = 120.00 บาท; id8: 1.00 บาท x 1 = 1.00 บาท; id9: 35.00 บาท x 1 = 35.00 บาท; id10: 1,250.00 บาท x 1 = 1,250.00 บาท; รวม 10 ชิ้น 1,781.25 บาท",
+   "actual": "id1: 55.00 บาท x 1 = 55.00 บาท; id2: 65.00 บาท x 1 = 65.00 บาท; id3: 70.00 บาท x 1 = 70.00 บาท; id4: 50.00 บาท x 1 = 50.00 บาท; id5: 45.50 บาท x 1 = 45.50 บาท; id6: 89.75 บาท x 1 = 89.75 บาท; id7: 120.00 บาท x 1 = 120.00 บาท; id8: 1.00 บาท x 1 = 1.00 บาท; id9: 35.00 บาท x 1 = 35.00 บาท; id10: 1,250.00 บาท x 1 = 1,250.00 บาท; รวม 10 ชิ้น 1,781.25 บาท",
+   "ev": "us101_r05_TC-12_all.png"
+  },
+  {
+   "tc": "UC03-21/US-101 TC-13",
+   "status": "Pass",
+   "expected": "id5: 45.50 บาท x 2 = 91.00 บาท; id6: 89.75 บาท x 1 = 89.75 บาท; รวม 3 ชิ้น 180.75 บาท",
+   "actual": "id5: 45.50 บาท x 2 = 91.00 บาท; id6: 89.75 บาท x 1 = 89.75 บาท; รวม 3 ชิ้น 180.75 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-21/US-101 TC-14",
+   "status": "Pass",
+   "expected": "id10: 1,250.00 บาท x 2 = 2,500.00 บาท; id8: 1.00 บาท x 1 = 1.00 บาท; รวม 3 ชิ้น 2,501.00 บาท",
+   "actual": "id10: 1,250.00 บาท x 2 = 2,500.00 บาท; id8: 1.00 บาท x 1 = 1.00 บาท; รวม 3 ชิ้น 2,501.00 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-21/US-101 TC-15",
+   "status": "Pass",
+   "expected": "รีเฟรชแล้วว่าง 0.00 บาท",
+   "actual": "lines=0, 0 ชิ้น, 0.00 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-21/US-101 TC-17",
+   "status": "Pass",
+   "expected": "1280px ทำ TC-10 ได้ ไม่ล้นแนวนอน",
+   "actual": "lines=3, 316.50 บาท, overflowX=false",
+   "ev": "us101_r05_TC-10_desktop.png"
+  },
+  {
+   "tc": "UC03-21/US-101 TC-16",
+   "status": "Pass",
+   "expected": "360px ทำ TC-07, TC-10 ได้ ไม่ล้นแนวนอน",
+   "actual": "TC-07 lines=1 55.00 บาท; TC-10 lines=3 316.50 บาท; overflowX=false; BUG-001: ตรวจ 60 ตำแหน่งเลื่อน พบปุ่มทับ=0; ตอนเห็นยอดรวม ปุ่ม={\"display\":\"block\",\"visibility\":\"hidden\",\"opacity\":\"0\",\"hidden\":false,\"inert\":false,\"tabindex\":\"-1\",\"ariaHidden\":\"true\"}; ปุ่มแสดงตอนอยู่บนสุด=true",
+   "ev": "us101_r05_TC-16_mobile360_full.png"
+  },
+  {
+   "tc": "UC03-21/US-101 TC-18",
+   "status": "Pass",
+   "expected": "ไม่มี console error",
+   "actual": "errors=0 ; warnings=0 ",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-21/US-101 TC-18b",
+   "status": "Pass",
+   "expected": "(ตรวจ OBS-01) เมื่อโหลดเมนูล้มเหลว ต้องมี console.error และข้อความแจ้งผู้ใช้",
+   "actual": "console.error=[\"Failed to load resource: net::ERR_FAILED\",\"โหลดเมนูไม่สำเร็จ: Failed to fetch \"]; ข้อความ=\"⚠️ ไม่สามารถโหลดเมนูได้ในขณะนี้ กรุณาลองใหม่อีกครั้งลองใหม่\"",
+   "ev": "us101_r05_OBS-01_load_error.png"
+  },
+  {
+   "tc": "UC03-21/US-101 TC-03b",
+   "status": "Pass",
+   "expected": "(201 ขอ) รูปโหลดไม่ได้ ต้องมี fallback ไม่มีรูปแตก และไม่มี CSP error",
+   "actual": "id1 {\"img\":false,\"broken\":false,\"ph\":false,\"name\":\"ข้าวกะเพราหมูสับไข่ดาว\"}; CSP errors=[]; console errors อื่น=[\"Failed to load resource: the server responded with a status of 404 (Not Found)\"]",
+   "ev": "us101_r05_TC-03b_image_fallback.png"
+  },
+  {
+   "tc": "UC03-21/US-101 RT-SQLI06",
+   "status": "Pass",
+   "expected": "(ตรวจซ้ำ SQLI-06) เมื่อ API คืน error ที่มีชื่อคอลัมน์ หน้าจอต้องแสดงข้อความทั่วไป ไม่มีชื่อคอลัมน์/รหัส error ดิบ",
+   "actual": "ข้อความบนจอ=\"⚠️ ไม่สามารถโหลดเมนูได้ในขณะนี้ กรุณาลองใหม่อีกครั้งลองใหม่\"; คำต้องห้ามที่พบ=[]; console.error=[\"Failed to load resource: the server responded with a status of 400 (Bad Request)\",\"โหลดเมนูไม่สำเร็จ: HTTP 400 {\\\"code\\\":\\\"42703\\\",\\\"details\\\":null,\\\"hint\\\":null,\\\"message\\\":\\\"column menu_items.nosuchcol does not exist\\\"}\"]",
+   "ev": "us101_r05_RT-SQLI06_generic_error.png"
+  },
+  {
+   "tc": "UC03-21/UC02-01",
+   "status": "Pass",
+   "expected": "ยังไม่ล็อกอิน: มีปุ่ม \"เข้าสู่ระบบด้วย Google\" ไม่มีชื่อผู้ใช้/ปุ่มออก",
+   "actual": "google=\"เข้าสู่ระบบด้วย Google\", logout=false, form=true",
+   "ev": "uc02full_UC02-01_logged_out.png"
+  },
+  {
+   "tc": "UC03-21/UC02-M1",
+   "status": "Pass",
+   "expected": "กดเข้าสู่ระบบโดยไม่กรอก ต้องไม่ส่ง/ไม่ล็อกอิน",
+   "actual": "{\"valid\":false,\"logout\":false}",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-21/UC02-M2",
+   "status": "Pass",
+   "expected": "รหัสผิด: ไม่ล็อกอิน แสดงข้อความทั่วไป ไม่มี error ดิบ",
+   "actual": "{\"msg\":\"อีเมลหรือรหัสผ่านไม่ถูกต้อง\",\"logout\":false}",
+   "ev": "uc02full_UC02-M2_wrong_password.png"
+  },
+  {
+   "tc": "UC03-21/UC02-M3",
+   "status": "Pass",
+   "expected": "อีเมลรูปแบบผิด ต้องไม่ผ่าน validation",
+   "actual": "checkValidity=false",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-21/UC02-07",
+   "status": "Pass",
+   "expected": "ไม่ล็อกอิน: กดยืนยันสั่งซื้อ ต้องแจ้งให้ล็อกอิน ไม่บันทึก/ไม่เปิดประวัติ; ไม่มีปุ่มประวัติ",
+   "actual": "confirmDisabled=false; guard=\"กรุณาเข้าสู่ระบบก่อนยืนยันคำสั่งซื้อ\"; historyOpen=false; btn-history=false; ตะกร้ายังคง 55.00 บาท",
+   "ev": "uc02full_UC02-07_guard.png"
+  },
+  {
+   "tc": "UC03-21/UC02-03",
+   "status": "Pass",
+   "expected": "ล็อกอิน A: แสดงชื่อ/อีเมล + ปุ่มออกจากระบบ",
+   "actual": "bar=\"เข้าสู่ระบบแล้ว Mock User A uc02.user.a@example.com ประวัติการสั่งซื้อ ออกจากระบบ\"",
+   "ev": "uc02full_UC02-03_logged_in_A.png"
+  },
+  {
+   "tc": "UC03-21/UC02-04",
+   "status": "Pass",
+   "expected": "ไม่มี token/code ค้างใน URL",
+   "actual": "url=https://vibecode-office-food.vercel.app/",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-21/UC02-06",
+   "status": "Pass",
+   "expected": "ล็อกอินแล้วคำนวณถูก: ตะกร้าเดิมก่อนล็อกอิน id1x1 + TC-10 (id1x2,id3x1,id5x3) = id1x3 165.00 + 70.00 + 136.50 = 7 ชิ้น 371.50",
+   "actual": "{\"qty\":\"7 ชิ้น\",\"total\":\"371.50 บาท\",\"lines\":3}",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-21/UC02-11",
+   "status": "Pass",
+   "expected": "refresh ขณะล็อกอิน: ยังล็อกอิน ตะกร้า 0.00 (BA-C2)",
+   "actual": "logout=true; {\"qty\":\"0 ชิ้น\",\"total\":\"0.00 บาท\",\"lines\":0}",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-21/UC02-08",
+   "status": "Pass",
+   "expected": "ออกจากระบบ: กลับเป็นไม่ล็อกอิน ไม่มี session ใน storage",
+   "actual": "logout=false, form=true, sbKeys=[]",
+   "ev": "uc02full_UC02-08_logged_out.png"
+  },
+  {
+   "tc": "UC03-21/UC02-09",
+   "status": "Pass",
+   "expected": "หลัง logout กด Back/Refresh ต้องยังออกจากระบบ",
+   "actual": "back→about:blank แล้วกลับเข้าหน้าแอป logout=false; afterReload logout=false",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-21/UC02-10",
+   "status": "Pass",
+   "expected": "หลัง logout refresh token เดิมต้องใช้ไม่ได้ (บันทึกพฤติกรรม access token)",
+   "actual": "refresh_token เดิม → HTTP 400; /auth/v1/user ด้วย access token เดิม → HTTP 403 {\"code\":403,\"error_code\":\"session_not_found\",\"msg\":\"Session from session_id claim in JWT d; REST profiles ด้วย access token เดิม → HTTP 200 [{\"id\":\"a8d807b4-7b9b-4b44-ad93-dbd2dfc716fd\"}]",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-21/UC02-15",
+   "status": "Pass",
+   "expected": "callback ด้วย code ปลอม: ไม่ล็อกอิน URL ถูกล้าง ไม่มี error ดิบบนจอ",
+   "actual": "logout=false; url=https://vibecode-office-food.vercel.app/; authMsg=\"\"",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-21/UC02-15b",
+   "status": "Pass",
+   "expected": "hash token ปลอม: ไม่ล็อกอิน และ token ถูกลบออกจาก URL",
+   "actual": "logout=false; url=https://vibecode-office-food.vercel.app/",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-21/UC02-19",
+   "status": "Pass",
+   "expected": "กดล็อกอิน/ออกซ้ำเร็วๆ ไม่ error สถานะถูก",
+   "actual": "afterLogin logout=true; afterLogout logout=false; errs=[]",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-21/UC02-AB",
+   "status": "Pass",
+   "expected": "แยกผู้ใช้ (AC13): A เห็นเฉพาะ profile ตัวเอง อ่าน/แก้ของ B ไม่ได้; anon อ่าน profiles ไม่ได้",
+   "actual": "A sees [\"uc02.user.a@example.com\"]; A read B → []; A PATCH B → HTTP 200 []; anon → HTTP 401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the curr",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-21/UC02-18",
+   "status": "Pass",
+   "expected": "ชื่อมี <b>&\" และยาว: escape ไม่ render เป็น HTML ไม่ล้นที่ 360px",
+   "actual": "{\"html\":false,\"text\":\"เข้าสู่ระบบแล้ว Mock User B uc02.user.b@example.com ประวัติการสั่งซื้อ ออกจากระบบ\",\"ox\":false}",
+   "ev": "uc02full_UC02-18_20_special_name_360.png"
+  },
+  {
+   "tc": "UC03-21/UC02-20",
+   "status": "Pass",
+   "expected": "360px: ล็อกอิน/สั่ง/ออก ไม่ล้นแนวนอน ยอดถูก",
+   "actual": "{\"qty\":\"2 ชิ้น\",\"total\":\"1,251.00 บาท\",\"lines\":2}; overflowX login=false logout=false",
+   "ev": ""
+  },
+  {
+   "tc": "UC03-21/UC02-21",
+   "status": "Pass",
+   "expected": "ไม่มี CSP violation ทุก flow; console error อื่นบันทึกไว้",
+   "actual": "CSP=0; console error ทั้งหมด=2: [\"Failed to load resource: the server responded with a status of 400 ()\",\"ล็อกอินด้วยอีเมลไม่สำเร็จ: Invalid login credentials\"]",
+   "ev": ""
+  }
+ ]
+}
