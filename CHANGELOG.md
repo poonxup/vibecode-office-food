@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.1.1 — 2026-11-30 — UC02 เปิดปุ่ม Google หลังเจ้าของเปิด provider
+- ตั้ง `AUTH_PROVIDERS.google = true` ใน `js/config.js` หลังเจ้าของเปิด Google provider ใน Supabase (201 ยืนยัน `/auth/v1/authorize?provider=google` ได้ 302 ไปหน้า Google Sign in)
+- `redirectTo` ของ Google OAuth ใช้ค่าคงที่ `AUTH_REDIRECT_URL = https://vibecode-office-food.vercel.app` (ไม่ใช้ `location.origin`) และยังเป็น OAuth 2.0 + PKCE (`flowType: 'pkce'`)
+- บันทึกความเสี่ยงที่ยอมรับ OBS-UC02-01 ใน `Design/Security/UC02_accepted_risks.md` ตามคำตัดสินของ 201 (Accepted risk / Info) และผลการตรวจของ 204
+- รวมรายงานและหลักฐาน UC02 Run 1 ของ 203 (`Design/Test Case/UC02_test_results_run1_v1.0.html` และไฟล์ประกอบ) โดยไม่แก้เนื้อหา
+- Email+Password, การปิดสมัครเอง (ACT-05) และพฤติกรรมเมนู US-101 เหมือนเดิม
+
 ## v1.1.0 — 2026-11-21 — UC02 เข้าสู่ระบบ (Social Login / ทางสำรอง Email+Password)
 - ผู้ให้บริการที่ใช้จริง: **ลำดับ 3 Email+Password** ด้วยบัญชี mockup ที่ผู้ดูแลสร้างให้ (signup ยังปิดตาม ACT-05)
   - ลำดับ 1 Google OAuth ทำไม่ได้ในรอบนี้: การสร้าง Google Cloud OAuth Client และการเปิด provider ใน Supabase Auth ต้องใช้บัญชีเจ้าของ (Dashboard / Management API) — connector ไม่มีเครื่องมือตั้งค่า Auth และเครื่องนี้ไม่มี Management API token

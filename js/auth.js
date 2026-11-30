@@ -1,7 +1,7 @@
 // auth.js — สถานะการล็อกอิน (UC02) และตัวช่วยให้ UC03 ใช้ต่อ
 // ใช้ supabase-js แบบ vendor (PKCE, flowType 'pkce') ไม่มี secret ฝั่ง client
 import { createClient } from "./vendor/supabase.js";
-import { SUPABASE_URL, SUPABASE_KEY, AUTH_PROVIDERS } from "./config.js";
+import { SUPABASE_URL, SUPABASE_KEY, AUTH_PROVIDERS, AUTH_REDIRECT_URL } from "./config.js";
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: {
@@ -132,9 +132,9 @@ export async function consumeAuthCallback() {
   stripAuthParamsFromUrl();
 }
 
-/** เดินสาย OAuth 2.0 + PKCE (Google) — redirectTo เป็น origin ปัจจุบันเท่านั้น */
+/** เดินสาย OAuth 2.0 + PKCE (Google) — redirectTo คงที่ที่ AUTH_REDIRECT_URL (โดเมน Production) */
 export async function signInWithGoogle() {
-  const redirectTo = `${window.location.origin}${window.location.pathname}`;
+  const redirectTo = AUTH_REDIRECT_URL;
   return supabase.auth.signInWithOAuth({
     provider: "google",
     options: {
