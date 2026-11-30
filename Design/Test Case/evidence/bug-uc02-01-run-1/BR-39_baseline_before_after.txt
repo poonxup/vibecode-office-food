@@ -1,0 +1,6 @@
+BUG-UC02-01 Run 1 — baseline (SQL via Supabase MCP, read-only except the one test-order delete)
+BEFORE 2026-11-30 19:01:16 ICT: menu 12 / available 10 / sum(available) 1,781.25 · orders/order_items 3/6 (065b0006-ba7a-4f86-a44f-77243d8a7675, 5a5f5881-ebb8-47bb-bc76-3f1453f5334b, f10caf72-510c-4afd-9fb5-a28f09e2dfa4) · auth.users 2 (A/B email_confirmed) · metadata A {"mock":true,"full_name":"Mock User A"}, B {"mock":true,"full_name":"Mock User B"} · profiles Mock User A/uc02.user.a@example.com, Mock User B/uc02.user.b@example.com · schema md5 92ddb97e62044e5d6511a6efcb3fb42f
+WRITES during run: regression UC03-01 created order c24b1b20-42e4-427f-a145-b60fea2409cf (user A, 36.00, 2 items) at 19:17:49 ICT
+CLEANUP 19:18:10 ICT: DELETE order_items WHERE order_id = c24b1b20-… (2 rows) + DELETE orders WHERE id = c24b1b20-… AND user_id = A (1 row)
+AFTER 2026-11-30 19:18:18 ICT: menu 12/10/1,781.25 · orders/items 3/6 (same 3 ids) · users 2 · metadata A/B jsonb equality = true/true · profiles unchanged · schema md5 92ddb97e62044e5d6511a6efcb3fb42f (same)
+No metadata/profile changes were made in this run. User B was not used (reserved for 204). No signup accounts were created.

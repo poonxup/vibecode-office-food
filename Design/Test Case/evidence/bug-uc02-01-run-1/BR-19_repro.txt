@@ -1,0 +1,6 @@
+BR-19 (Fail, Low) — token params left in URL when an error is present (v1.3.1, e83d02b)
+1) open https://vibecode-office-food.vercel.app/#access_token=eyFAKE.eyFAKE.sig&refresh_token=fakeRT123&error=access_denied&error_description=fakedesc
+   → generic message shown ✔, not logged in ✔, nothing in storage ✔, BUT URL after clean = /#access_token=eyFAKE.eyFAKE.sig&refresh_token=fakeRT123 ✘
+2) open /?access_token=qFAKE&error=access_denied → URL after clean = /?access_token=qFAKE ✘
+3) control: open /#access_token=eyFAKE.eyFAKE.sig&refresh_token=fakeRT123 (no error) → URL cleaned to / ✔ (so only the error path leaves tokens)
+Cause (read-only look at js/auth.js): AUTH_ERROR_PARAMS = error, error_description, error_code, error_uri; AUTH_ERROR_LEFTOVER_PARAMS = state, sb, code — access_token, refresh_token, expires_in, expires_at, token_type, provider_token, provider_refresh_token are not in the removal list, and when an error is present the normal session-from-URL cleanup does not run.

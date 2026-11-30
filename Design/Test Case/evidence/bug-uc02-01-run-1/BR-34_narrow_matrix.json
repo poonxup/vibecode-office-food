@@ -1,0 +1,302 @@
+[
+ {
+  "w": 360,
+  "lab": "BR-03",
+  "vis": true,
+  "inTop": true,
+  "ox": false,
+  "ovBtn": false,
+  "ovPill": false,
+  "ovSum": false,
+  "ovConfirm": false,
+  "ovH1": false,
+  "NR": true,
+  "UC": true,
+  "rect": {
+   "l": 32,
+   "r": 352,
+   "t": 76,
+   "b": 109
+  }
+ },
+ {
+  "w": 360,
+  "lab": "BR-05",
+  "vis": true,
+  "inTop": true,
+  "ox": false,
+  "ovBtn": false,
+  "ovPill": false,
+  "ovSum": false,
+  "ovConfirm": false,
+  "ovH1": false,
+  "NR": true,
+  "UC": true,
+  "rect": {
+   "l": 32,
+   "r": 352,
+   "t": 76,
+   "b": 109
+  }
+ },
+ {
+  "w": 360,
+  "lab": "BR-06",
+  "vis": true,
+  "inTop": true,
+  "ox": false,
+  "ovBtn": false,
+  "ovPill": false,
+  "ovSum": false,
+  "ovConfirm": false,
+  "ovH1": false,
+  "NR": true,
+  "UC": true,
+  "rect": {
+   "l": 32,
+   "r": 352,
+   "t": 76,
+   "b": 109
+  }
+ },
+ {
+  "w": 360,
+  "lab": "BR-09",
+  "vis": true,
+  "inTop": true,
+  "ox": false,
+  "ovBtn": false,
+  "ovPill": false,
+  "ovSum": false,
+  "ovConfirm": false,
+  "ovH1": false,
+  "NR": true,
+  "UC": true,
+  "rect": {
+   "l": 32,
+   "r": 352,
+   "t": 76,
+   "b": 109
+  }
+ },
+ {
+  "w": 360,
+  "lab": "BR-15",
+  "vis": true,
+  "inTop": true,
+  "ox": false,
+  "ovBtn": false,
+  "ovPill": false,
+  "ovSum": false,
+  "ovConfirm": false,
+  "ovH1": false,
+  "NR": true,
+  "UC": true,
+  "rect": {
+   "l": 32,
+   "r": 352,
+   "t": 76,
+   "b": 109
+  }
+ },
+ {
+  "w": 640,
+  "lab": "BR-03",
+  "vis": true,
+  "inTop": true,
+  "ox": false,
+  "ovBtn": false,
+  "ovPill": false,
+  "ovSum": false,
+  "ovConfirm": false,
+  "ovH1": false,
+  "NR": true,
+  "UC": true,
+  "rect": {
+   "l": 300,
+   "r": 620,
+   "t": 76,
+   "b": 109
+  }
+ },
+ {
+  "w": 640,
+  "lab": "BR-05",
+  "vis": true,
+  "inTop": true,
+  "ox": false,
+  "ovBtn": false,
+  "ovPill": false,
+  "ovSum": false,
+  "ovConfirm": false,
+  "ovH1": false,
+  "NR": true,
+  "UC": true,
+  "rect": {
+   "l": 300,
+   "r": 620,
+   "t": 76,
+   "b": 109
+  }
+ },
+ {
+  "w": 640,
+  "lab": "BR-06",
+  "vis": true,
+  "inTop": true,
+  "ox": false,
+  "ovBtn": false,
+  "ovPill": false,
+  "ovSum": false,
+  "ovConfirm": false,
+  "ovH1": false,
+  "NR": true,
+  "UC": true,
+  "rect": {
+   "l": 300,
+   "r": 620,
+   "t": 76,
+   "b": 109
+  }
+ },
+ {
+  "w": 640,
+  "lab": "BR-09",
+  "vis": true,
+  "inTop": true,
+  "ox": false,
+  "ovBtn": false,
+  "ovPill": false,
+  "ovSum": false,
+  "ovConfirm": false,
+  "ovH1": false,
+  "NR": true,
+  "UC": true,
+  "rect": {
+   "l": 300,
+   "r": 620,
+   "t": 76,
+   "b": 109
+  }
+ },
+ {
+  "w": 640,
+  "lab": "BR-15",
+  "vis": true,
+  "inTop": true,
+  "ox": false,
+  "ovBtn": false,
+  "ovPill": false,
+  "ovSum": false,
+  "ovConfirm": false,
+  "ovH1": false,
+  "NR": true,
+  "UC": true,
+  "rect": {
+   "l": 300,
+   "r": 620,
+   "t": 76,
+   "b": 109
+  }
+ },
+ {
+  "w": 641,
+  "lab": "BR-03",
+  "vis": true,
+  "inTop": true,
+  "ox": false,
+  "ovBtn": false,
+  "ovPill": false,
+  "ovSum": false,
+  "ovConfirm": false,
+  "ovH1": false,
+  "NR": true,
+  "UC": true,
+  "rect": {
+   "l": 301,
+   "r": 621,
+   "t": 76,
+   "b": 109
+  }
+ },
+ {
+  "w": 641,
+  "lab": "BR-05",
+  "vis": true,
+  "inTop": true,
+  "ox": false,
+  "ovBtn": false,
+  "ovPill": false,
+  "ovSum": false,
+  "ovConfirm": false,
+  "ovH1": false,
+  "NR": true,
+  "UC": true,
+  "rect": {
+   "l": 301,
+   "r": 621,
+   "t": 76,
+   "b": 109
+  }
+ },
+ {
+  "w": 641,
+  "lab": "BR-06",
+  "vis": true,
+  "inTop": true,
+  "ox": false,
+  "ovBtn": false,
+  "ovPill": false,
+  "ovSum": false,
+  "ovConfirm": false,
+  "ovH1": false,
+  "NR": true,
+  "UC": true,
+  "rect": {
+   "l": 301,
+   "r": 621,
+   "t": 76,
+   "b": 109
+  }
+ },
+ {
+  "w": 641,
+  "lab": "BR-09",
+  "vis": true,
+  "inTop": true,
+  "ox": false,
+  "ovBtn": false,
+  "ovPill": false,
+  "ovSum": false,
+  "ovConfirm": false,
+  "ovH1": false,
+  "NR": true,
+  "UC": true,
+  "rect": {
+   "l": 301,
+   "r": 621,
+   "t": 76,
+   "b": 109
+  }
+ },
+ {
+  "w": 641,
+  "lab": "BR-15",
+  "vis": true,
+  "inTop": true,
+  "ox": false,
+  "ovBtn": false,
+  "ovPill": false,
+  "ovSum": false,
+  "ovConfirm": false,
+  "ovH1": false,
+  "NR": true,
+  "UC": true,
+  "rect": {
+   "l": 301,
+   "r": 621,
+   "t": 76,
+   "b": 109
+  }
+ }
+]
