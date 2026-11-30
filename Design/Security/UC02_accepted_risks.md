@@ -1,6 +1,6 @@
 # UC02 — ความเสี่ยงที่ยอมรับ (Accepted Risks) และทางเลือกของเจ้าของ
 
-เจ้าของไฟล์: 202 Vibe Code Agent · อ้างอิง: 203 `UC02_test_results_run1_v1.0.html`, 204 ประเมินและตรวจยืนยัน OBS-UC02-01, 204 `UC02_UC03_active_security_test_v1.0.html` (commit 098afad), 203 `UC02_test_results_run2_v1.0.html` / `UC03_test_results_run1_v1.0.html` (commit 374f10f), 204 `UC04_active_security_test_v1.0.html` (commit 53bec63) · ครอบคลุม UC02, UC03 และ UC04 · เวอร์ชันแอป: 1.2.0 (UC02–UC03) / 1.3.0 (UC04)
+เจ้าของไฟล์: 202 Vibe Code Agent · อ้างอิง: 203 `UC02_test_results_run1_v1.0.html`, 204 ประเมินและตรวจยืนยัน OBS-UC02-01, 204 `UC02_UC03_active_security_test_v1.0.html` (commit 098afad), 203 `UC02_test_results_run2_v1.0.html` / `UC03_test_results_run1_v1.0.html` (commit 374f10f), 204 `UC04_active_security_test_v1.0.html` (commit 53bec63) · ครอบคลุม UC02, UC03 และ UC04 · เวอร์ชันแอป: 1.2.0 (UC02–UC03) / 1.3.0 (UC04) / 1.3.1 (BUG-UC02-01)
 
 ## ความเสี่ยงที่ยอมรับ
 
@@ -20,3 +20,9 @@
 |---|---|---|---|
 | O-4 | ลดอายุ JWT (เช่น 900 วินาที) ใน Supabase Auth settings | ทางเลือกของเจ้าของ | ลดช่องเวลาที่ access token เดิมยังใช้ได้หลัง logout แบบ global จากค่า default 3600 วินาที ไม่ได้แก้ในโค้ดแอป |
 | O-7 | จำกัด CSP `img-src` ให้เหลือ `'self'` กับโฮสต์รูปเมนูที่ใช้จริง แล้วตรวจด้วย `curl -I` และยืนยันว่ารูปเมนูในหน้าเว็บยังโหลดได้ | ทางเลือกของเจ้าของ | อ้างอิง OBS-UC04-SEC-01; ไม่ได้แก้ในโค้ดแอป |
+
+## สถานะ ACT-05
+
+| ID | รายละเอียด | สถานะ | หมายเหตุ |
+|---|---|---|---|
+| ACT-05 | เดิมปิด self-signup (`disable_signup: true`) ตาม ACT-05 | **ยกเลิกแล้ว ตาม D-UC02-03** (2026-11-30) | เจ้าของตัดสินเปิดให้ทุกคนสมัครได้เมื่อ 2026-11-30 ACT-05 จึงยกเลิก การสมัครด้วยอีเมลต้องยืนยันอีเมลก่อน (`mailer_autoconfirm: false`) |

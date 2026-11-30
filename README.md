@@ -1,7 +1,7 @@
 # Office Food Ordering
 
 Web App สั่งอาหารในออฟฟิศ: แสดงเมนู + ราคา (บาท) ให้เลือก และแสดงสรุปรายการที่สั่ง
-เวอร์ชัน **1.3.0** — UC04 แสดงชื่อ/อีเมล/avatar ของผู้ใช้ที่มุมขวาบน; UC03 ยืนยันสั่งซื้อ + ประวัติการสั่งซื้อ; UC02 เข้าสู่ระบบ (Email+Password และ Google OAuth) และ US-101 ยังใช้ได้เช่นเดิม
+เวอร์ชัน **1.3.1** — แก้ BUG-UC02-01 (แสดงข้อความไทยเมื่อ OAuth redirect กลับมาพร้อม error); UC04 แสดงชื่อ/อีเมล/avatar ของผู้ใช้ที่มุมขวาบน; UC03 ยืนยันสั่งซื้อ + ประวัติการสั่งซื้อ; UC02 เข้าสู่ระบบ (Email+Password และ Google OAuth) และ US-101 ยังใช้ได้เช่นเดิม
 
 - Hosting: Vercel (static site, ไม่มี build) — project `vibecode-office-food`, team rattakorn-1187
 - Database: Supabase project `vibecode-office-food` (ref `yhcjsgbffgabsmsybnle`, ap-southeast-1), schema `public`
@@ -65,7 +65,7 @@ Deploy อัตโนมัติจาก GitHub: push เข้า branch `ma
 
 ## เข้าสู่ระบบ (UC02)
 
-ทางที่ใช้งานได้ในเวอร์ชันนี้คือ **Email+Password** ด้วยบัญชีที่ผู้ดูแลสร้างให้ (ไม่เปิดสมัครเอง, ACT-05 ยังปิด) และ **Google OAuth** (เจ้าของเปิด provider ใน Supabase แล้ว)
+ทางที่ใช้งานได้ในเวอร์ชันนี้คือ **Email+Password** และ **Google OAuth** (เจ้าของเปิด provider ใน Supabase แล้ว) ตาม D-UC02-03 (2026-11-30) เจ้าของเปิดให้สมัครได้แล้ว (ACT-05 ยกเลิก) และการสมัครด้วยอีเมลต้องยืนยันอีเมลก่อน (`mailer_autoconfirm: false`)
 
 - ดูเมนูและใช้สรุปรายการได้โดยไม่ต้องล็อกอิน (พฤติกรรม US-101 เหมือนเดิม)
 - ปุ่ม "เข้าสู่ระบบด้วย Google" ใช้ OAuth 2.0 + PKCE โดย `redirectTo` คงที่ที่ `https://vibecode-office-food.vercel.app` (`AUTH_REDIRECT_URL` ใน `js/config.js`)
@@ -81,7 +81,8 @@ Deploy อัตโนมัติจาก GitHub: push เข้า branch `ma
 3. Authorized redirect URIs: `https://yhcjsgbffgabsmsybnle.supabase.co/auth/v1/callback`
 4. Supabase Dashboard → Authentication → Providers → Google: เปิดแล้วใส่ Client ID / Secret
 5. Authentication → URL Configuration: Site URL = `https://vibecode-office-food.vercel.app` และอนุญาต Redirect เฉพาะโดเมนของเรา (`https://vibecode-office-food.vercel.app/**` และ Vercel Preview ของโปรเจกต์นี้)
-6. คง "Allow new users to sign up" ปิดไว้ตาม ACT-05
+6. ตาม D-UC02-03: เปิด "Allow new users to sign up" (ACT-05 ยกเลิกแล้ว) และคงการยืนยันอีเมลก่อนใช้งาน (`mailer_autoconfirm: false`)
+7. ถ้า Google OAuth redirect กลับมาพร้อม `error` / `error_description` ใน query หรือ hash หน้าเว็บแสดงข้อความ "เข้าสู่ระบบด้วย Google ไม่สำเร็จ กรุณาลองใหม่" แล้วล้างพารามิเตอร์นั้นออกจาก URL (ไม่สะท้อนข้อความดิบจาก URL)
 
 ## ฐานข้อมูล
 

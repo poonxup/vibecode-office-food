@@ -14,6 +14,7 @@ import {
   clearAuthStorage,
   fetchOwnProfile,
   supabase,
+  MSG_OAUTH_REDIRECT_FAILED,
 } from "./auth.js";
 import {
   placeOrder,
@@ -37,6 +38,7 @@ let cachedProfile = null;
 let profileFetchSeq = 0;
 let headerDismissBound = false;
 let headerMediaBound = false;
+let pendingAuthRedirectMessage = null;
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -461,6 +463,7 @@ function renderAuthBar() {
   const loggedIn = isLoggedIn(currentSession);
   const user = currentSession && currentSession.user;
   if (loggedIn && user) {
+    pendingAuthRedirectMessage = null;
     const fromMeta = metadataNameOf(user);
     const profile = cachedProfile && cachedProfile.id === user.id && !fromMeta ? cachedProfile : null;
     const view = resolveDisplayName(user, profile);
@@ -482,8 +485,8 @@ function renderAuthBar() {
   root.innerHTML = `
     <div class="auth-guest">
       <button type="button" class="btn-login-toggle" id="btn-login-toggle" aria-expanded="false" aria-controls="login-panel">เข้าสู่ระบบ</button>
+      <p id="auth-msg" class="auth-msg" hidden></p>
       <div class="login-panel" id="login-panel" hidden>
-        <p id="auth-msg" class="auth-msg" hidden></p>
         <button type="button" class="btn-google${googleDisabled ? " is-disabled" : ""}" id="btn-google" ${googleDisabled ? 'aria-disabled="true"' : ""}>
           ${GOOGLE_ICON}
           <span>เข้าสู่ระบบด้วย Google</span>
@@ -509,6 +512,7 @@ function renderAuthBar() {
   const form = $("auth-form");
   if (form) form.addEventListener("submit", onPasswordSubmit);
   bindHeaderDismiss();
+  if (pendingAuthRedirectMessage) setAuthMessage(pendingAuthRedirectMessage);
 }
 
 async function onGoogleClick() {
@@ -688,8 +692,12 @@ setupGuards();
 renderAuthBar();
 
 async function bootAuth() {
-  await consumeAuthCallback();
+  const { redirectError } = await consumeAuthCallback();
   currentSession = await getSession();
+  // ตาม D-UC02-03 / คำตัดสิน 201: ถ้าล็อกอินอยู่แล้ว แค่ล้าง URL ไม่แสดงข้อความ ไม่ logout/ไม่สลับผู้ใช้
+  if (redirectError && !isLoggedIn(currentSession)) {
+    pendingAuthRedirectMessage = MSG_OAUTH_REDIRECT_FAILED;
+  }
   renderAuthBar();
   await applyRoute();
   onAuthChange((_event, session) => {

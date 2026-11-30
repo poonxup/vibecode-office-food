@@ -4,10 +4,84 @@ import { createClient } from "./vendor/supabase.js";
 import { SUPABASE_URL, SUPABASE_KEY, AUTH_PROVIDERS, AUTH_REDIRECT_URL } from "./config.js";
 import { resolveDisplayName } from "./header.js";
 
+/** ข้อความทั่วไปเมื่อ redirect กลับมาพร้อม error — ใช้ textContent เท่านั้น ห้ามสะท้อนค่าจาก URL */
+export const MSG_OAUTH_REDIRECT_FAILED = "เข้าสู่ระบบด้วย Google ไม่สำเร็จ กรุณาลองใหม่";
+
+const AUTH_ERROR_PARAMS = ["error", "error_description", "error_code", "error_uri"];
+const AUTH_ERROR_LEFTOVER_PARAMS = ["state", "sb", "code"];
+
+function hashLooksLikeQuery(raw) {
+  if (!raw) return false;
+  if (
+    raw.startsWith("history") ||
+    raw.startsWith("order/") ||
+    raw.startsWith("summary") ||
+    raw.startsWith("menu")
+  ) {
+    return false;
+  }
+  return raw.includes("=");
+}
+
+function paramsFromHash(hash) {
+  const raw = String(hash || "").startsWith("#") ? String(hash).slice(1) : String(hash || "");
+  return hashLooksLikeQuery(raw) ? new URLSearchParams(raw) : new URLSearchParams();
+}
+
+/** อ่าน error จาก query หรือ hash โดยไม่คืนค่า error_description (กันการสะท้อนขึ้น DOM) */
+export function parseAuthRedirectError(href) {
+  const url = new URL(href, "https://vibecode-office-food.vercel.app");
+  const search = url.searchParams;
+  const hashParams = paramsFromHash(url.hash);
+  const hasError =
+    search.has("error") ||
+    search.has("error_description") ||
+    search.has("error_code") ||
+    hashParams.has("error") ||
+    hashParams.has("error_description") ||
+    hashParams.has("error_code");
+  if (!hasError) return null;
+  return { hasError: true };
+}
+
+/** คืน path+search+hash ที่ตัด error / error_description / error_code และ leftover (state, sb) แล้ว */
+export function buildUrlWithoutAuthErrorParams(href) {
+  const url = new URL(href, "https://vibecode-office-food.vercel.app");
+  const toRemove = new Set([...AUTH_ERROR_PARAMS, ...AUTH_ERROR_LEFTOVER_PARAMS]);
+  for (const name of [...url.searchParams.keys()]) {
+    if (toRemove.has(name)) url.searchParams.delete(name);
+  }
+  const rawHash = url.hash.startsWith("#") ? url.hash.slice(1) : url.hash;
+  if (hashLooksLikeQuery(rawHash)) {
+    const hp = new URLSearchParams(rawHash);
+    let changed = false;
+    for (const name of [...hp.keys()]) {
+      if (toRemove.has(name)) {
+        hp.delete(name);
+        changed = true;
+      }
+    }
+    if (changed) {
+      const leftover = hp.toString();
+      url.hash = leftover ? `#${leftover}` : "";
+    }
+  }
+  return `${url.pathname}${url.search}${url.hash}`;
+}
+
+// อ่าน window.location ก่อนสร้าง client เพื่อไม่ให้ detectSessionInUrl กลืน error ไปก่อน
+const capturedAuthRedirectError =
+  typeof window !== "undefined" ? parseAuthRedirectError(window.location.href) : null;
+
+export function peekAuthRedirectError() {
+  return capturedAuthRedirectError;
+}
+
 export const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
   auth: {
     flowType: "pkce",
-    detectSessionInUrl: true,
+    // ถ้า URL มี error อยู่แล้ว ปิด detectSessionInUrl เพื่อไม่แลก code และให้กู้เซสชันเดิมจาก storage
+    detectSessionInUrl: !capturedAuthRedirectError,
     persistSession: true,
     autoRefreshToken: true,
   },
@@ -104,7 +178,7 @@ function stripAuthParamsFromUrl() {
   let hash = url.hash;
   if (hash && hash.length > 1) {
     const raw = hash.startsWith("#") ? hash.slice(1) : hash;
-    if (raw.includes("=") && !raw.startsWith("summary") && !raw.startsWith("history") && !raw.startsWith("menu")) {
+    if (hashLooksLikeQuery(raw)) {
       const hp = new URLSearchParams(raw);
       let hashDirty = false;
       const hNames = [...hp.keys()];
@@ -127,24 +201,42 @@ function stripAuthParamsFromUrl() {
   }
 }
 
-/** รอให้ supabase-js แลก code แล้วลบ token/code ออกจาก URL (AC9) */
+function currentPathUrl() {
+  return `${window.location.pathname}${window.location.search}${window.location.hash}`;
+}
+
+function stripAuthErrorParamsFromUrl() {
+  const clean = buildUrlWithoutAuthErrorParams(window.location.href);
+  if (clean !== currentPathUrl()) {
+    history.replaceState({}, document.title, clean);
+  }
+}
+
+/** รอให้ supabase-js แลก code แล้วลบ token/code ออกจาก URL (AC9); ถ้ามี error ใน query/hash จะรายงานเพื่อให้ UI แสดงข้อความไทยทั่วไป */
 export async function consumeAuthCallback() {
+  const redirectError =
+    capturedAuthRedirectError ||
+    (typeof window !== "undefined" ? parseAuthRedirectError(window.location.href) : null);
+
   const url = new URL(window.location.href);
-  const hashRaw = url.hash.startsWith("#") ? url.hash.slice(1) : url.hash;
-  const hashParams = hashRaw.includes("=") ? new URLSearchParams(hashRaw) : new URLSearchParams();
-  const pending =
+  const hashParams = paramsFromHash(url.hash);
+  const pendingExchange =
     url.searchParams.has("code") ||
-    url.searchParams.has("error") ||
     url.searchParams.has("access_token") ||
     url.searchParams.has("refresh_token") ||
     hashParams.has("access_token") ||
     hashParams.has("refresh_token") ||
-    hashParams.has("code") ||
-    hashParams.has("error");
-  if (pending) {
+    hashParams.has("code");
+
+  // ถ้ามี error ใน URL ไม่พยายามแลก code แม้มี param code ปนมา (กันสลับผู้ใช้)
+  if (redirectError) {
+    stripAuthErrorParamsFromUrl();
+  } else if (pendingExchange) {
     await supabase.auth.getSession();
+    stripAuthParamsFromUrl();
   }
-  stripAuthParamsFromUrl();
+
+  return { redirectError: Boolean(redirectError) };
 }
 
 /** เดินสาย OAuth 2.0 + PKCE (Google) — redirectTo คงที่ที่ AUTH_REDIRECT_URL (โดเมน Production) */

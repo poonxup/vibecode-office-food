@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.3.1 — 2026-11-30 — BUG-UC02-01 แสดงข้อความเมื่อ OAuth redirect กลับมาพร้อม error
+- เมื่อหน้าเว็บโหลดแล้วมี `error` และ/หรือ `error_description` ใน query หรือ hash (รวมกรณีมีแค่ `error_description`) ให้แสดงข้อความไทยทั่วไปในแถบเข้าสู่ระบบ: "เข้าสู่ระบบด้วย Google ไม่สำเร็จ กรุณาลองใหม่" ด้วย `textContent` เท่านั้น ไม่สะท้อน `error_description` หรือค่าดิบจาก URL ขึ้น DOM
+- ล้าง `error`, `error_description`, `error_code` (และ leftover เช่น `state` / `sb` / `code` ถ้ามี error) ทั้งใน query และ hash ด้วย `history.replaceState` โดยคง path และพารามิเตอร์อื่นไว้
+- อ่าน `window.location` ก่อนสร้าง Supabase client; ถ้ามี error จะปิด `detectSessionInUrl` ในรอบนั้น เพื่อไม่ให้ supabase-js กลืน error และไม่พยายามแลก `code`
+- ถ้าผู้ใช้ล็อกอินอยู่แล้ว: ไม่แสดงข้อความ, ไม่ logout และไม่สลับผู้ใช้ แค่ล้าง URL เซสชันเดิมยังอยู่
+- ผู้ใช้ที่ยังไม่ล็อกอิน: ข้อความอยู่ใต้ปุ่ม "เข้าสู่ระบบ" (นอกแผงที่ซ่อน) จึงเห็นได้ทันทีที่จอ `max-width: 640px` โดยไม่ต้องแตะปุ่มหรือ avatar และเปิดแผงล็อกอินให้ลองใหม่ได้
+- ไม่เปลี่ยน schema; PKCE เมื่อสำเร็จ, UC04 header, UC03 สั่งซื้อ/ประวัติ และ Email+Password ยังใช้ได้เช่นเดิม
+- ตาม D-UC02-03: เจ้าของเปิดให้สมัครได้ (ACT-05 ยกเลิก) การสมัครด้วยอีเมลต้องยืนยันอีเมลก่อน (`mailer_autoconfirm: false`)
+- ไฟล์ที่แก้: `js/auth.js`, `js/app.js`, `js/config.js` (1.3.1, UC02 bugfix), `styles.css`, CHANGELOG.md, README.md, `Design/UC02_user_story.md` (หมายเหตุ AC11), `Design/data/UC02_mock_accounts_v1.0.md`, `Design/Security/US-101_accepted_risks.md`, `Design/Security/UC02_accepted_risks.md`
+
+
 ## v1.3.0 — 2026-11-30 — UC04 แสดงข้อมูลผู้ใช้ที่มุมขวาบน
 - หลังล็อกอิน กลุ่มผู้ใช้อยู่มุมขวาบน: avatar วงกลม (ตัวอักษรแรกของชื่อ หรือของอีเมลถ้าไม่มีชื่อ), ชื่อบรรทัดบน, อีเมลบรรทัดล่าง (ตัวเล็ก/สีรอง), ปุ่มออกจากระบบอยู่ในกลุ่มเดียวกัน (คงปุ่มประวัติการสั่งซื้อของ UC03)
 - แหล่งชื่อตามคำตัดสินของ 201: `user_metadata` ก่อน — `given_name`+`family_name` เมื่อมีทั้งคู่, ไม่เช่นนั้น `full_name`, ไม่เช่นนั้น `name`; ถ้า metadata ไม่มีชื่อเลยจึงใช้ `profiles.display_name`; ถ้ายังไม่มี แสดงอีเมลอย่างเดียว; ถ้า metadata กับ profiles ไม่ตรงกัน ให้ใช้ metadata; ทุกค่า trim ช่องว่างอย่างเดียวถือว่าไม่มี
