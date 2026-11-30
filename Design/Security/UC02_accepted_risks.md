@@ -1,12 +1,14 @@
 # UC02 — ความเสี่ยงที่ยอมรับ (Accepted Risks) และทางเลือกของเจ้าของ
 
-เจ้าของไฟล์: 202 Vibe Code Agent · อ้างอิง: 203 `UC02_test_results_run1_v1.0.html`, 204 ประเมินและตรวจยืนยัน OBS-UC02-01 · เวอร์ชันแอป: 1.1.1
+เจ้าของไฟล์: 202 Vibe Code Agent · อ้างอิง: 203 `UC02_test_results_run1_v1.0.html`, 204 ประเมินและตรวจยืนยัน OBS-UC02-01, 204 `UC02_UC03_active_security_test_v1.0.html` (commit 098afad) · เวอร์ชันแอป: 1.2.0
 
 ## ความเสี่ยงที่ยอมรับ
 
 | ID | รายละเอียด | เหตุผลที่ยอมรับ | ผู้ยอมรับ | วันที่ |
 |---|---|---|---|---|
 | OBS-UC02-01 | หลัง `logout(scope=global)` refresh token ถูกเพิกถอน (`400 refresh_token_not_found`) และ `/auth/v1/user` ได้ `403 session_not_found` แต่ access token ที่ออกไปแล้วยังอ่าน REST `profiles` ของตัวเองได้จนกว่าจะหมดอายุ (`exp`) เพราะเป็น JWT แบบ stateless และ PostgREST ตรวจแค่ลายเซ็นกับ expiry ไม่มีรายการเพิกถอน | 201 ตัดสินเป็น Accepted risk ระดับ Info เพราะเป็นพฤติกรรมมาตรฐานของ JWT แบบ stateless ใน Supabase ความเสี่ยงที่เหลือจำกัดอยู่แค่อายุของ access token และเฉพาะข้อมูลที่ token นั้นเข้าถึงได้ตาม RLS 204 ตรวจจริงบน Production ประมาณ 05:55 น. (Asia/Bangkok) วันที่ 2026-11-21 ยืนยันสองเงื่อนไขที่ 201 กำหนด: (1) อายุ access token = 3600 วินาที (`expires_in` จาก password grant และ `exp−iat` ใน JWT ตรงกัน) (2) อ่านได้แค่ของตัวเองตาม RLS — token ของ A อ่าน profile A ได้ (200), filter `id=eq.B` ได้ `[]`, anon ได้ 401 | 201 BA | 2026-11-30 |
+| F-03 | PostgREST ตอบ error `42501` เมื่อเขียนตรงเข้า `orders`/`order_items` (direct write) โดยมี hint `Grant the required privileges … GRANT INSERT ON public.orders TO authenticated` ซึ่งเปิดเผยชื่อสิทธิ์และชื่อตาราง (หลักฐาน 204: `B04_direct_write.json`, เช็ก OB-08) | 201 ตัดสินเป็น Accepted risk ระดับ Info เพราะเป็นพฤติกรรมเริ่มต้นของ PostgREST ไม่เปิดเผยข้อมูลลับหรือข้อมูลข้ามผู้ใช้ การเขียนยังถูกปฏิเสธครบ และหน้าเว็บแปลงเป็นข้อความภาษาไทยทั่วไปอยู่แล้ว ไม่ต้องแก้โค้ด | 201 BA | 2026-11-30 |
+| F-04 | `place_order` ตอบรหัส error ต่างกัน id 11/12 ได้ `UC03_ITEM_UNAVAILABLE` ส่วน id ที่ไม่มีอยู่ (เช่น 9999) ได้ `UC03_ITEM_NOT_FOUND` ทำให้รู้ว่ามีเมนูซ่อน id 11 และ 12 แต่ไม่เห็นชื่อหรือราคา (หลักฐาน 204: `B02_negative.json`, เช็ก OB-09) | 201 ตัดสินเป็น Accepted risk ระดับ Info เพราะไม่ทำให้ข้อมูลรั่วข้ามผู้ใช้ RLS และ RPC ยังปฏิเสธทั้งบิลได้ครบ และการแยกรหัสช่วยให้ข้อความแจ้งผู้ใช้ชัดตาม AC ไม่ต้องแก้โค้ด | 201 BA | 2026-11-30 |
 
 ## รายการที่เป็นทางเลือกของเจ้าของ
 
