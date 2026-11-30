@@ -1,0 +1,8 @@
+BR-19c (Fail per TC v1.2, Low) — v1.3.2 dca3b00
+1) open https://vibecode-office-food.vercel.app/#history&error=access_denied
+   → no generic message; URL stays /#history&error=access_denied
+2) open /#order/065b0006-ba7a-4f86-a44f-77243d8a7675&error=access_denied&access_token=x
+   → no generic message; URL stays with error=access_denied&access_token=x (listed params left)
+3) control: /#error=access_denied → message + URL cleaned to / ✔ ; after that, opening /#history works normally ✔
+Cause (read-only): js/auth.js hashLooksLikeQuery() returns false for any hash starting with history / order/ / summary / menu, so error detection and cleanup are skipped for route-prefixed hashes.
+Realism: the app sends redirect_to = https://vibecode-office-food.vercel.app (origin only, BR-30), so a real Supabase OAuth error redirect does not produce this form; reachable only via a crafted/shared link.

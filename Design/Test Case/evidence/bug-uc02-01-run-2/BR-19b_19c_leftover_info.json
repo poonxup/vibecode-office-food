@@ -1,0 +1,62 @@
+{
+ "BL-UC02-HASH_info": [
+  {
+   "tc": "BR-19b",
+   "path": "/#foo=bar&error=access_denied",
+   "url": "/#foo=bar",
+   "leftover": {
+    "q": [],
+    "h": [
+     "foo"
+    ]
+   }
+  },
+  {
+   "tc": "BR-19b",
+   "path": "/#state=x&sb=&custom=1&error_description=x",
+   "url": "/#custom=1",
+   "leftover": {
+    "q": [],
+    "h": [
+     "custom"
+    ]
+   }
+  },
+  {
+   "tc": "BR-19b",
+   "path": "/#id_token=fakeID&sb_token=fakeSB&error=access_denied",
+   "url": "/#id_token=fakeID&sb_token=fakeSB",
+   "leftover": {
+    "q": [],
+    "h": [
+     "id_token",
+     "sb_token"
+    ]
+   }
+  },
+  {
+   "tc": "BR-19c",
+   "path": "/#history&error=access_denied",
+   "url": "/#history&error=access_denied",
+   "leftover": {
+    "q": [],
+    "h": [
+     "history"
+    ]
+   },
+   "G": false
+  },
+  {
+   "tc": "BR-19c",
+   "path": "/#order/065b0006-ba7a-4f86-a44f-77243d8a7675&error=access_denied&access_token=x",
+   "url": "/#order/065b0006-ba7a-4f86-a44f-77243d8a7675&error=access_denied&access_token=x",
+   "leftover": {
+    "q": [],
+    "h": [
+     "order/065b0006-ba7a-4f86-a44f-77243d8a7675"
+    ]
+   },
+   "G": false
+  }
+ ]
+}

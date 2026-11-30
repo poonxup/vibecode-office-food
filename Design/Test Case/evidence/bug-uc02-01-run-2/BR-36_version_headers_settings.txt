@@ -1,0 +1,14 @@
+BUG-UC02-01 Run 2 — version/headers 2026-11-30 19:25:15 ICT
+git pull: up to date; main = 765ae2f (203 Run 1 artifacts) on top of dca3b00 (v1.3.2). Code diff e83d02b..dca3b00: js/auth.js (+7 token names in AUTH_ERROR_LEFTOVER_PARAMS), js/config.js only
+served == repo (sha256): index.html, js/app.js, js/auth.js, js/cart.js, js/orders.js, js/header.js, js/config.js, styles.css, js/vendor/supabase.js — all MATCH
+js/config.js: export const APP_VERSION = "1.3.2";
+footer (rendered): Office Food Ordering v1.3.2 (UC02 bugfix)
+security headers identical to v1.3.1/v1.3.0 (diff of CSP, XFO, XCTO, Referrer-Policy, Permissions-Policy, HSTS = none):
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src https://yhcjsgbffgabsmsybnle.supabase.co; frame-ancestors 'none'
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+x-content-type-options: nosniff
+x-frame-options: DENY
+
+auth settings 19:36:35 ICT: disable_signup=true mailer_autoconfirm=false (owner has NOT opened signup)
