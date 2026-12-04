@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.4.0 — 2026-12-04 — เพิ่มรูปภาพอาหารให้ตรงกับชื่อเมนู (Menu images)
+- การ์ดเมนูแสดงรูปอาหารที่ตรงกับชื่อเมนู (จับคู่ฝั่ง client ตาม `menu_items.id` ใน `js/menu-images.js`) ครบทั้ง 12 รายการในฐานข้อมูล (รวม id 11, 12 ที่ปิดขาย ซึ่งยังไม่แสดงบนหน้าเว็บตามเดิม)
+- ไฟล์รูป WebP 640×480 อยู่ใน repo ที่ `images/menu/` และ serve จากเว็บเราเอง (same-origin; ไม่แก้ CSP) — แหล่งที่มา/ผู้ถ่าย/ไลเซนส์อยู่ใน `Design/Menu_Images_Sources.md`
+- `alt` ของรูป = ชื่อเมนู; กำหนด `width`/`height` 640×480 และใช้ `aspect-ratio: 4/3` + `object-fit: cover` เดิม กัน layout shift
+- สร้าง `<img>` ด้วย DOM API (`createElement`/`setAttribute`) ไม่ใช้ innerHTML กับข้อมูลรูป
+- ไม่ใช้ `menu_items.image_url` จาก DB แสดงผลแล้ว (ค่าใน DB ไม่ถูกแก้) — เดิมเป็น placeholder ภายนอกจาก placehold.co
+- รูปโหลดไม่ได้ หรือไม่มีใน mapping → แสดง placeholder 🍱 (เดิมรูปโหลดไม่ได้จะถูกลบออกเฉย ๆ)
+- ไม่เปลี่ยนข้อมูลเมนู ราคา สถานะขาย หรือพฤติกรรมอื่น (UC02 auth, UC03 orders/history, UC04 header)
+- ไฟล์ที่แก้/เพิ่ม: `js/menu-images.js` (ใหม่), `js/app.js`, `styles.css`, `images/menu/*.webp` (12 ไฟล์), `js/config.js` (1.4.0), `Design/Menu_Images_Sources.md` (ใหม่), CHANGELOG.md, README.md
+
 ## v1.3.2 — 2026-11-30 — BUG-UC02-02 ล้าง token ที่ปนมากับ error ใน URL
 - เมื่อ URL มี error ร่วมกับ token ให้ล้างเพิ่ม 7 พารามิเตอร์นี้ทั้งใน query และ hash: `access_token`, `refresh_token`, `expires_in`, `expires_at`, `token_type`, `provider_token`, `provider_refresh_token`
 - ไม่เปลี่ยนพฤติกรรมอื่นของ v1.3.1 (ข้อความไทยทั่วไป, ไม่สะท้อนค่าดิบ, ไม่แลก code, ผู้ใช้ที่ล็อกอินอยู่แล้วไม่แสดงข้อความและไม่สลับเซสชัน) และไม่ลบ hash param ที่ไม่ใช่รายการนี้

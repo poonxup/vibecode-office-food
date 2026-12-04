@@ -125,3 +125,6 @@ h2{margin:.4em 0 .8em;font-size:1.2rem}
   .user-actions .btn-history,.user-actions .btn-logout{width:100%}
   .hero-title p{display:none}
 }
+
+/* v1.4.0: รูปภาพเมนู (same-origin /images/menu/*.webp) — คง aspect-ratio 4/3 และ object-fit: cover จากกฎด้านบน กัน layout shift */
+.menu-card .menu-img{display:block;height:auto}

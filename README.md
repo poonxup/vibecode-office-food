@@ -1,7 +1,7 @@
 # Office Food Ordering
 
 Web App สั่งอาหารในออฟฟิศ: แสดงเมนู + ราคา (บาท) ให้เลือก และแสดงสรุปรายการที่สั่ง
-เวอร์ชัน **1.3.2** — แก้ BUG-UC02-02 (ล้าง token ที่ปนมากับ error ใน URL) และ BUG-UC02-01 (แสดงข้อความไทยเมื่อ OAuth redirect กลับมาพร้อม error); UC04 แสดงชื่อ/อีเมล/avatar ของผู้ใช้ที่มุมขวาบน; UC03 ยืนยันสั่งซื้อ + ประวัติการสั่งซื้อ; UC02 เข้าสู่ระบบ (Email+Password และ Google OAuth) และ US-101 ยังใช้ได้เช่นเดิม
+เวอร์ชัน **1.4.0** — เพิ่มรูปภาพอาหารที่ตรงกับชื่อเมนูในการ์ดเมนู (ไฟล์ WebP ใน `images/menu/`, จับคู่ตาม id ฝั่ง client, แหล่งที่มาใน `Design/Menu_Images_Sources.md`); ก่อนหน้า v1.3.2 — แก้ BUG-UC02-02 (ล้าง token ที่ปนมากับ error ใน URL) และ BUG-UC02-01 (แสดงข้อความไทยเมื่อ OAuth redirect กลับมาพร้อม error); UC04 แสดงชื่อ/อีเมล/avatar ของผู้ใช้ที่มุมขวาบน; UC03 ยืนยันสั่งซื้อ + ประวัติการสั่งซื้อ; UC02 เข้าสู่ระบบ (Email+Password และ Google OAuth) และ US-101 ยังใช้ได้เช่นเดิม
 
 - Hosting: Vercel (static site, ไม่มี build) — project `vibecode-office-food`, team rattakorn-1187
 - Database: Supabase project `vibecode-office-food` (ref `yhcjsgbffgabsmsybnle`, ap-southeast-1), schema `public`
@@ -18,6 +18,8 @@ js/vendor/            supabase-js 2.119.2 แบบไฟล์เดียว (
 js/orders.js          UC03: เรียก RPC place_order, อ่านประวัติ/รายละเอียดบิล (RLS), จัดรูปแบบวันเวลา Asia/Bangkok, แปลง error เป็นข้อความไทย
 js/cart.js            logic ตะกร้า (pure functions, ทดสอบด้วย Node ได้)
 js/app.js             โหลดเมนูจาก Supabase REST, แสดงผล, ข้อความ error ภาษาไทย, UI ล็อกอินและกลุ่มผู้ใช้ UC04
+js/menu-images.js     v1.4.0: จับคู่รูปเมนูตาม menu_items.id (same-origin) และสร้าง <img>/placeholder ด้วย DOM API
+images/menu/          v1.4.0: รูปอาหารของแต่ละเมนู (WebP 640×480)
 db/001_*.sql          โครงสร้างตารางเมนู + RLS + comment
 db/002_*.sql          ข้อมูลตัวอย่าง (categories apply แล้ว, menu_items ไม่ apply)
 db/003_*.sql          ถอนสิทธิ์เขียนจาก anon/authenticated (เหลือ SELECT) — v1.0.2

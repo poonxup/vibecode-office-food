@@ -1,6 +1,7 @@
 import { APP_NAME, APP_VERSION, APP_STORY, SUPABASE_URL, SUPABASE_KEY, AUTH_PROVIDERS } from "./config.js";
 import { resolveDisplayName, metadataNameOf, setText, HEADER_COLLAPSE_MQ, isCompactHeader } from "./header.js";
 import { createCart, addItem, lineTotal, totals, formatBaht } from "./cart.js";
+import { createMenuImage, createMenuPlaceholder } from "./menu-images.js";
 import {
   consumeAuthCallback,
   getSession,
@@ -94,13 +95,15 @@ function renderMenu() {
   $("menu-state").hidden = true;
   $("menu-grid").innerHTML = menu.map((m) => `
     <button class="menu-card" data-id="${esc(m.id)}" aria-label="เลือก ${esc(m.name)} ราคา ${esc(formatBaht(m.price))}">
-      ${m.image_url ? `<img src="${esc(m.image_url)}" alt="" loading="lazy">` : `<div class="img-ph">🍱</div>`}
       <span class="menu-cat">${esc(m.category || "")}</span>
       <span class="menu-name">${esc(m.name)}</span>
       <span class="menu-price">${esc(formatBaht(m.price))}</span>
       <span class="menu-add">+ เลือก</span>
     </button>`).join("");
   $("menu-grid").querySelectorAll(".menu-card").forEach((el) => {
+    // v1.4.0: ใส่รูปเมนู (จับคู่ตาม id ใน js/menu-images.js) ไว้บนสุดของการ์ด ด้วย DOM API
+    const item = menu.find((m) => String(m.id) === el.dataset.id);
+    el.prepend(createMenuImage(item));
     el.addEventListener("click", () => {
       const item = menu.find((m) => String(m.id) === el.dataset.id);
       if (!item) return;
@@ -680,7 +683,8 @@ function setupGuards() {
 
 $("menu-grid").addEventListener("error", (e) => {
   const el = e.target;
-  if (el instanceof HTMLImageElement && el.closest(".menu-card")) el.remove();
+  // v1.4.0: รูปโหลดไม่ได้ → แทนที่ด้วย placeholder 🍱 (ไม่มีไอคอนรูปแตก)
+  if (el instanceof HTMLImageElement && el.closest(".menu-card")) el.replaceWith(createMenuPlaceholder());
 }, true);
 
 $("app-name").textContent = APP_NAME;
