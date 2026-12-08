@@ -1,0 +1,22 @@
+VERSION Office Food Ordering v1.5.0 (UC05)
+TC-01 Pass | 10 รายการ: 1:55.00 บาท, 2:65.00 บาท, 3:70.00 บาท, 4:50.00 บาท, 5:45.50 บาท, 6:89.75 บาท, 7:120.00 บาท, 8:1.00 บาท, 9:35.00 บาท, 10:1,250.00 บาท
+TC-02 Pass | ids แสดง: 1,2,3,4,5,6,7,8,9,10
+TC-03 Pass | cards=10 · mismatch=[] · unique=true · external image requests=[] · CSP=0 · id9 price=35.00 บาท
+TC-04 Pass | 1.00 บาท / 1,250.00 บาท / 45.50 บาท / 89.75 บาท
+TC-05 Pass | [{"sw":136,"cw":136,"cardOver":false},{"sw":136,"cw":136,"cardOver":false}] name6="ไก่ทอดหาดใหญ่ (3 ชิ้น) & ข้าวเหนียว"
+TC-06 Pass | ยังไม่มีรายการ, 0 ชิ้น, 0.00 บาท
+TC-07 Pass | id1: 55.00 บาท x 1 = 55.00 บาท; รวม 1 ชิ้น 55.00 บาท
+TC-08 Pass | id2: 65.00 บาท x 3 = 195.00 บาท; รวม 3 ชิ้น 195.00 บาท
+TC-09 Pass | id8: 1.00 บาท x 10 = 10.00 บาท; รวม 10 ชิ้น 10.00 บาท
+TC-10 Pass | id1: 55.00 บาท x 2 = 110.00 บาท; id3: 70.00 บาท x 1 = 70.00 บาท; id5: 45.50 บาท x 3 = 136.50 บาท; รวม 6 ชิ้น 316.50 บาท
+TC-11 Pass | id1: 55.00 บาท x 3 = 165.00 บาท; id2: 65.00 บาท x 2 = 130.00 บาท; รวม 5 ชิ้น 295.00 บาท
+TC-12 Pass | id1: 55.00 บาท x 1 = 55.00 บาท; id2: 65.00 บาท x 1 = 65.00 บาท; id3: 70.00 บาท x 1 = 70.00 บาท; id4: 50.00 บาท x 1 = 50.00 บาท; id5: 45.50 บาท x 1 = 45.50 บาท; id6: 89.75 บาท x 1 = 89.75 บาท; id7: 120.00 บาท x 1 = 120.00 บาท; id8: 1.00 บาท x 1 = 1.00 บาท; id9: 35.00 บาท x 1 = 35.00 บาท; id10: 1,250.00 บาท x 1 = 1,250.00 บาท; รวม 10 ชิ้น 1,781.25 บาท
+TC-13 Pass | id5: 45.50 บาท x 2 = 91.00 บาท; id6: 89.75 บาท x 1 = 89.75 บาท; รวม 3 ชิ้น 180.75 บาท
+TC-14 Pass | id10: 1,250.00 บาท x 2 = 2,500.00 บาท; id8: 1.00 บาท x 1 = 1.00 บาท; รวม 3 ชิ้น 2,501.00 บาท
+TC-15 Pass | lines=0, 0 ชิ้น, 0.00 บาท
+TC-17 Pass | lines=3, 316.50 บาท, overflowX=false
+TC-16 Pass | TC-07 lines=1 55.00 บาท; TC-10 lines=3 316.50 บาท; overflowX=false; BUG-001: ตรวจ 54 ตำแหน่งเลื่อน พบปุ่มทับ=0; ตอนเห็นยอดรวม ปุ่ม={"display":"block","visibility":"hidden","opacity":"0","hidden":false,"inert":false,"tabindex":"-1","ariaHidden":"true"}; ปุ่มแสดงตอนอยู่บนสุด=true
+TC-18 Pass | errors=0 ; warnings=0 
+TC-18b Pass | console.error=["Failed to load resource: net::ERR_FAILED","โหลดเมนูไม่สำเร็จ: Failed to fetch "]; ข้อความ="⚠️ ไม่สามารถโหลดเมนูได้ในขณะนี้ กรุณาลองใหม่อีกครั้งลองใหม่"
+TC-03b Pass | id1 {"img":false,"broken":false,"ph":true,"phText":"🍱","name":"ข้าวกะเพราหมูสับไข่ดาว","price":"55.00 บาท"}; external images=[]; CSP errors=[]; console errors อื่น=["Failed to load resource: the server responded with a status of 404 (Not Found)"]
+RT-SQLI06 Pass | ข้อความบนจอ="⚠️ ไม่สามารถโหลดเมนูได้ในขณะนี้ กรุณาลองใหม่อีกครั้งลองใหม่"; คำต้องห้ามที่พบ=[]; console.error=["Failed to load resource: the server responded with a status of 400 (Bad Request)","โหลดเมนูไม่สำเร็จ: HTTP 400 {\"code\":\"42703\",\"details\":null,\"hint\":null,\"message\":\"column menu_items.nosuchcol does not exist\"}"]

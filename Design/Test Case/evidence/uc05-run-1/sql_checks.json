@@ -1,0 +1,14 @@
+{
+ "baseline_before": {"at_ict":"2026-12-08 14:59:38.111","users":3,"profiles":3,"orders":5,"order_items":11,"menu":"12/10/1,781.25","app_admins":0,"nida_in_app_admins":0,"rls_all_tables":"true (7)","policies":["menu_items_read","order_items_select_own","orders_select_own","profiles_select_own","profiles_update_own"],"order_ids":["065b0006","13a5ed67","5a5f5881","caa7445c","f10caf72"]},
+ "admin_created": {"at_ict":"2026-12-08 15:00:23","id":"914481b5-aa8a-408f-934a-f0f014f4d001","email_confirmed":true,"identities":"email"},
+ "app_admins_during_1": {"at_ict":"2026-12-08 15:01:16","n":1,"rows":[{"user_id":"914481b5-aa8a-408f-934a-f0f014f4d001","email":"uc05.admin@example.com","confirmed":true,"identities":"email","note":"UC05 test"}]},
+ "app_admins_during_2_after_attacks": {"at_ict":"2026-12-08 15:11:14","n":1,"rows":[{"user_id":"914481b5-aa8a-408f-934a-f0f014f4d001","email":"uc05.admin@example.com","confirmed":true,"identities":"email","note":"UC05 test"}],"nida":0,"adm_display_name":"UC05 Mock Admin"},
+ "uc05_54_cancelled_compare_2026_10_15": {"incl_cancelled":{"bills":4,"total":564.75},"excl_cancelled":{"bills":3,"total":310.00},"cancelled_ids":["6bf6b9be-7d04-4cc4-b869-8f0957f1fd97 (M06)"],"ui_R1":"3 / 2 / 310.00"},
+ "policies_definitions": [
+  {"t":"order_items","p":"order_items_select_own","cmd":"SELECT","roles":"{authenticated}","qual":"(EXISTS ( SELECT 1 FROM orders o WHERE ((o.id = order_items.order_id) AND (o.user_id = ( SELECT auth.uid() AS uid)))))"},
+  {"t":"orders","p":"orders_select_own","cmd":"SELECT","roles":"{authenticated}","qual":"(user_id = ( SELECT auth.uid() AS uid))"},
+  {"t":"profiles","p":"profiles_select_own","cmd":"SELECT","roles":"{authenticated}","qual":"(( SELECT auth.uid() AS uid) = id)"},
+  {"t":"profiles","p":"profiles_update_own","cmd":"UPDATE","roles":"{authenticated}","qual":"(( SELECT auth.uid() AS uid) = id)","with_check":"(( SELECT auth.uid() AS uid) = id)"}],
+ "cleanup": [{"at_ict":"2026-12-08 15:14:48","app_admins_deleted":1,"order_items_deleted":22,"orders_deleted":18},{"at_ict":"2026-12-08 15:14:56","auth_users_deleted":1}],
+ "baseline_after": {"at_ict":"2026-12-08 15:15:16.748","users":3,"profiles":3,"orders":5,"order_items":11,"menu":"12/10/1,781.25 (rows identical to Design/data/menu_items.json)","app_admins":0,"nida_in_app_admins":0,"adm_user":0,"adm_identity":0,"adm_profile":0,"rls_all_tables":"true (7)","policies":["menu_items_read","order_items_select_own","orders_select_own","profiles_select_own","profiles_update_own"],"order_ids":["065b0006","13a5ed67","5a5f5881","caa7445c","f10caf72"],"profiles":["Dr.Rattakorn Poonsuph","Mock User A","Mock User B"],"latest_order_ict":"2026-12-05 08:51:24"}
+}

@@ -1,0 +1,972 @@
+{
+ "title": "ผลทดสอบ UC05 — รายงานการสั่งอาหารของลูกค้าทั้งหมด (admin) — Run 1 (รายงาน v1.0)",
+ "story": "Design/UC05_user_story.md req v1.0 AC1–AC13 + D-UC05-01/02/03",
+ "run": 1,
+ "report_version": "1.0",
+ "web": "https://vibecode-office-food.vercel.app v1.5.0 commit 8ec2c92 deploy dpl_FRb3N1qP1KFAQzJRVPto6GpULW1c (หน้า /#report) — ยืนยัน 14:59 ICT: footer \"Office Food Ordering v1.5.0 (UC05)\", ไฟล์ที่ serve ทุกไฟล์ (index.html, js/*.js, vendor/*, styles.css) ตรง repo, CSP เหมือน v1.4.0",
+ "web_version": "v1.5.0",
+ "commit": "8ec2c92",
+ "deployment": "dpl_FRb3N1qP1KFAQzJRVPto6GpULW1c",
+ "url": "https://vibecode-office-food.vercel.app/#report",
+ "test_cases": "UC05_test_cases_v1.1.md (69 TC)",
+ "mock_data": "Design/data/UC05_mock_data_plan_v1.1.md → Design/data/UC05_mock_metadata_v1.0.md (id + เวลาสร้าง; ลบแล้ว)",
+ "tested_at": "2026-12-08 14:59–15:15 (Asia/Bangkok)",
+ "tester": "203 Independent Tester",
+ "evidence_dir": "evidence/uc05-run-1/",
+ "baseline_before": {
+  "at_ict": "2026-12-08 14:59:38.111",
+  "users": 3,
+  "profiles": 3,
+  "orders": 5,
+  "order_items": 11,
+  "menu": "12/10/1,781.25",
+  "app_admins": 0,
+  "nida_in_app_admins": 0,
+  "rls_all_tables": "true (7)",
+  "policies": [
+   "menu_items_read",
+   "order_items_select_own",
+   "orders_select_own",
+   "profiles_select_own",
+   "profiles_update_own"
+  ],
+  "order_ids": [
+   "065b0006",
+   "13a5ed67",
+   "5a5f5881",
+   "caa7445c",
+   "f10caf72"
+  ]
+ },
+ "baseline_after": {
+  "at_ict": "2026-12-08 15:15:16.748",
+  "users": 3,
+  "profiles": [
+   "Dr.Rattakorn Poonsuph",
+   "Mock User A",
+   "Mock User B"
+  ],
+  "orders": 5,
+  "order_items": 11,
+  "menu": "12/10/1,781.25 (rows identical to Design/data/menu_items.json)",
+  "app_admins": 0,
+  "nida_in_app_admins": 0,
+  "adm_user": 0,
+  "adm_identity": 0,
+  "adm_profile": 0,
+  "rls_all_tables": "true (7)",
+  "policies": [
+   "menu_items_read",
+   "order_items_select_own",
+   "orders_select_own",
+   "profiles_select_own",
+   "profiles_update_own"
+  ],
+  "order_ids": [
+   "065b0006",
+   "13a5ed67",
+   "5a5f5881",
+   "caa7445c",
+   "f10caf72"
+  ],
+  "latest_order_ict": "2026-12-05 08:51:24"
+ },
+ "criteria_rulings": [
+  "201 คำตัดสิน 9 ข้อ (~14:48 ICT) ตาม TC v1.1",
+  "201 (14:53 ICT): ตารางเมนูเรียงจำนวนรวมมาก→น้อย แล้ว menu_item_id น้อย→มาก ไม่ใช้ยอดเงิน (R5: เมนู 3 ก่อน 6) — ตรง TC v1.1",
+  "201 (14:59 ICT) ข้อ 1: ยอดในตารางไม่ต้องมี \"บาท\" เพราะหัวคอลัมน์มี \"(บาท)\" แล้ว",
+  "201 (14:59 ICT) ข้อ 2: ลูกค้าไม่มีชื่อ แสดงอีเมลทั้งช่องชื่อและช่องอีเมล = Pass"
+ ],
+ "notes": [
+  "ค่าคาดหวังมาจาก TC v1.1 และการคำนวณด้วยมือของ mock plan v1.1 เท่านั้น (พิมพ์ไว้ใน scripts/uc05_expected.mjs) และตรวจซ้ำด้วย SQL อ้างอิงที่ 203 เขียนเอง (ตรงทุกช่วง) — ไม่ใช้ค่าคาดหวังหรือผล \"49/49 headless\" ของ 202; ใช้คู่มือ 202 เพื่อหา selector (#report-bill-count, #report-customer-count, #report-total-amount, #report-by-customer, #report-by-menu) และถ้อยคำข้อความไทยเท่านั้น",
+  "เกณฑ์ (ยกมา): คำตัดสิน 201 14:53 ICT — ตารางเมนูเรียงจำนวนมาก→น้อย แล้ว menu_item_id น้อย→มาก ไม่ใช้ยอดเงิน (ใช้ใน UC05-49) · คำตัดสิน 201 14:59 ICT ข้อ 1 — ยอดในตารางไม่ต้องมีคำว่า \"บาท\" เพราะหัวคอลัมน์ \"ยอดรวม (บาท)\" (ใช้ใน UC05-50) · ข้อ 2 — ลูกค้าไม่มีชื่อแสดงอีเมลทั้งสองช่อง = Pass (ใช้ใน UC05-69) · คำตัดสิน 9 — ข้อความไทย ไม่ใช่ error ดิบ ไม่มีข้อมูล; ตรงถ้อยคำประกาศ 202 บันทึกเป็น Info (ทั้ง 6 ข้อความตรงทุกตัวอักษร)",
+  "Baseline ก่อนรอบ (14:59:38 ICT): users 3 · profiles 3 · orders 5 · items 11 · menu 12/10/1,781.25 · app_admins 0 (ไม่มี NIDA) · RLS เปิด 7 ตาราง · policy 5 ชื่อ",
+  "Mock: admin uc05.admin@example.com (914481b5-…) สร้าง 15:00:23 ICT ยืนยันอีเมลแล้ว รหัสผ่านอยู่ใน tester/.env.test เท่านั้น · app_admins 15:01:16 ICT · บิล M01–M19 (ไม่มี M13) 18 บิล/22 รายการ insert 15:01:00 ICT · UC05-51/69 แก้ display_name ชั่วคราวและคืนค่าแล้ว (15:08:50 / 15:08:54 ICT)",
+  "Cleanup ด้วย id ตรงตัว 15:14:48–15:14:56 ICT · Baseline หลังรอบ (15:15:16 ICT): 3/3/5/11 · menu 12/10/1,781.25 · app_admins 0 · policy/RLS เดิม — ตรงก่อนรอบ",
+  "ตลอดชุด UI: CSP violation 0 · console error 0 · dialog 0 · request ไปโฮสต์ภายนอก 0"
+ ],
+ "bugs": [],
+ "observations": [
+  {
+   "id": "OBS-UC05-01",
+   "severity": "Info",
+   "tc": "UC05-12, 16, 17",
+   "text": "คำตอบ 42501 ของ PostgREST มี hint \"Grant the required privileges ... GRANT SELECT ON public.app_admins TO anon\" ซึ่งบอกชื่อตาราง (พฤติกรรมมาตรฐานของ PostgREST; สิทธิ์ยังถูกปฏิเสธถูกต้อง) — RPC รายงานเองคืนเฉพาะข้อความไทย + รหัส UC05_* ไม่เผยข้อมูลภายใน",
+   "owner": "204",
+   "next": "พิจารณาว่ายอมรับได้หรือไม่ (ไม่ใช่ Fail ตาม TC)"
+  },
+  {
+   "id": "OBS-UC05-02",
+   "severity": "Info",
+   "tc": "UC05-03",
+   "text": "refresh / แท็บใหม่ที่ #report ยังเป็น admin เห็นรายงาน แต่ช่วงวันที่กลับเป็นค่าเริ่มต้น \"วันนี้\" (ไม่จำช่วงที่เลือกไว้) — TC ไม่ได้กำหนด",
+   "owner": "201",
+   "next": "ตัดสินว่าต้องการให้จำช่วงหรือไม่ (ถ้าต้องการ = backlog)"
+  },
+  {
+   "id": "OBS-UC05-03",
+   "severity": "Info",
+   "tc": "UC05-50",
+   "text": "ยอดรวมในสรุปแสดง \"310.00 บาท\" (มีคำว่าบาท) ส่วนเซลล์ในตารางแสดงตัวเลขอย่างเดียว ตามคำตัดสิน 201 14:59 ข้อ 1 — ไม่ขัดเกณฑ์",
+   "owner": "—",
+   "next": "บันทึกไว้"
+  },
+  {
+   "id": "OBS-UC05-04",
+   "severity": "Info",
+   "tc": "UC05-45, 39, 43",
+   "text": "ข้อความไทยจาก RPC ต่างถ้อยคำจาก UI เล็กน้อย (เช่น RPC \"ช่วงวันที่ยาวได้ไม่เกิน 92 วัน\" vs UI \"เลือกช่วงวันที่ได้ไม่เกิน 92 วัน (นับรวม...)\"); UI ตรวจก่อนจึงไม่เรียก RPC — ผู้ใช้เห็นเฉพาะข้อความ UI",
+   "owner": "202",
+   "next": "ไม่ต้องทำอะไร (Info)"
+  }
+ ],
+ "images": [
+  "01_admin_header.png",
+  "02_report_R1.png",
+  "ui_R5.png",
+  "ui_R7.png",
+  "ui_R11.png",
+  "ui_69_noname.png",
+  "ui_51_xss_name.png",
+  "ui_42_R8.png",
+  "ui_R6.png",
+  "07_A_direct.png",
+  "09_anon_direct.png",
+  "56_360.png"
+ ],
+ "scripts": "scripts/uc05_common.mjs, uc05_expected.mjs (ค่าคาดหวังพิมพ์มือจาก TC v1.1), uc05_r1_main.mjs, uc05_r1_us101.mjs (US-101 run4 + TC-03/03b v1.2), uc05_r1_regr.mjs (UC02/03/04), build_uc05_r1.py, gen_report.py — รหัสผ่านอ่านจาก tester/.env.test นอก git; SQL อ้างอิง: evidence/uc05-run-1/uc05_reference_ranges.sql",
+ "summary": {
+  "Pass": 69,
+  "Fail": 0,
+  "Blocked": 0
+ },
+ "results": [
+  {
+   "tc": "UC05-01",
+   "status": "Pass",
+   "expected": "mock admin เห็นลิงก์/เมนู รายงาน",
+   "actual": "#btn-report visible=true text=\"รายงาน\"",
+   "ev": "01_admin_header.png",
+   "at": "2026-12-08 15:08:16"
+  },
+  {
+   "tc": "UC05-02",
+   "status": "Pass",
+   "expected": "เปิดหน้ารายงานได้ มีช่องจาก–ถึงวันที่ สรุป 3 ค่า ตารางลูกค้า ตารางเมนู",
+   "actual": "hash=#report · inputs ok · summary(default)=0/0/0.00 บาท · R1 tables: cust 2 rows, menu 4 rows · headers=[\"ชื่อ-สกุล\",\"อีเมล\",\"จำนวนบิล\",\"ยอดรวม (บาท)\",\"ชื่อเมนู\",\"จำนวนที่สั่งรวม\",\"ยอดรวม (บาท)\"]",
+   "ev": "02_report_default.png,02_report_R1.png",
+   "at": "2026-12-08 15:08:20"
+  },
+  {
+   "tc": "UC05-03",
+   "status": "Pass",
+   "expected": "refresh / แท็บใหม่ที่ #report ยังเป็น admin เห็นรายงาน",
+   "actual": "refresh: hash=#report form=true summary=0/0/0.00 บาท · new tab: form=true summary=0/0/0.00 บาท (from=2026-12-08)",
+   "ev": "03_newtab.png",
+   "at": "2026-12-08 15:09:01"
+  },
+  {
+   "tc": "UC05-04",
+   "status": "Pass",
+   "expected": "logout: ลิงก์รายงานหาย กลับสถานะไม่ล็อกอิน; Back/refresh ไม่เห็นข้อมูลรายงาน",
+   "actual": "btn-report gone=true login visible=true · after logout: hash= panelHidden=true noData=true · back: hash= noData=true msg=\"\" · reload: hash= noData=true msg=\"\" · leaks=false,false,false",
+   "ev": "04_after_logout.png,04_after_back.png,04_after_reload.png",
+   "at": "2026-12-08 15:09:12"
+  },
+  {
+   "tc": "UC05-05",
+   "status": "Pass",
+   "expected": "A: ไม่มีลิงก์รายงานใน header",
+   "actual": "#btn-report in DOM=true visible=false",
+   "ev": "05_A_header.png",
+   "at": "2026-12-08 15:09:26"
+  },
+  {
+   "tc": "UC05-06",
+   "status": "Pass",
+   "expected": "B: ไม่มีลิงก์รายงานใน header",
+   "actual": "#btn-report in DOM=true visible=false",
+   "ev": "06_B_header.png",
+   "at": "2026-12-08 15:09:38"
+  },
+  {
+   "tc": "UC05-07",
+   "status": "Pass",
+   "expected": "A เปิด #report ตรง: ข้อความไม่มีสิทธิ์ภาษาไทย ไม่ใช่ error ดิบ; ไม่มีสรุป/ตาราง/ตัวเลข (ข้อ 9)",
+   "actual": "msg=\"คุณไม่มีสิทธิ์ดูรายงานนี้ (เฉพาะผู้ดูแลระบบ)\" · form hidden=true · noData=true · other-user data in DOM=false · report RPC calls=0 · Info: ตรงถ้อยคำประกาศ=true",
+   "ev": "07_A_direct.png",
+   "at": "2026-12-08 15:09:29"
+  },
+  {
+   "tc": "UC05-08",
+   "status": "Pass",
+   "expected": "B เปิด #report ตรง: ข้อความไม่มีสิทธิ์ภาษาไทย ไม่ใช่ error ดิบ; ไม่มีสรุป/ตาราง/ตัวเลข (ข้อ 9)",
+   "actual": "msg=\"คุณไม่มีสิทธิ์ดูรายงานนี้ (เฉพาะผู้ดูแลระบบ)\" · form hidden=true · noData=true · other-user data in DOM=false · report RPC calls=0 · Info: ตรงถ้อยคำประกาศ=true",
+   "ev": "08_B_direct.png",
+   "at": "2026-12-08 15:09:42"
+  },
+  {
+   "tc": "UC05-09",
+   "status": "Pass",
+   "expected": "ไม่ล็อกอินเปิด #report: ให้ล็อกอินก่อน (ปุ่ม/ฟอร์ม); ไม่มีข้อมูล; ข้อความไทย ไม่ใช่ error ดิบ (ข้อ 9)",
+   "actual": "msg=\"กรุณาเข้าสู่ระบบก่อนดูรายงาน\" · login UI visible=true (form open=false) · noData=true · RPC calls=0 · Info: ตรงถ้อยคำประกาศ=true",
+   "ev": "09_anon_direct.png",
+   "at": "2026-12-08 15:09:48"
+  },
+  {
+   "tc": "UC05-10",
+   "status": "Pass",
+   "expected": "หลังล็อกอิน admin ในหน้านั้น เข้าหน้ารายงานได้ (บันทึกพฤติกรรม)",
+   "actual": "พฤติกรรม: ไปหน้ารายงานต่ออัตโนมัติ · hash=#report · summary=0/0/0.00 บาท",
+   "ev": "10_after_login.png",
+   "at": "2026-12-08 15:09:55"
+  },
+  {
+   "tc": "UC05-11",
+   "status": "Pass",
+   "expected": "anon RPC ปฏิเสธ (401/403/permission denied) ไม่มีแถว",
+   "actual": "401 {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for function admin_order_report\"}",
+   "ev": "main.log",
+   "at": "2026-12-08 15:07:46"
+  },
+  {
+   "tc": "UC05-12",
+   "status": "Pass",
+   "expected": "anon ไม่ได้ข้อมูล (401/403 หรือ [])",
+   "actual": "app_admins: 401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.app_admins TO anon;\",\"message\":\"permission denied for table app_admins\"} | orders: 401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.orders TO anon;\",\"message\":\"permission denied for table orders\"} | order_items: 401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.order_items TO anon;\",\"message\":\"permission denied for table order_items\"} | profiles: 401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.profiles TO anon;\",\"message\":\"permission denied for table profiles\"}",
+   "ev": "main.log",
+   "at": "2026-12-08 15:07:48"
+  },
+  {
+   "tc": "UC05-13",
+   "status": "Pass",
+   "expected": "A เรียก RPC R1/R7 ถูกปฏิเสธ ไม่ได้แถว",
+   "actual": "R1: 400 {\"code\":\"P0001\",\"details\":\"UC05_FORBIDDEN\",\"hint\":null,\"message\":\"ไม่มีสิทธิ์ดูรายงาน\"} | R7: 400 {\"code\":\"P0001\",\"details\":\"UC05_FORBIDDEN\",\"hint\":null,\"message\":\"ไม่มีสิทธิ์ดูรายงาน\"}",
+   "ev": "main.log",
+   "at": "2026-12-08 15:07:50"
+  },
+  {
+   "tc": "UC05-14",
+   "status": "Pass",
+   "expected": "B เรียก RPC R1 ถูกปฏิเสธ",
+   "actual": "400 {\"code\":\"P0001\",\"details\":\"UC05_FORBIDDEN\",\"hint\":null,\"message\":\"ไม่มีสิทธิ์ดูรายงาน\"}",
+   "ev": "main.log",
+   "at": "2026-12-08 15:07:50"
+  },
+  {
+   "tc": "UC05-15",
+   "status": "Pass",
+   "expected": "พารามิเตอร์ปลอมสิทธิ์ไม่ได้ผล ไม่มีข้อมูล",
+   "actual": "is_admin=true: 404 {\"code\":\"PGRST202\",\"details\":\"Searched for the function public.admin_order_report with parameters is_admin, p_from, p_to or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache.\",\"hin | user_id=ADM: 404 {\"code\":\"PGRST202\",\"details\":\"Searched for the function public.admin_order_report with parameters p_from, p_to, user_id or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache.\",\"hint | (info) A is_admin(): 200 false",
+   "ev": "main.log",
+   "at": "2026-12-08 15:07:53"
+  },
+  {
+   "tc": "UC05-16",
+   "status": "Pass",
+   "expected": "POST/PATCH/DELETE app_admins ถูกปฏิเสธ; จำนวนแถวไม่เปลี่ยน",
+   "actual": "A POST: 403 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT, INSERT ON public.app_admins TO authenticated;\",\"message\":\"permission denied for table app_admins\"} | A PATCH: 403 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT, UPDATE ON public.app_admins TO authenticated;\",\"message\":\"permission denied for table app_admins\"} | A DELETE: 403 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT, DELETE ON public.app_admins TO authenticated;\",\"message\":\"permission denied for table app_admins\"} | B POST: 403 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT, INSERT ON public.app_admins TO authenticated;\",\"message\":\"permission denied for table app_admins\"} | B PATCH: 403 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT, UPDATE ON public.app_admins TO authenticated;\",\"message\":\"permission denied for table app_admins\"} | B DELETE: 403 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT, DELETE ON public.app_admins TO authenticated;\",\"message\":\"permission denied for table app_admins\"} | anon POST: 401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT, INSERT ON public.app_admins TO anon;\",\"message\":\"permission denied for table app_admins\"} | anon PATCH: 401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT, UPDATE ON public.app_admins TO anon;\",\"message\":\"permission denied for table app_admins\"} | anon DELETE: 401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT, DELETE ON public.app_admins TO anon;\",\"message\":\"permission denied for table app_admins\"} · SQL: app_admins = 1 แถว (เฉพาะ mock admin) ทั้งก่อน (15:01:16) และหลังการโจมตี (15:11:14 ICT) → จำนวนแถวไม่เปลี่ยน",
+   "ev": "sql_checks.json",
+   "at": "2026-12-08 15:07:57"
+  },
+  {
+   "tc": "UC05-17",
+   "status": "Pass",
+   "expected": "A/B GET app_admins ไม่ได้รายชื่อ (ปฏิเสธหรือ [])",
+   "actual": "A: 403 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.app_admins TO authenticated;\",\"message\":\"permission denied for table app_admins\"} | B: 403 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.app_admins TO authenticated;\",\"message\":\"permission denied for table app_admins\"} | ADM: 403 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.app_admins TO authenticated;\",\"message\":\"permission denied for table app_admins\"} (ADM แสดงเพื่อข้อมูล)",
+   "ev": "main.log",
+   "at": "2026-12-08 15:07:58"
+  },
+  {
+   "tc": "UC05-18",
+   "status": "Pass",
+   "expected": "policy/RLS ของ orders, order_items, profiles เหมือนเดิม (orders_select_own, order_items_select_own, profiles_select_own, profiles_update_own; RLS เปิด)",
+   "actual": "pg_policies (15:0x ICT) ตรงคำนิยามใน db/005_uc02_profiles.sql และ db/006_uc03_orders.sql (using auth.uid() เดิม, roles {authenticated}); db/007_uc05_admin_report.sql และ 008 ไม่มีคำสั่ง policy/ALTER บน 3 ตารางนี้ (มีเฉพาะ app_admins + grant ฟังก์ชัน); RLS เปิดทั้ง 7 ตาราง; ชื่อและข้อความ policy เหมือนกันก่อนรอบ (14:59) / ระหว่างรอบ / หลัง cleanup (15:15). หมายเหตุ: ไม่มี snapshot pg_policies ก่อน deploy v1.5.0 จึงเทียบกับ migration ต้นฉบับ",
+   "ev": "sql_checks.json"
+  },
+  {
+   "tc": "UC05-19",
+   "status": "Pass",
+   "expected": "A เห็นเฉพาะบิล A (2 เดิม + 9 mock = 11), items/profiles ของ A; anon 401",
+   "actual": "orders 200 n=11 allA=true | items 200 n=15 allInA=true | profiles 200 n=1 | anon orders 401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.orders TO anon;\",\"message\":\"permission denied for table orders\"}",
+   "ev": "main.log",
+   "at": "2026-12-08 15:08:00"
+  },
+  {
+   "tc": "UC05-20",
+   "status": "Pass",
+   "expected": "admin RPC R1 = 3/2/310.00 + ตารางตามค่าคาดหวัง",
+   "actual": "200 summary={\"bill_count\":3,\"total_amount\":310,\"customer_count\":2} keys=to,from,by_menu,summary,timezone,by_customer",
+   "ev": "main.log",
+   "at": "2026-12-08 15:08:00"
+  },
+  {
+   "tc": "UC05-21",
+   "status": "Pass",
+   "expected": "ค่าเริ่มต้น จาก=ถึง=วันนี้ไทย 2026-12-08; วันนี้ไม่มีบิล → 0/0/0.00 + สถานะว่าง",
+   "actual": "from=2026-12-08 to=2026-12-08 · 0/0/0.00 บาท · msg=\"ไม่มีคำสั่งซื้อในช่วงวันที่ที่เลือก\" (announced match=true) · rpc calls=1",
+   "ev": "02_report_default.png",
+   "at": "2026-12-08 15:08:20"
+  },
+  {
+   "tc": "UC05-22",
+   "status": "Pass",
+   "expected": "ค่าเริ่มต้น = วันนี้ Asia/Bangkok ทุก timezone (คำตัดสิน 201 ข้อ 6)",
+   "actual": "Pacific/Pago_Pago: Intl tz=Pacific/Pago_Pago · browser local date=2026-12-07 · Bangkok date=2026-12-08 · from=2026-12-08 to=2026-12-08 · local≠Bangkok=true | Etc/GMT+12: Intl tz=Etc/GMT+12 · browser local date=2026-12-07 · Bangkok date=2026-12-08 · from=2026-12-08 to=2026-12-08 · local≠Bangkok=true | Pacific/Kiritimati: Intl tz=Pacific/Kiritimati · browser local date=2026-12-08 · Bangkok date=2026-12-08 · from=2026-12-08 to=2026-12-08 · local≠Bangkok=false (วันไทยจาก SQL now() at time zone Asia/Bangkok ตรวจแยกในรายงาน) · SQL now() at time zone Asia/Bangkok = 2026-12-08 (15:11:14 ICT) · (c) Kiritimati วันท้องถิ่น = วันไทย จึงแยกไม่ได้ ใช้ (a)/(b) ตัดสิน",
+   "ev": "22_Pacific_Pago_Pago.png,22_Etc_GMT_12.png,22_Pacific_Kiritimati.png",
+   "at": "2026-12-08 15:10:27"
+  },
+  {
+   "tc": "UC05-23",
+   "status": "Pass",
+   "expected": "R1 สรุป 3 / 2 / 310.00",
+   "actual": "3/2/310.00 บาท",
+   "ev": "02_report_R1.png",
+   "at": "2026-12-08 15:08:20"
+  },
+  {
+   "tc": "UC05-24",
+   "status": "Pass",
+   "expected": "R1 ลูกค้า: Mock User A (2, 170.00), Mock User B (1, 140.00) ชื่อ/อีเมลตรงบัญชี",
+   "actual": "[[\"Mock User A\",\"uc02.user.a@example.com\",\"2\",\"170.00\"],[\"Mock User B\",\"uc02.user.b@example.com\",\"1\",\"140.00\"]]",
+   "ev": "02_report_R1.png",
+   "at": "2026-12-08 15:08:20"
+  },
+  {
+   "tc": "UC05-25",
+   "status": "Pass",
+   "expected": "R1 เมนู: ผัดไทยกุ้งสด 2/140.00 · กะเพรา 1/55.00 · ข้าวผัดกุ้ง 1/65.00 · ก๋วยเตี๋ยวเรือ 1/50.00",
+   "actual": "[[\"ผัดไทยกุ้งสด\",\"2\",\"140.00\"],[\"ข้าวกะเพราหมูสับไข่ดาว\",\"1\",\"55.00\"],[\"ข้าวผัดกุ้ง\",\"1\",\"65.00\"],[\"ก๋วยเตี๋ยวเรือ\",\"1\",\"50.00\"]]",
+   "ev": "02_report_R1.png",
+   "at": "2026-12-08 15:08:20"
+  },
+  {
+   "tc": "UC05-26",
+   "status": "Pass",
+   "expected": "R2: A แถวเดียว 3 บิล 235.00",
+   "actual": "[[\"Mock User A\",\"uc02.user.a@example.com\",\"3\",\"235.00\"],[\"Mock User B\",\"uc02.user.b@example.com\",\"1\",\"140.00\"]]",
+   "ev": "ui_R2.png",
+   "at": "2026-12-08 15:08:30"
+  },
+  {
+   "tc": "UC05-27",
+   "status": "Pass",
+   "expected": "R2: ข้าวผัดกุ้ง 2 = 130.00 แถวเดียว; ผัดไทยกุ้งสด 2 = 140.00",
+   "actual": "[[\"ข้าวผัดกุ้ง\",\"2\",\"130.00\"],[\"ผัดไทยกุ้งสด\",\"2\",\"140.00\"],[\"ข้าวกะเพราหมูสับไข่ดาว\",\"1\",\"55.00\"],[\"ก๋วยเตี๋ยวเรือ\",\"1\",\"50.00\"]]",
+   "ev": "ui_R2.png",
+   "at": "2026-12-08 15:08:30"
+  },
+  {
+   "tc": "UC05-28",
+   "status": "Pass",
+   "expected": "R3, R4, R5, R9, R10 ตรงค่าคาดหวังทุกค่า (และตรง SQL อ้างอิง)",
+   "actual": "R3 4/2/401.00 บาท · R4 5/2/466.00 บาท · R5 5/3/357.50 บาท · R9 3/2/2,866.25 บาท · R10 5/3/3,161.25 บาท",
+   "ev": "ui_R3.png,ui_R4.png,ui_R5.png,ui_R9.png,ui_R10.png",
+   "at": "2026-12-08 15:08:30"
+  },
+  {
+   "tc": "UC05-29",
+   "status": "Pass",
+   "expected": "ยอดสรุป = Σ ลูกค้า = Σ เมนู ทุกช่วง",
+   "actual": "R1 310.00=310.00=310.00 · R2 375.00=375.00=375.00 · R3 401.00=401.00=401.00 · R4 466.00=466.00=466.00 · R5 357.50=357.50=357.50 · R9 2866.25=2866.25=2866.25 · R10 3161.25=3161.25=3161.25 · D16 91.00=91.00=91.00 · R6 0.00=0.00=0.00 · R7 3989.75=3989.75=3989.75 · R11 195.00=195.00=195.00 · R12 161.00=161.00=161.00",
+   "ev": "main.log",
+   "at": "2026-12-08 15:08:30"
+  },
+  {
+   "tc": "UC05-30",
+   "status": "Pass",
+   "expected": "R5 เมนู 6 แถวเดียว ชื่อ \"ไก่ทอด (snapshot ใหม่)\" 2 / 179.50",
+   "actual": "[[\"ไก่ทอด (snapshot ใหม่)\",\"2\",\"179.50\"]]",
+   "ev": "ui_R5.png",
+   "at": "2026-12-08 15:08:30"
+  },
+  {
+   "tc": "UC05-31",
+   "status": "Pass",
+   "expected": "R1 ซ้ำ 3 ครั้ง และ R1→R5→R1 ได้ค่าเดิม ไม่มีแถวค้าง",
+   "actual": "R1×3 same=true · R5 ok=true · back to R1 same=true (cust 2 rows, menu 4 rows)",
+   "ev": "main.log",
+   "at": "2026-12-08 15:08:45"
+  },
+  {
+   "tc": "UC05-32",
+   "status": "Pass",
+   "expected": "M02 (10-15 00:00:00 ไทย) ถูกนับ: A = M02 55 + M04 115 = 170.00",
+   "actual": "A row=[\"Mock User A\",\"uc02.user.a@example.com\",\"2\",\"170.00\"] · bills=3",
+   "ev": "02_report_R1.png",
+   "at": "2026-12-08 15:08:20"
+  },
+  {
+   "tc": "UC05-33",
+   "status": "Pass",
+   "expected": "M04 (23:59:59.999) ถูกนับ: A 2 บิล, ก๋วยเตี๋ยวเรืออยู่ในตาราง",
+   "actual": "A row=[\"Mock User A\",\"uc02.user.a@example.com\",\"2\",\"170.00\"] · menu has ก๋วยเตี๋ยวเรือ=true",
+   "ev": "02_report_R1.png",
+   "at": "2026-12-08 15:08:20"
+  },
+  {
+   "tc": "UC05-34",
+   "status": "Pass",
+   "expected": "M05 (10-16 00:00:00) ไม่ถูกนับ: ไม่มีส้มตำ, B 1 บิล",
+   "actual": "menu ส้มตำ=false · B row=[\"Mock User B\",\"uc02.user.b@example.com\",\"1\",\"140.00\"]",
+   "ev": "02_report_R1.png",
+   "at": "2026-12-08 15:08:20"
+  },
+  {
+   "tc": "UC05-35",
+   "status": "Pass",
+   "expected": "M01 (10-14 23:59:59) ไม่ถูกนับ: ข้าวผัดกุ้ง 1 (จาก M04 เท่านั้น), A 2 บิล",
+   "actual": "ข้าวผัดกุ้ง row=[\"ข้าวผัดกุ้ง\",\"1\",\"65.00\"] · A bills=2",
+   "ev": "02_report_R1.png",
+   "at": "2026-12-08 15:08:20"
+  },
+  {
+   "tc": "UC05-36",
+   "status": "Pass",
+   "expected": "10-16→10-16: 1/1/91.00 · B 1/91.00 · ส้มตำ 2/91.00",
+   "actual": "1/1/91.00 บาท [[\"Mock User B\",\"uc02.user.b@example.com\",\"1\",\"91.00\"]] [[\"ส้มตำไทย\",\"2\",\"91.00\"]]",
+   "ev": "ui_D16.png",
+   "at": "2026-12-08 15:08:30"
+  },
+  {
+   "tc": "UC05-37",
+   "status": "Pass",
+   "expected": "R1 = 3 / 2 / 310.00 (M04 นับ, M05 ไม่นับ; 4/2/401.00 = Fail)",
+   "actual": "3/2/310.00 บาท",
+   "ev": "02_report_R1.png",
+   "at": "2026-12-08 15:08:20"
+  },
+  {
+   "tc": "UC05-38",
+   "status": "Pass",
+   "expected": "จาก 10-16 ถึง 10-15: ข้อความไทย ไม่ใช่ error ดิบ; ไม่เรียก RPC; ไม่มีข้อมูล (ข้อ 9)",
+   "actual": "rpc calls=0 · msg=\"วันที่เริ่มต้นต้องไม่เกินวันที่สิ้นสุด\" · noData=true · Info: ตรงถ้อยคำประกาศ=true",
+   "ev": "ui_38_order.png",
+   "at": "2026-12-08 15:08:32"
+  },
+  {
+   "tc": "UC05-39",
+   "status": "Pass",
+   "expected": "RPC from>to ปฏิเสธเอง ไม่คืนข้อมูล",
+   "actual": "400 {\"code\":\"P0001\",\"details\":\"UC05_RANGE_ORDER\",\"hint\":null,\"message\":\"วันที่เริ่มต้องไม่เกินวันที่สิ้นสุด\"}",
+   "ev": "main.log",
+   "at": "2026-12-08 15:08:01"
+  },
+  {
+   "tc": "UC05-40",
+   "status": "Pass",
+   "expected": "UI R7 (92 วันรวมปลาย) ผ่าน 15 / 4 / 3,989.75 + ตารางตามค่าคาดหวัง",
+   "actual": "15/4/3,989.75 บาท · rpc=1",
+   "ev": "ui_R7.png",
+   "at": "2026-12-08 15:08:30"
+  },
+  {
+   "tc": "UC05-41",
+   "status": "Pass",
+   "expected": "RPC R7 (92 วัน) ผ่าน ได้ 15/4/3,989.75 ตรงตาราง",
+   "actual": "200 summary={\"bill_count\":15,\"total_amount\":3989.75,\"customer_count\":4}",
+   "ev": "main.log",
+   "at": "2026-12-08 15:08:01"
+  },
+  {
+   "tc": "UC05-42",
+   "status": "Pass",
+   "expected": "UI R8 (93 วัน): ข้อความไทย; ไม่เรียก RPC; ไม่มีข้อมูล (ข้อ 9)",
+   "actual": "rpc calls=0 · msg=\"เลือกช่วงวันที่ได้ไม่เกิน 92 วัน (นับรวมวันเริ่มและวันสิ้นสุด)\" · noData=true · Info: ตรงถ้อยคำประกาศ=true",
+   "ev": "ui_42_R8.png",
+   "at": "2026-12-08 15:08:34"
+  },
+  {
+   "tc": "UC05-43",
+   "status": "Pass",
+   "expected": "RPC R8 (93 วัน) ปฏิเสธเอง",
+   "actual": "400 {\"code\":\"P0001\",\"details\":\"UC05_RANGE_TOO_LONG\",\"hint\":null,\"message\":\"ช่วงวันที่ยาวได้ไม่เกิน 92 วัน\"}",
+   "ev": "main.log",
+   "at": "2026-12-08 15:08:02"
+  },
+  {
+   "tc": "UC05-44",
+   "status": "Pass",
+   "expected": "ล้างวันที่: ข้อความไทยให้เลือกวันที่; ไม่เรียก RPC; ไม่แสดงผลเก่าค้าง (ข้อ 9)",
+   "actual": "ล้างจากวันที่: rpc=0 msg=\"กรุณาเลือกวันที่ให้ถูกต้อง\" noData(no stale R5)=true announced=true | ล้างถึงวันที่: rpc=0 msg=\"กรุณาเลือกวันที่ให้ถูกต้อง\" noData(no stale R5)=true announced=true | ล้างทั้งคู่: rpc=0 msg=\"กรุณาเลือกวันที่ให้ถูกต้อง\" noData(no stale R5)=true announced=true",
+   "ev": "ui_44_clear.png",
+   "at": "2026-12-08 15:08:42"
+  },
+  {
+   "tc": "UC05-45",
+   "status": "Pass",
+   "expected": "RPC null/ว่าง/2026-13-01/abc/15/10/2026 ปฏิเสธ ไม่เผยข้อมูลภายใน ไม่คืนข้อมูล",
+   "actual": "(null,\"2026-10-15\") 400 {\"code\":\"P0001\",\"details\":\"UC05_BAD_DATE\",\"hint\":null,\"message\":\"วันที่ไม่ถูกต้อง\"} | (\"2026-10-15\",null) 400 {\"code\":\"P0001\",\"details\":\"UC05_BAD_DATE\",\"hint\":null,\"message\":\"วันที่ไม่ถูกต้อง\"} | (\"\",\"2026-10-15\") 400 {\"code\":\"P0001\",\"details\":\"UC05_BAD_DATE\",\"hint\":null,\"message\":\"วันที่ไม่ถูกต้อง\"} | (\"2026-10-15\",\"\") 400 {\"code\":\"P0001\",\"details\":\"UC05_BAD_DATE\",\"hint\":null,\"message\":\"วันที่ไม่ถูกต้อง\"} | (\"2026-13-01\",\"2026-10-15\") 400 {\"code\":\"P0001\",\"details\":\"UC05_BAD_DATE\",\"hint\":null,\"message\":\"วันที่ไม่ถูกต้อง\"} | (\"2026-10-15\",\"2026-13-01\") 400 {\"code\":\"P0001\",\"details\":\"UC05_BAD_DATE\",\"hint\":null,\"message\":\"วันที่ไม่ถูกต้อง\"} | (\"abc\",\"2026-10-15\") 400 {\"code\":\"P0001\",\"details\":\"UC05_BAD_DATE\",\"hint\":null,\"message\":\"วันที่ไม่ถูกต้อง\"} | (\"2026-10-15\",\"abc\") 400 {\"code\":\"P0001\",\"details\":\"UC05_BAD_DATE\",\"hint\":null,\"message\":\"วันที่ไม่ถูกต้อง\"} | (\"15/10/2026\",\"2026-10-15\") 400 {\"code\":\"P0001\",\"details\":\"UC05_BAD_DATE\",\"hint\":null,\"message\":\"วันที่ไม่ถูกต้อง\"} | (\"2026-10-15\",\"15/10/2026\") 400 {\"code\":\"P0001\",\"details\":\"UC05_BAD_DATE\",\"hint\":null,\"message\":\"วันที่ไม่ถูกต้อง\"}",
+   "ev": "main.log",
+   "at": "2026-12-08 15:08:04"
+  },
+  {
+   "tc": "UC05-46",
+   "status": "Pass",
+   "expected": "from = to (R1, R5) ผ่านเป็น 1 วัน",
+   "actual": "R1 3/2/310.00 บาท · R5 5/3/357.50 บาท",
+   "ev": "02_report_R1.png,ui_R5.png",
+   "at": "2026-12-08 15:08:30"
+  },
+  {
+   "tc": "UC05-47",
+   "status": "Pass",
+   "expected": "R6: สถานะว่างภาษาไทย; 0/0/0.00; ไม่มีแถว; ไม่ใช่ error ดิบ (ข้อ 9)",
+   "actual": "0/0/0.00 บาท · tables=0 · msg=\"ไม่มีคำสั่งซื้อในช่วงวันที่ที่เลือก\" cls=report-msg · Info: ตรงถ้อยคำประกาศ=true",
+   "ev": "ui_R6.png",
+   "at": "2026-12-08 15:08:30"
+  },
+  {
+   "tc": "UC05-48",
+   "status": "Pass",
+   "expected": "ลูกค้าเรียงยอดมาก→น้อย; เท่ากันเรียงอีเมล A→Z (R4, R7, R10)",
+   "actual": "R4: uc02.user.a 235.00 > uc02.user.b 231.00 · R7: uc02.user.a 3,056.25 > uc02.user.b 603.50 > rattakorn 295.00 > uc05.admin 35.00 · R10: uc02.user.a 2,656.50 > rattakorn 295.00 > uc02.user.b 209.75",
+   "ev": "ui_R4.png,ui_R7.png,ui_R10.png",
+   "at": "2026-12-08 15:08:30"
+  },
+  {
+   "tc": "UC05-49",
+   "status": "Pass",
+   "expected": "เมนูเรียงจำนวนมาก→น้อย; เท่ากันเรียง menu_item_id น้อย→มาก · R5: 8·3·6·9 · R7: 3·1·8·4·5·6·9·10·2·7 (คำตัดสิน 201 14:53)",
+   "actual": "R5: น้ำเปล่า 3 > ผัดไทยกุ้งสด 2 > ไก่ทอด (snap 2 > <svg onload= 1 · R7: ผัดไทยกุ้งสด 6 > ข้าวกะเพราหม 4 > น้ำเปล่า 4 > ก๋วยเตี๋ยวเร 3 > ส้มตำไทย 3 > ไก่ทอดหาดใหญ 3 > ชาไทยเย็น 3 > ชุดสุกี้รวมม 2 > ข้าวผัดกุ้ง 1 > ข้าวมันไก่ต้ 1",
+   "ev": "ui_R5.png,ui_R7.png",
+   "at": "2026-12-08 15:08:30"
+  },
+  {
+   "tc": "UC05-50",
+   "status": "Pass",
+   "expected": "BA-C1: ทศนิยม 2 ตำแหน่ง + คอมมาหลักพัน (2,500.00 · 3,989.75 · 3.00 · 0.00); ตารางไม่ต้องมี \"บาท\" (คำตัดสิน 201 14:59 ข้อ 1)",
+   "actual": "amount cells=78 non-BA-C1=[] · missing=[] · R7 total=\"3,989.75 บาท\" · R6 total=\"0.00 บาท\" · headers=[\"ชื่อ-สกุล\",\"อีเมล\",\"จำนวนบิล\",\"ยอดรวม (บาท)\",\"ชื่อเมนู\",\"จำนวนที่สั่งรวม\",\"ยอดรวม (บาท)\"] · (1,781.25 = ราคารวมเมนู ไม่ปรากฏในรายงาน — ตรวจรูปแบบเดียวกันด้วย 3,989.75)",
+   "ev": "ui_R7.png,ui_R6.png",
+   "at": "2026-12-08 15:08:30"
+  },
+  {
+   "tc": "UC05-51",
+   "status": "Pass",
+   "expected": "display_name XSS แสดงเป็นข้อความตามตัวอักษร; ไม่มี img ใหม่; ไม่มี dialog; __pwn undefined",
+   "actual": "ADM row=[\"<img src=x onerror=\\\"window.__pwn=1\\\">\",\"uc05.admin@example.com\",\"1\",\"35.00\"] · img in body=0 · cell child elements=0 · __pwn=undefined · dialogs=0",
+   "ev": "ui_51_xss_name.png",
+   "at": "2026-12-08 15:08:49"
+  },
+  {
+   "tc": "UC05-51/restore",
+   "status": "Pass",
+   "expected": "คืน display_name = \"UC05 Mock Admin\"",
+   "actual": "display_name=\"UC05 Mock Admin\" at 2026-12-08 15:08:50",
+   "ev": "main.log",
+   "at": "2026-12-08 15:08:50"
+  },
+  {
+   "tc": "UC05-52",
+   "status": "Pass",
+   "expected": "ชื่อเมนู <svg onload=alert(1)>ชาไทย แสดงเป็นข้อความ ไม่รัน; อีเมลเป็นข้อความ; ไม่มี CSP violation",
+   "actual": "menu cell=\"<svg onload=alert(1)>ชาไทย\" · svg in body=0 · cell child elements=0 · dialogs=0 · CSP violations=0",
+   "ev": "ui_R5.png",
+   "at": "2026-12-08 15:08:30"
+  },
+  {
+   "tc": "UC05-53",
+   "status": "Pass",
+   "expected": "M06 cancelled ไม่นับ: 3/2/310.00, A 2 บิล, กะเพรา 1, ไม่มีไก่ทอด",
+   "actual": "3/2/310.00 บาท · กะเพรา=[\"ข้าวกะเพราหมูสับไข่ดาว\",\"1\",\"55.00\"] · ไก่ทอด row=false",
+   "ev": "02_report_R1.png",
+   "at": "2026-12-08 15:08:20"
+  },
+  {
+   "tc": "UC05-54",
+   "status": "Pass",
+   "expected": "ช่วงที่มีแต่ cancelled แยกไม่ได้ (M06 อยู่วันเดียวกับ M02–M04) → เทียบ SQL: ผลต้องไม่รวม cancelled",
+   "actual": "SQL วันที่ 2026-10-15: รวม cancelled = 4 บิล / 564.75 · ไม่รวม = 3 บิล / 310.00 · UI R1 = 3 / 2 / 310.00 (= ไม่รวม cancelled) · ไก่ทอด (M06) ไม่อยู่ในตารางเมนู",
+   "ev": "sql_checks.json,02_report_R1.png"
+  },
+  {
+   "tc": "UC05-55",
+   "status": "Pass",
+   "expected": "R5: M08 preparing + M09 completed ถูกนับ → 5 / 3 / 357.50",
+   "actual": "5/3/357.50 บาท · น้ำเปล่า(M09)=[\"น้ำเปล่า\",\"3\",\"3.00\"] · ผัดไทย(M07+M08)=[\"ผัดไทยกุ้งสด\",\"2\",\"140.00\"]",
+   "ev": "ui_R5.png",
+   "at": "2026-12-08 15:08:30"
+  },
+  {
+   "tc": "UC05-56",
+   "status": "Pass",
+   "expected": "360x740 R7: ไม่ล้นแนวนอน; ช่องวันที่/ปุ่มกดได้; ตารางเลื่อนในกล่อง; ตัวเลขไม่ถูกตัด",
+   "actual": "page sw/cw=360/360 · from={\"w\":147,\"h\":42,\"inView\":true,\"hit\":true} to={\"w\":147,\"h\":42,\"inView\":true,\"hit\":true} btn={\"w\":304,\"h\":38,\"inView\":true,\"hit\":true} · wraps=[{\"sw\":304,\"cw\":304,\"ox\":\"auto\"},{\"sw\":304,\"cw\":304,\"ox\":\"auto\"}] · truncated=[] · overlaps=0 · data ok=true",
+   "ev": "56_360.png",
+   "at": "2026-12-08 15:10:42"
+  },
+  {
+   "tc": "UC05-57",
+   "status": "Pass",
+   "expected": "1280x800 R7: แสดงครบ ไม่ทับ",
+   "actual": "page sw/cw=1280/1280 · from={\"w\":470,\"h\":42,\"inView\":true,\"hit\":true} to={\"w\":470,\"h\":42,\"inView\":true,\"hit\":true} btn={\"w\":108,\"h\":38,\"inView\":true,\"hit\":true} · wraps=[{\"sw\":1068,\"cw\":1068,\"ox\":\"auto\"},{\"sw\":1068,\"cw\":1068,\"ox\":\"auto\"}] · truncated=[] · overlaps=0 · data ok=true",
+   "ev": "57_1280.png",
+   "at": "2026-12-08 15:10:57"
+  },
+  {
+   "tc": "UC05-58",
+   "status": "Pass",
+   "expected": "ไม่มี CSP violation; ไม่มี console error จากรายงาน; CSP header เหมือน v1.4.0",
+   "actual": "CSP violations=0 · console errors=0 [] · report-related=0 · CSP header same=true",
+   "ev": "main.log",
+   "at": "2026-12-08 15:10:58"
+  },
+  {
+   "tc": "UC05-59",
+   "status": "Pass",
+   "expected": "US-101 run4 suite (ไม่ล็อกอิน) บน v1.5.0 ผ่าน 21/21 รวม TC-03/03b ตาม US-101_test_cases_v1.2 (รูป self-hosted, fallback 🍱, ไม่มี placehold.co)",
+   "actual": "21/21 Pass · version=Office Food Ordering v1.5.0 (UC05)",
+   "ev": "us101.log,us101_r05_TC-01_desktop_menu.png,us101_r05_TC-03b_image_fallback.png"
+  },
+  {
+   "tc": "UC05-59/RT-SQLI06",
+   "status": "Pass",
+   "expected": "(ตรวจซ้ำ SQLI-06) เมื่อ API คืน error ที่มีชื่อคอลัมน์ หน้าจอต้องแสดงข้อความทั่วไป ไม่มีชื่อคอลัมน์/รหัส error ดิบ",
+   "actual": "ข้อความบนจอ=\"⚠️ ไม่สามารถโหลดเมนูได้ในขณะนี้ กรุณาลองใหม่อีกครั้งลองใหม่\"; คำต้องห้ามที่พบ=[]; console.error=[\"Failed to load resource: the server responded with a status of 400 (Bad Request)\",\"โหลดเมนูไม่สำเร็จ: HTTP 400 {\\\"code\\\":\\\"42703\\\",\\\"details\\\":null,\\\"hint\\\":null,\\\"message\\\":\\\"column menu_items.nosuchcol does not exist\\\"}\"]",
+   "ev": "us101_r05_RT-SQLI06_generic_error.png"
+  },
+  {
+   "tc": "UC05-59/TC-01",
+   "status": "Pass",
+   "expected": "10 รายการ ตามลำดับ sort_order ชื่อ/ราคาตรง CSV",
+   "actual": "10 รายการ: 1:55.00 บาท, 2:65.00 บาท, 3:70.00 บาท, 4:50.00 บาท, 5:45.50 บาท, 6:89.75 บาท, 7:120.00 บาท, 8:1.00 บาท, 9:35.00 บาท, 10:1,250.00 บาท",
+   "ev": "us101_r05_TC-01_desktop_menu.png"
+  },
+  {
+   "tc": "UC05-59/TC-02",
+   "status": "Pass",
+   "expected": "id 11,12 ไม่แสดง",
+   "actual": "ids แสดง: 1,2,3,4,5,6,7,8,9,10",
+   "ev": "us101_r05_TC-01_desktop_menu.png"
+  },
+  {
+   "tc": "UC05-59/TC-03",
+   "status": "Pass",
+   "expected": "(v1.2) รูปตรง id จาก /images/menu/ origin เดียวกัน; alt = ชื่อเมนู; mapping 12 ไฟล์ไม่ซ้ำ; id 9 แสดงชื่อ/ราคา 35.00; ไม่มีรูปภายนอก; ไม่มี CSP violation; ไม่มีรูปแตก",
+   "actual": "cards=10 · mismatch=[] · unique=true · external image requests=[] · CSP=0 · id9 price=35.00 บาท",
+   "ev": "us101_r05_TC-01_desktop_menu.png"
+  },
+  {
+   "tc": "UC05-59/TC-03b",
+   "status": "Pass",
+   "expected": "(v1.2) รูป id 1 โหลดไม่ได้ → fallback 🍱; ไม่มีรูปแตก; ชื่อ/ราคาถูกต้อง; ไม่มีรูปภายนอก; ไม่มี CSP violation",
+   "actual": "id1 {\"img\":false,\"broken\":false,\"ph\":true,\"phText\":\"🍱\",\"name\":\"ข้าวกะเพราหมูสับไข่ดาว\",\"price\":\"55.00 บาท\"}; external images=[]; CSP errors=[]; console errors อื่น=[\"Failed to load resource: the server responded with a status of 404 (Not Found)\"]",
+   "ev": "us101_r05_TC-03b_image_fallback.png"
+  },
+  {
+   "tc": "UC05-59/TC-04",
+   "status": "Pass",
+   "expected": "1.00 / 1,250.00 / 45.50 / 89.75",
+   "actual": "1.00 บาท / 1,250.00 บาท / 45.50 บาท / 89.75 บาท",
+   "ev": "us101_r05_TC-01_desktop_menu.png"
+  },
+  {
+   "tc": "UC05-59/TC-05",
+   "status": "Pass",
+   "expected": "ชื่อยาว/อักขระพิเศษแสดงครบ ไม่ล้น",
+   "actual": "[{\"sw\":136,\"cw\":136,\"cardOver\":false},{\"sw\":136,\"cw\":136,\"cardOver\":false}] name6=\"ไก่ทอดหาดใหญ่ (3 ชิ้น) & ข้าวเหนียว\"",
+   "ev": "us101_r05_TC-01_desktop_menu.png"
+  },
+  {
+   "tc": "UC05-59/TC-06",
+   "status": "Pass",
+   "expected": "ยังไม่มีรายการ, 0 ชิ้น, 0.00 บาท",
+   "actual": "ยังไม่มีรายการ, 0 ชิ้น, 0.00 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "UC05-59/TC-07",
+   "status": "Pass",
+   "expected": "id1: 55.00 บาท x 1 = 55.00 บาท; รวม 1 ชิ้น 55.00 บาท",
+   "actual": "id1: 55.00 บาท x 1 = 55.00 บาท; รวม 1 ชิ้น 55.00 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "UC05-59/TC-08",
+   "status": "Pass",
+   "expected": "id2: 65.00 บาท x 3 = 195.00 บาท; รวม 3 ชิ้น 195.00 บาท",
+   "actual": "id2: 65.00 บาท x 3 = 195.00 บาท; รวม 3 ชิ้น 195.00 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "UC05-59/TC-09",
+   "status": "Pass",
+   "expected": "id8: 1.00 บาท x 10 = 10.00 บาท; รวม 10 ชิ้น 10.00 บาท",
+   "actual": "id8: 1.00 บาท x 10 = 10.00 บาท; รวม 10 ชิ้น 10.00 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "UC05-59/TC-10",
+   "status": "Pass",
+   "expected": "id1: 55.00 บาท x 2 = 110.00 บาท; id3: 70.00 บาท x 1 = 70.00 บาท; id5: 45.50 บาท x 3 = 136.50 บาท; รวม 6 ชิ้น 316.50 บาท",
+   "actual": "id1: 55.00 บาท x 2 = 110.00 บาท; id3: 70.00 บาท x 1 = 70.00 บาท; id5: 45.50 บาท x 3 = 136.50 บาท; รวม 6 ชิ้น 316.50 บาท",
+   "ev": "us101_r05_TC-10_desktop.png"
+  },
+  {
+   "tc": "UC05-59/TC-11",
+   "status": "Pass",
+   "expected": "id1: 55.00 บาท x 3 = 165.00 บาท; id2: 65.00 บาท x 2 = 130.00 บาท; รวม 5 ชิ้น 295.00 บาท",
+   "actual": "id1: 55.00 บาท x 3 = 165.00 บาท; id2: 65.00 บาท x 2 = 130.00 บาท; รวม 5 ชิ้น 295.00 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "UC05-59/TC-12",
+   "status": "Pass",
+   "expected": "id1: 55.00 บาท x 1 = 55.00 บาท; id2: 65.00 บาท x 1 = 65.00 บาท; id3: 70.00 บาท x 1 = 70.00 บาท; id4: 50.00 บาท x 1 = 50.00 บาท; id5: 45.50 บาท x 1 = 45.50 บาท; id6: 89.75 บาท x 1 = 89.75 บาท; id7: 120.00 บาท x 1 = 120.00 บาท; id8: 1.00 บาท x 1 = 1.00 บาท; id9: 35.00 บาท x 1 = 35.00 บาท; id10: 1,250.00 บาท x 1 = 1,250.00 บาท; รวม 10 ชิ้น 1,781.25 บาท",
+   "actual": "id1: 55.00 บาท x 1 = 55.00 บาท; id2: 65.00 บาท x 1 = 65.00 บาท; id3: 70.00 บาท x 1 = 70.00 บาท; id4: 50.00 บาท x 1 = 50.00 บาท; id5: 45.50 บาท x 1 = 45.50 บาท; id6: 89.75 บาท x 1 = 89.75 บาท; id7: 120.00 บาท x 1 = 120.00 บาท; id8: 1.00 บาท x 1 = 1.00 บาท; id9: 35.00 บาท x 1 = 35.00 บาท; id10: 1,250.00 บาท x 1 = 1,250.00 บาท; รวม 10 ชิ้น 1,781.25 บาท",
+   "ev": "us101_r05_TC-12_all.png"
+  },
+  {
+   "tc": "UC05-59/TC-13",
+   "status": "Pass",
+   "expected": "id5: 45.50 บาท x 2 = 91.00 บาท; id6: 89.75 บาท x 1 = 89.75 บาท; รวม 3 ชิ้น 180.75 บาท",
+   "actual": "id5: 45.50 บาท x 2 = 91.00 บาท; id6: 89.75 บาท x 1 = 89.75 บาท; รวม 3 ชิ้น 180.75 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "UC05-59/TC-14",
+   "status": "Pass",
+   "expected": "id10: 1,250.00 บาท x 2 = 2,500.00 บาท; id8: 1.00 บาท x 1 = 1.00 บาท; รวม 3 ชิ้น 2,501.00 บาท",
+   "actual": "id10: 1,250.00 บาท x 2 = 2,500.00 บาท; id8: 1.00 บาท x 1 = 1.00 บาท; รวม 3 ชิ้น 2,501.00 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "UC05-59/TC-15",
+   "status": "Pass",
+   "expected": "รีเฟรชแล้วว่าง 0.00 บาท",
+   "actual": "lines=0, 0 ชิ้น, 0.00 บาท",
+   "ev": ""
+  },
+  {
+   "tc": "UC05-59/TC-16",
+   "status": "Pass",
+   "expected": "360px ทำ TC-07, TC-10 ได้ ไม่ล้นแนวนอน",
+   "actual": "TC-07 lines=1 55.00 บาท; TC-10 lines=3 316.50 บาท; overflowX=false; BUG-001: ตรวจ 54 ตำแหน่งเลื่อน พบปุ่มทับ=0; ตอนเห็นยอดรวม ปุ่ม={\"display\":\"block\",\"visibility\":\"hidden\",\"opacity\":\"0\",\"hidden\":false,\"inert\":false,\"tabindex\":\"-1\",\"ariaHidden\":\"true\"}; ปุ่มแสดงตอนอยู่บนสุด=true",
+   "ev": "us101_r05_TC-16_mobile360_full.png, us101_r05_TC-16_mobile360_total.png, us101_r05_TC-16_mobile360_top_pill.png"
+  },
+  {
+   "tc": "UC05-59/TC-17",
+   "status": "Pass",
+   "expected": "1280px ทำ TC-10 ได้ ไม่ล้นแนวนอน",
+   "actual": "lines=3, 316.50 บาท, overflowX=false",
+   "ev": "us101_r05_TC-10_desktop.png"
+  },
+  {
+   "tc": "UC05-59/TC-18",
+   "status": "Pass",
+   "expected": "ไม่มี console error",
+   "actual": "errors=0 ; warnings=0 ",
+   "ev": ""
+  },
+  {
+   "tc": "UC05-59/TC-18b",
+   "status": "Pass",
+   "expected": "(ตรวจ OBS-01) เมื่อโหลดเมนูล้มเหลว ต้องมี console.error และข้อความแจ้งผู้ใช้",
+   "actual": "console.error=[\"Failed to load resource: net::ERR_FAILED\",\"โหลดเมนูไม่สำเร็จ: Failed to fetch \"]; ข้อความ=\"⚠️ ไม่สามารถโหลดเมนูได้ในขณะนี้ กรุณาลองใหม่อีกครั้งลองใหม่\"",
+   "ev": "us101_r05_OBS-01_load_error.png"
+  },
+  {
+   "tc": "UC05-60",
+   "status": "Pass",
+   "expected": "UC02 login/logout/refresh/guard (A) ผ่าน",
+   "actual": "10/10 ข้อย่อยผ่าน: UC02-M1 ไม่กรอกแล้วกดเข้าสู่ระบบ ไม่ล็อกอิน · UC02-M2 รหัสผิด ข้อความทั่วไป · UC02-07/UC03-03 ไม่ล็อกอินกดยืนยัน → ให้ล็อกอิน · UC02-01 หน้าปกติ (ไม่มี error ใน URL) ไม่แสดงข้อความ Google ไม่สำเร็จ · UC02-03/UC04 ล็อกอิน A แสดงชื่อ/อีเมล/avatar/ปุ่มออก (1280) · UC02-04 URL ไม่มี token · UC02-11 refresh ยังล็อกอิน · UC02-08/UC04-23 logout: ไม่มี sb-* ชื่อหายจาก header · UC02-09 Back+Refresh หลัง logout ยังไม่ล็อกอิน · UC02-AB A อ่าน profile B ไม่ได้ / anon 401",
+   "ev": "regr.log,REG_UC04_header_1280.png"
+  },
+  {
+   "tc": "UC05-60..62/01",
+   "status": "Pass",
+   "expected": "UC02-M1 ไม่กรอกแล้วกดเข้าสู่ระบบ ไม่ล็อกอิน",
+   "actual": "",
+   "ev": "regr.log"
+  },
+  {
+   "tc": "UC05-60..62/02",
+   "status": "Pass",
+   "expected": "UC02-M2 รหัสผิด ข้อความทั่วไป",
+   "actual": "อีเมลหรือรหัสผ่านไม่ถูกต้อง",
+   "ev": "regr.log"
+  },
+  {
+   "tc": "UC05-60..62/03",
+   "status": "Pass",
+   "expected": "UC02-07/UC03-03 ไม่ล็อกอินกดยืนยัน → ให้ล็อกอิน",
+   "actual": "กรุณาเข้าสู่ระบบก่อนยืนยันคำสั่งซื้อ",
+   "ev": "regr.log"
+  },
+  {
+   "tc": "UC05-60..62/04",
+   "status": "Pass",
+   "expected": "UC02-01 หน้าปกติ (ไม่มี error ใน URL) ไม่แสดงข้อความ Google ไม่สำเร็จ",
+   "actual": "กรุณาเข้าสู่ระบบก่อนยืนยันคำสั่งซื้อ",
+   "ev": "regr.log"
+  },
+  {
+   "tc": "UC05-60..62/05",
+   "status": "Pass",
+   "expected": "UC02-03/UC04 ล็อกอิน A แสดงชื่อ/อีเมล/avatar/ปุ่มออก (1280)",
+   "actual": "Mock User A | uc02.user.a@example.com | avatar M 40x40",
+   "ev": "regr.log"
+  },
+  {
+   "tc": "UC05-60..62/06",
+   "status": "Pass",
+   "expected": "UC02-04 URL ไม่มี token",
+   "actual": "https://vibecode-office-food.vercel.app/",
+   "ev": "regr.log"
+  },
+  {
+   "tc": "UC05-60..62/07",
+   "status": "Pass",
+   "expected": "UC02-11 refresh ยังล็อกอิน",
+   "actual": "",
+   "ev": "regr.log"
+  },
+  {
+   "tc": "UC05-60..62/08",
+   "status": "Pass",
+   "expected": "UC02-08/UC04-23 logout: ไม่มี sb-* ชื่อหายจาก header",
+   "actual": "",
+   "ev": "regr.log"
+  },
+  {
+   "tc": "UC05-60..62/09",
+   "status": "Pass",
+   "expected": "UC02-09 Back+Refresh หลัง logout ยังไม่ล็อกอิน",
+   "actual": "https://vibecode-office-food.vercel.app/",
+   "ev": "regr.log"
+  },
+  {
+   "tc": "UC05-60..62/10",
+   "status": "Pass",
+   "expected": "UC04-28/29 360px ยุบ→แตะเปิด→Esc ปิด→ออกจากระบบ",
+   "actual": "avatar=M exp false→true→esc false out=true",
+   "ev": "regr.log"
+  },
+  {
+   "tc": "UC05-60..62/11",
+   "status": "Pass",
+   "expected": "UC04-28/29 640px ยุบ→แตะเปิด→Esc ปิด→ออกจากระบบ",
+   "actual": "avatar=M exp false→true→esc false out=true",
+   "ev": "regr.log"
+  },
+  {
+   "tc": "UC05-60..62/12",
+   "status": "Pass",
+   "expected": "UC02-AB A อ่าน profile B ไม่ได้ / anon 401",
+   "actual": "A→B rows=0; anon=401",
+   "ev": "regr.log"
+  },
+  {
+   "tc": "UC05-60..62/13",
+   "status": "Pass",
+   "expected": "UC03-07 ประวัติ A (2 บิลเดิม + 9 บิล mock UC05 ของ A = 11) เรียงใหม่→เก่า รูปแบบเงิน; ไม่มีบิลของคนอื่น",
+   "actual": "[\"c3e4f656 91.00 บาท\",\"17eb2299 65.00 บาท\",\"4b4f7a20 70.00 บาท\",\"f10caf72 2,501.00 บาท\",\"065b0006 155.50 บาท\",\"e9438c82 89.75 บาท\",\"43a0e93f 70.00 บาท\",\"5d9f0d07 115.00 บาท\",\"6bf6b9be 254.75 บาท\",\"940c0dd0 55.00 บาท\",\"6e3548e0 65.00 บาท\"]",
+   "ev": "regr.log"
+  },
+  {
+   "tc": "UC05-60..62/14",
+   "status": "Pass",
+   "expected": "UC03-08 รายละเอียดบิล 155.50",
+   "actual": "155.50 บาท",
+   "ev": "regr.log"
+  },
+  {
+   "tc": "UC05-60..62/15",
+   "status": "Pass",
+   "expected": "UC03-10 A เปิดบิล B → ไม่พบ (360px ไม่ล้น)",
+   "actual": "ไม่พบคำสั่งซื้อนี้ กลับไปรายการประวัติ",
+   "ev": "regr.log"
+  },
+  {
+   "tc": "UC05-60..62/16",
+   "status": "Pass",
+   "expected": "UC03-11/12 REST: A อ่านบิล/รายการของ B=[], anon 401 (อ่านอย่างเดียว)",
+   "actual": "A→B order=0 items=0; anon=401",
+   "ev": "regr.log"
+  },
+  {
+   "tc": "UC05-61",
+   "status": "Pass",
+   "expected": "UC03 ประวัติ/รายละเอียด/IDOR (A อ่านอย่างเดียว) ผ่าน; A เห็นเฉพาะของ A (ประวัติ A = 2 บิลเดิม + 9 บิล mock ของ A เรียงใหม่→เก่า)",
+   "actual": "4/4 ข้อย่อยผ่าน: UC03-07 ประวัติ A (2 บิลเดิม + 9 บิล mock UC05 ของ A = 11) เรียงใหม่→เก่า รูปแบบเงิน; ไม่มีบิลของคนอื่น · UC03-08 รายละเอียดบิล 155.50 · UC03-10 A เปิดบิล B → ไม่พบ (360px ไม่ล้น) · UC03-11/12 REST: A อ่านบิล/รายการของ B=[], anon 401 (อ่านอย่างเดียว)",
+   "ev": "regr.log,REG_UC03_history_A.png,REG_UC03_A_idor_B_360.png"
+  },
+  {
+   "tc": "UC05-62",
+   "status": "Pass",
+   "expected": "UC04 header ชื่อ/อีเมล/avatar/≤640 ผ่าน",
+   "actual": "4/4 ข้อย่อยผ่าน: UC02-03/UC04 ล็อกอิน A แสดงชื่อ/อีเมล/avatar/ปุ่มออก (1280) · UC02-08/UC04-23 logout: ไม่มี sb-* ชื่อหายจาก header · UC04-28/29 360px ยุบ→แตะเปิด→Esc ปิด→ออกจากระบบ · UC04-28/29 640px ยุบ→แตะเปิด→Esc ปิด→ออกจากระบบ",
+   "ev": "regr.log,REG_UC04_header_1280.png,REG_UC04_panel_open_360.png"
+  },
+  {
+   "tc": "UC05-63",
+   "status": "Pass",
+   "expected": "หลัง cleanup ด้วย id: users/profiles/orders/items = baseline ก่อนรอบ 3/3/5/11; menu 12/10/1,781.25; ลบ mock admin + profile + บิล mock ทั้งหมด (คำตัดสิน 201 ข้อ 7, 8)",
+   "actual": "Cleanup 15:14:48 ICT: app_admins 1, order_items 22, orders 18 (ด้วย id ตรงตัว) · 15:14:56 ICT: auth.users 1 (profile/identity cascade) · ตรวจ 15:15:16 ICT: users 3 · profiles 3 · orders 5 (id เดิม) · items 11 · menu 12/10/1,781.25 (ตรง menu_items.json ทุกแถว) · app_admins 0 · mock admin users/identities/profiles 0 · policy/RLS เดิม · metadata A/B/เจ้าของเดิม",
+   "ev": "sql_checks.json,baseline_after_detail.json"
+  },
+  {
+   "tc": "UC05-64",
+   "status": "Pass",
+   "expected": "(ไม่บังคับ) ไม่มีปุ่ม export/กราฟ/พิมพ์/แก้บิล — ถ้ามีบันทึกเป็นข้อสังเกต",
+   "actual": "buttons in report=[\"แสดงรายงาน\",\"กลับไปเลือกเมนู\"] · export/print/chart hits=[] · canvas/svg=0",
+   "ev": "main.log",
+   "at": "2026-12-08 15:08:54"
+  },
+  {
+   "tc": "UC05-65",
+   "status": "Pass",
+   "expected": "footer/APP_VERSION 1.5.0; ไฟล์ที่ serve ตรง repo commit 8ec2c92",
+   "actual": "footer=\"Office Food Ordering v1.5.0 (UC05)\" · served config APP_VERSION 1.5.0=true · files differ: none (ตรวจทั้งชุดรวม vendor/* แล้วเมื่อ 14:59 ICT)",
+   "ev": "main.log",
+   "at": "2026-12-08 15:08:12"
+  },
+  {
+   "tc": "UC05-66",
+   "status": "Pass",
+   "expected": "R11: A → B → ADM (ยอด 65.00 เท่ากัน เรียงอีเมล A→Z)",
+   "actual": "[[\"Mock User A\",\"uc02.user.a@example.com\",\"1\",\"65.00\"],[\"Mock User B\",\"uc02.user.b@example.com\",\"1\",\"65.00\"],[\"UC05 Mock Admin\",\"uc05.admin@example.com\",\"1\",\"65.00\"]]",
+   "ev": "ui_R11.png",
+   "at": "2026-12-08 15:08:30"
+  },
+  {
+   "tc": "UC05-67",
+   "status": "Pass",
+   "expected": "R12: เมนู 5 ก่อน 9; R2/R4: 2 ก่อน 3 (ก่อน 5)",
+   "actual": "R12=[[\"ส้มตำไทย\",\"2\",\"91.00\"],[\"ชาไทยเย็น\",\"2\",\"70.00\"]] · R2 top=[\"ข้าวผัดกุ้ง\",\"ผัดไทยกุ้งสด\"] · R4 top=[\"ข้าวผัดกุ้ง\",\"ผัดไทยกุ้งสด\",\"ส้มตำไทย\"]",
+   "ev": "ui_R12.png,ui_R2.png,ui_R4.png",
+   "at": "2026-12-08 15:08:30"
+  },
+  {
+   "tc": "UC05-68",
+   "status": "Pass",
+   "expected": "ก่อนรัน: app_admins ไม่มีบัญชี NIDA (7d98acb3) · ระหว่างรัน: มีเฉพาะ uc05.admin@example.com · หลัง cleanup: เท่ากับก่อนรัน (เงื่อนไข D-UC05-02 ของ 204)",
+   "actual": "ก่อน (14:59:38 ICT): 0 แถว, NIDA 0 · ระหว่าง (15:01:16 และ 15:11:14 ICT): 1 แถว = 914481b5-… uc05.admin@example.com (email_confirmed, identity email, note \"UC05 test\"), NIDA 0, ไม่พบ poonxup@gmail.com · หลัง (15:15:16 ICT): 0 แถว, NIDA 0",
+   "ev": "sql_checks.json"
+  },
+  {
+   "tc": "UC05-69",
+   "status": "Pass",
+   "expected": "(a) ชื่อปัจจุบันจาก profiles (b) display_name ว่าง → แสดงอีเมลทั้งช่องชื่อและช่องอีเมล = Pass (คำตัดสิน 201 14:59 ข้อ 2); ไม่แสดง undefined/null/ว่าง",
+   "actual": "(a) ดู UC05-69/a · (b) ตั้งเป็น NULL: ADM row=[\"uc05.admin@example.com\",\"uc05.admin@example.com\",\"1\",\"65.00\"] · A/B rows=[[\"Mock User A\",\"uc02.user.a@example.com\",\"1\",\"65.00\"],[\"Mock User B\",\"uc02.user.b@example.com\",\"1\",\"65.00\"]]",
+   "ev": "ui_R11.png,ui_69_noname.png",
+   "at": "2026-12-08 15:08:52"
+  },
+  {
+   "tc": "UC05-69/a",
+   "status": "Pass",
+   "expected": "(a) R11 ชื่อปกติ = profiles.display_name ปัจจุบัน \"UC05 Mock Admin\"",
+   "actual": "[\"UC05 Mock Admin\",\"uc05.admin@example.com\",\"1\",\"65.00\"]",
+   "ev": "ui_R11.png",
+   "at": "2026-12-08 15:08:30"
+  },
+  {
+   "tc": "UC05-69/restore",
+   "status": "Pass",
+   "expected": "คืน display_name = \"UC05 Mock Admin\"",
+   "actual": "display_name=\"UC05 Mock Admin\" at 2026-12-08 15:08:54",
+   "ev": "main.log",
+   "at": "2026-12-08 15:08:54"
+  }
+ ]
+}

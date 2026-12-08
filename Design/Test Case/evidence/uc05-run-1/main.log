@@ -1,0 +1,65 @@
+UC05-11 Pass | 401 {"code":"42501","details":null,"hint":null,"message":"permission denied for function admin_order_report"}
+UC05-12 Pass | app_admins: 401 {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.app_admins TO anon;","message":"permission denied for table app_admins"} | orders: 401 {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.orders TO anon;","message":"permission denied for table order
+UC05-13 Pass | R1: 400 {"code":"P0001","details":"UC05_FORBIDDEN","hint":null,"message":"ไม่มีสิทธิ์ดูรายงาน"} | R7: 400 {"code":"P0001","details":"UC05_FORBIDDEN","hint":null,"message":"ไม่มีสิทธิ์ดูรายงาน"}
+UC05-14 Pass | 400 {"code":"P0001","details":"UC05_FORBIDDEN","hint":null,"message":"ไม่มีสิทธิ์ดูรายงาน"}
+UC05-15 Pass | is_admin=true: 404 {"code":"PGRST202","details":"Searched for the function public.admin_order_report with parameters is_admin, p_from, p_to or with a single unnamed json/jsonb parameter, but no matches were found in the schema cache.","hin | user_id=ADM: 404 {"code":"PGRST202","details":"Searched for the function public.admin_order_report with parameters p_from, p_to, user_id or with a single unna
+UC05-16 Pass (REST) — นับแถว app_admins ด้วย SQL หลังรัน | A POST: 403 {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT, INSERT ON public.app_admins TO authenticated;","message":"permission denied for table app_admins"} | A PATCH: 403 {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT, UPDATE ON public.app_admins TO authenticated;","message"
+UC05-17 Pass | A: 403 {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.app_admins TO authenticated;","message":"permission denied for table app_admins"} | B: 403 {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.app_admins TO authenticated;","message":"permission denied for tab
+UC05-19 Pass | orders 200 n=11 allA=true | items 200 n=15 allInA=true | profiles 200 n=1 | anon orders 401 {"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.orders TO anon;","message":"permission denied for table orders"}
+UC05-20 Pass | 200 summary={"bill_count":3,"total_amount":310,"customer_count":2} keys=to,from,by_menu,summary,timezone,by_customer
+UC05-39 Pass | 400 {"code":"P0001","details":"UC05_RANGE_ORDER","hint":null,"message":"วันที่เริ่มต้องไม่เกินวันที่สิ้นสุด"}
+UC05-41 Pass | 200 summary={"bill_count":15,"total_amount":3989.75,"customer_count":4}
+UC05-43 Pass | 400 {"code":"P0001","details":"UC05_RANGE_TOO_LONG","hint":null,"message":"ช่วงวันที่ยาวได้ไม่เกิน 92 วัน"}
+UC05-45 Pass | (null,"2026-10-15") 400 {"code":"P0001","details":"UC05_BAD_DATE","hint":null,"message":"วันที่ไม่ถูกต้อง"} | ("2026-10-15",null) 400 {"code":"P0001","details":"UC05_BAD_DATE","hint":null,"message":"วันที่ไม่ถูกต้อง"} | ("","2026-10-15") 400 {"code":"P0001","details":"UC05_BAD_DATE","hint":null,"message":"วันที่ไม่ถูกต้อง"} | ("2026-10-15","") 400 {"code":"P0001","details":"UC05_BAD_DATE","hint":n
+UC05-65 Pass | footer="Office Food Ordering v1.5.0 (UC05)" · served config APP_VERSION 1.5.0=true · files differ: none (ตรวจทั้งชุดรวม vendor/* แล้วเมื่อ 14:59 ICT)
+UC05-01 Pass | #btn-report visible=true text="รายงาน"
+UC05-02 Pass | hash=#report · inputs ok · summary(default)=0/0/0.00 บาท · R1 tables: cust 2 rows, menu 4 rows · headers=["ชื่อ-สกุล","อีเมล","จำนวนบิล","ยอดรวม (บาท)","ชื่อเมนู","จำนวนที่สั่งรวม","ยอดรวม (บาท)"]
+UC05-21 Pass | from=2026-12-08 to=2026-12-08 · 0/0/0.00 บาท · msg="ไม่มีคำสั่งซื้อในช่วงวันที่ที่เลือก" (announced match=true) · rpc calls=1
+UC05-23 Pass | 3/2/310.00 บาท
+UC05-24 Pass | [["Mock User A","uc02.user.a@example.com","2","170.00"],["Mock User B","uc02.user.b@example.com","1","140.00"]]
+UC05-25 Pass | [["ผัดไทยกุ้งสด","2","140.00"],["ข้าวกะเพราหมูสับไข่ดาว","1","55.00"],["ข้าวผัดกุ้ง","1","65.00"],["ก๋วยเตี๋ยวเรือ","1","50.00"]]
+UC05-32 Pass | A row=["Mock User A","uc02.user.a@example.com","2","170.00"] · bills=3
+UC05-33 Pass | A row=["Mock User A","uc02.user.a@example.com","2","170.00"] · menu has ก๋วยเตี๋ยวเรือ=true
+UC05-34 Pass | menu ส้มตำ=false · B row=["Mock User B","uc02.user.b@example.com","1","140.00"]
+UC05-35 Pass | ข้าวผัดกุ้ง row=["ข้าวผัดกุ้ง","1","65.00"] · A bills=2
+UC05-37 Pass | 3/2/310.00 บาท
+UC05-53 Pass | 3/2/310.00 บาท · กะเพรา=["ข้าวกะเพราหมูสับไข่ดาว","1","55.00"] · ไก่ทอด row=false
+UC05-26 Pass | [["Mock User A","uc02.user.a@example.com","3","235.00"],["Mock User B","uc02.user.b@example.com","1","140.00"]]
+UC05-27 Pass | [["ข้าวผัดกุ้ง","2","130.00"],["ผัดไทยกุ้งสด","2","140.00"],["ข้าวกะเพราหมูสับไข่ดาว","1","55.00"],["ก๋วยเตี๋ยวเรือ","1","50.00"]]
+UC05-28 Pass | R3 4/2/401.00 บาท · R4 5/2/466.00 บาท · R5 5/3/357.50 บาท · R9 3/2/2,866.25 บาท · R10 5/3/3,161.25 บาท
+UC05-29 Pass | R1 310.00=310.00=310.00 · R2 375.00=375.00=375.00 · R3 401.00=401.00=401.00 · R4 466.00=466.00=466.00 · R5 357.50=357.50=357.50 · R9 2866.25=2866.25=2866.25 · R10 3161.25=3161.25=3161.25 · D16 91.00=91.00=91.00 · R6 0.00=0.00=0.00 · R7 3989.75=3989.75=3989.75 · R11 195.00=195.00=195.00 · R12 161.00=161.00=161.00
+UC05-30 Pass | [["ไก่ทอด (snapshot ใหม่)","2","179.50"]]
+UC05-36 Pass | 1/1/91.00 บาท [["Mock User B","uc02.user.b@example.com","1","91.00"]] [["ส้มตำไทย","2","91.00"]]
+UC05-47 Pass | 0/0/0.00 บาท · tables=0 · msg="ไม่มีคำสั่งซื้อในช่วงวันที่ที่เลือก" cls=report-msg · Info: ตรงถ้อยคำประกาศ=true
+UC05-40 Pass | 15/4/3,989.75 บาท · rpc=1
+UC05-46 Pass | R1 3/2/310.00 บาท · R5 5/3/357.50 บาท
+UC05-48 Pass | R4: uc02.user.a 235.00 > uc02.user.b 231.00 · R7: uc02.user.a 3,056.25 > uc02.user.b 603.50 > rattakorn 295.00 > uc05.admin 35.00 · R10: uc02.user.a 2,656.50 > rattakorn 295.00 > uc02.user.b 209.75
+UC05-49 Pass | R5: น้ำเปล่า 3 > ผัดไทยกุ้งสด 2 > ไก่ทอด (snap 2 > <svg onload= 1 · R7: ผัดไทยกุ้งสด 6 > ข้าวกะเพราหม 4 > น้ำเปล่า 4 > ก๋วยเตี๋ยวเร 3 > ส้มตำไทย 3 > ไก่ทอดหาดใหญ 3 > ชาไทยเย็น 3 > ชุดสุกี้รวมม 2 > ข้าวผัดกุ้ง 1 > ข้าวมันไก่ต้ 1
+UC05-50 Pass | amount cells=78 non-BA-C1=[] · missing=[] · R7 total="3,989.75 บาท" · R6 total="0.00 บาท" · headers=["ชื่อ-สกุล","อีเมล","จำนวนบิล","ยอดรวม (บาท)","ชื่อเมนู","จำนวนที่สั่งรวม","ยอดรวม (บาท)"] · (1,781.25 = ราคารวมเมนู ไม่ปรากฏในรายงาน — ตรวจรูปแบบเดียวกันด้วย 3,989.75)
+UC05-52 Pass | menu cell="<svg onload=alert(1)>ชาไทย" · svg in body=0 · cell child elements=0 · dialogs=0 · CSP violations=0
+UC05-55 Pass | 5/3/357.50 บาท · น้ำเปล่า(M09)=["น้ำเปล่า","3","3.00"] · ผัดไทย(M07+M08)=["ผัดไทยกุ้งสด","2","140.00"]
+UC05-66 Pass | [["Mock User A","uc02.user.a@example.com","1","65.00"],["Mock User B","uc02.user.b@example.com","1","65.00"],["UC05 Mock Admin","uc05.admin@example.com","1","65.00"]]
+UC05-67 Pass | R12=[["ส้มตำไทย","2","91.00"],["ชาไทยเย็น","2","70.00"]] · R2 top=["ข้าวผัดกุ้ง","ผัดไทยกุ้งสด"] · R4 top=["ข้าวผัดกุ้ง","ผัดไทยกุ้งสด","ส้มตำไทย"]
+UC05-69/a Pass | ["UC05 Mock Admin","uc05.admin@example.com","1","65.00"]
+UC05-38 Pass | rpc calls=0 · msg="วันที่เริ่มต้นต้องไม่เกินวันที่สิ้นสุด" · noData=true · Info: ตรงถ้อยคำประกาศ=true
+UC05-42 Pass | rpc calls=0 · msg="เลือกช่วงวันที่ได้ไม่เกิน 92 วัน (นับรวมวันเริ่มและวันสิ้นสุด)" · noData=true · Info: ตรงถ้อยคำประกาศ=true
+UC05-44 Pass | ล้างจากวันที่: rpc=0 msg="กรุณาเลือกวันที่ให้ถูกต้อง" noData(no stale R5)=true announced=true | ล้างถึงวันที่: rpc=0 msg="กรุณาเลือกวันที่ให้ถูกต้อง" noData(no stale R5)=true announced=true | ล้างทั้งคู่: rpc=0 msg="กรุณาเลือกวันที่ให้ถูกต้อง" noData(no stale R5)=true announced=true
+UC05-31 Pass | R1×3 same=true · R5 ok=true · back to R1 same=true (cust 2 rows, menu 4 rows)
+UC05-51 Pass | ADM row=["<img src=x onerror=\"window.__pwn=1\">","uc05.admin@example.com","1","35.00"] · img in body=0 · cell child elements=0 · __pwn=undefined · dialogs=0
+UC05-51/restore Pass | display_name="UC05 Mock Admin" at 2026-12-08 15:08:50
+UC05-69 Pass | (a) ดู UC05-69/a · (b) ตั้งเป็น NULL: ADM row=["uc05.admin@example.com","uc05.admin@example.com","1","65.00"] · A/B rows=[["Mock User A","uc02.user.a@example.com","1","65.00"],["Mock User B","uc02.user.b@example.com","1","65.00"]]
+UC05-69/restore Pass | display_name="UC05 Mock Admin" at 2026-12-08 15:08:54
+UC05-64 Pass | buttons in report=["แสดงรายงาน","กลับไปเลือกเมนู"] · export/print/chart hits=[] · canvas/svg=0
+UC05-03 Pass | refresh: hash=#report form=true summary=0/0/0.00 บาท · new tab: form=true summary=0/0/0.00 บาท (from=2026-12-08)
+UC05-04 Pass | btn-report gone=true login visible=true · after logout: hash= panelHidden=true noData=true · back: hash= noData=true msg="" · reload: hash= noData=true msg="" · leaks=false,false,false
+UC05-05 Pass | #btn-report in DOM=true visible=false
+UC05-07 Pass | msg="คุณไม่มีสิทธิ์ดูรายงานนี้ (เฉพาะผู้ดูแลระบบ)" · form hidden=true · noData=true · other-user data in DOM=false · report RPC calls=0 · Info: ตรงถ้อยคำประกาศ=true
+UC05-06 Pass | #btn-report in DOM=true visible=false
+UC05-08 Pass | msg="คุณไม่มีสิทธิ์ดูรายงานนี้ (เฉพาะผู้ดูแลระบบ)" · form hidden=true · noData=true · other-user data in DOM=false · report RPC calls=0 · Info: ตรงถ้อยคำประกาศ=true
+UC05-09 Pass | msg="กรุณาเข้าสู่ระบบก่อนดูรายงาน" · login UI visible=true (form open=false) · noData=true · RPC calls=0 · Info: ตรงถ้อยคำประกาศ=true
+UC05-10 Pass | พฤติกรรม: ไปหน้ารายงานต่ออัตโนมัติ · hash=#report · summary=0/0/0.00 บาท
+UC05-22 Pass | Pacific/Pago_Pago: Intl tz=Pacific/Pago_Pago · browser local date=2026-12-07 · Bangkok date=2026-12-08 · from=2026-12-08 to=2026-12-08 · local≠Bangkok=true | Etc/GMT+12: Intl tz=Etc/GMT+12 · browser local date=2026-12-07 · Bangkok date=2026-12-08 · from=2026-12-08 to=2026-12-08 · local≠Bangkok=true | Pacific/Kiritimati: Intl tz=Pacific/Kiritimati · browser local date=2026-12-08 · Bangkok date=2026
+UC05-56 Pass | page sw/cw=360/360 · from={"w":147,"h":42,"inView":true,"hit":true} to={"w":147,"h":42,"inView":true,"hit":true} btn={"w":304,"h":38,"inView":true,"hit":true} · wraps=[{"sw":304,"cw":304,"ox":"auto"},{"sw":304,"cw":304,"ox":"auto"}] · truncated=[] · overlaps=0 · data ok=true
+UC05-57 Pass | page sw/cw=1280/1280 · from={"w":470,"h":42,"inView":true,"hit":true} to={"w":470,"h":42,"inView":true,"hit":true} btn={"w":108,"h":38,"inView":true,"hit":true} · wraps=[{"sw":1068,"cw":1068,"ox":"auto"},{"sw":1068,"cw":1068,"ox":"auto"}] · truncated=[] · overlaps=0 · data ok=true
+UC05-58 Pass | CSP violations=0 · console errors=0 [] · report-related=0 · CSP header same=true
+DONE 2026-12-08 15:10:58

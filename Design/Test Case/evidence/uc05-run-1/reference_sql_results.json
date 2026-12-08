@@ -1,0 +1,621 @@
+{
+ "R1": {
+  "bills": 3,
+  "customers": 2,
+  "grand": 310,
+  "cust": [
+   {
+    "name": "Mock User A",
+    "email": "uc02.user.a@example.com",
+    "bills": 2,
+    "total": 170
+   },
+   {
+    "name": "Mock User B",
+    "email": "uc02.user.b@example.com",
+    "bills": 1,
+    "total": 140
+   }
+  ],
+  "menu": [
+   {
+    "menu_item_id": 3,
+    "qty": 2,
+    "amount": 140,
+    "latest_name": "ผัดไทยกุ้งสด"
+   },
+   {
+    "menu_item_id": 1,
+    "qty": 1,
+    "amount": 55,
+    "latest_name": "ข้าวกะเพราหมูสับไข่ดาว"
+   },
+   {
+    "menu_item_id": 2,
+    "qty": 1,
+    "amount": 65,
+    "latest_name": "ข้าวผัดกุ้ง"
+   },
+   {
+    "menu_item_id": 4,
+    "qty": 1,
+    "amount": 50,
+    "latest_name": "ก๋วยเตี๋ยวเรือ"
+   }
+  ]
+ },
+ "R2": {
+  "bills": 4,
+  "customers": 2,
+  "grand": 375,
+  "cust": [
+   {
+    "name": "Mock User A",
+    "email": "uc02.user.a@example.com",
+    "bills": 3,
+    "total": 235
+   },
+   {
+    "name": "Mock User B",
+    "email": "uc02.user.b@example.com",
+    "bills": 1,
+    "total": 140
+   }
+  ],
+  "menu": [
+   {
+    "menu_item_id": 2,
+    "qty": 2,
+    "amount": 130,
+    "latest_name": "ข้าวผัดกุ้ง"
+   },
+   {
+    "menu_item_id": 3,
+    "qty": 2,
+    "amount": 140,
+    "latest_name": "ผัดไทยกุ้งสด"
+   },
+   {
+    "menu_item_id": 1,
+    "qty": 1,
+    "amount": 55,
+    "latest_name": "ข้าวกะเพราหมูสับไข่ดาว"
+   },
+   {
+    "menu_item_id": 4,
+    "qty": 1,
+    "amount": 50,
+    "latest_name": "ก๋วยเตี๋ยวเรือ"
+   }
+  ]
+ },
+ "R3": {
+  "bills": 4,
+  "customers": 2,
+  "grand": 401,
+  "cust": [
+   {
+    "name": "Mock User B",
+    "email": "uc02.user.b@example.com",
+    "bills": 2,
+    "total": 231
+   },
+   {
+    "name": "Mock User A",
+    "email": "uc02.user.a@example.com",
+    "bills": 2,
+    "total": 170
+   }
+  ],
+  "menu": [
+   {
+    "menu_item_id": 3,
+    "qty": 2,
+    "amount": 140,
+    "latest_name": "ผัดไทยกุ้งสด"
+   },
+   {
+    "menu_item_id": 5,
+    "qty": 2,
+    "amount": 91,
+    "latest_name": "ส้มตำไทย"
+   },
+   {
+    "menu_item_id": 1,
+    "qty": 1,
+    "amount": 55,
+    "latest_name": "ข้าวกะเพราหมูสับไข่ดาว"
+   },
+   {
+    "menu_item_id": 2,
+    "qty": 1,
+    "amount": 65,
+    "latest_name": "ข้าวผัดกุ้ง"
+   },
+   {
+    "menu_item_id": 4,
+    "qty": 1,
+    "amount": 50,
+    "latest_name": "ก๋วยเตี๋ยวเรือ"
+   }
+  ]
+ },
+ "R4": {
+  "bills": 5,
+  "customers": 2,
+  "grand": 466,
+  "cust": [
+   {
+    "name": "Mock User A",
+    "email": "uc02.user.a@example.com",
+    "bills": 3,
+    "total": 235
+   },
+   {
+    "name": "Mock User B",
+    "email": "uc02.user.b@example.com",
+    "bills": 2,
+    "total": 231
+   }
+  ],
+  "menu": [
+   {
+    "menu_item_id": 2,
+    "qty": 2,
+    "amount": 130,
+    "latest_name": "ข้าวผัดกุ้ง"
+   },
+   {
+    "menu_item_id": 3,
+    "qty": 2,
+    "amount": 140,
+    "latest_name": "ผัดไทยกุ้งสด"
+   },
+   {
+    "menu_item_id": 5,
+    "qty": 2,
+    "amount": 91,
+    "latest_name": "ส้มตำไทย"
+   },
+   {
+    "menu_item_id": 1,
+    "qty": 1,
+    "amount": 55,
+    "latest_name": "ข้าวกะเพราหมูสับไข่ดาว"
+   },
+   {
+    "menu_item_id": 4,
+    "qty": 1,
+    "amount": 50,
+    "latest_name": "ก๋วยเตี๋ยวเรือ"
+   }
+  ]
+ },
+ "R5": {
+  "bills": 5,
+  "customers": 3,
+  "grand": 357.5,
+  "cust": [
+   {
+    "name": "Mock User B",
+    "email": "uc02.user.b@example.com",
+    "bills": 2,
+    "total": 162.75
+   },
+   {
+    "name": "Mock User A",
+    "email": "uc02.user.a@example.com",
+    "bills": 2,
+    "total": 159.75
+   },
+   {
+    "name": "UC05 Mock Admin",
+    "email": "uc05.admin@example.com",
+    "bills": 1,
+    "total": 35
+   }
+  ],
+  "menu": [
+   {
+    "menu_item_id": 8,
+    "qty": 3,
+    "amount": 3,
+    "latest_name": "น้ำเปล่า"
+   },
+   {
+    "menu_item_id": 3,
+    "qty": 2,
+    "amount": 140,
+    "latest_name": "ผัดไทยกุ้งสด"
+   },
+   {
+    "menu_item_id": 6,
+    "qty": 2,
+    "amount": 179.5,
+    "latest_name": "ไก่ทอด (snapshot ใหม่)"
+   },
+   {
+    "menu_item_id": 9,
+    "qty": 1,
+    "amount": 35,
+    "latest_name": "<svg onload=alert(1)>ชาไทย"
+   }
+  ]
+ },
+ "R6": {
+  "bills": 0,
+  "customers": 0,
+  "grand": 0,
+  "cust": [],
+  "menu": []
+ },
+ "D16": {
+  "bills": 1,
+  "customers": 1,
+  "grand": 91,
+  "cust": [
+   {
+    "name": "Mock User B",
+    "email": "uc02.user.b@example.com",
+    "bills": 1,
+    "total": 91
+   }
+  ],
+  "menu": [
+   {
+    "menu_item_id": 5,
+    "qty": 2,
+    "amount": 91,
+    "latest_name": "ส้มตำไทย"
+   }
+  ]
+ },
+ "R7": {
+  "bills": 15,
+  "customers": 4,
+  "grand": 3989.75,
+  "cust": [
+   {
+    "name": "Mock User A",
+    "email": "uc02.user.a@example.com",
+    "bills": 7,
+    "total": 3056.25
+   },
+   {
+    "name": "Mock User B",
+    "email": "uc02.user.b@example.com",
+    "bills": 5,
+    "total": 603.5
+   },
+   {
+    "name": "Dr.Rattakorn Poonsuph",
+    "email": "rattakorn@as.nida.ac.th",
+    "bills": 2,
+    "total": 295
+   },
+   {
+    "name": "UC05 Mock Admin",
+    "email": "uc05.admin@example.com",
+    "bills": 1,
+    "total": 35
+   }
+  ],
+  "menu": [
+   {
+    "menu_item_id": 3,
+    "qty": 6,
+    "amount": 420,
+    "latest_name": "ผัดไทยกุ้งสด"
+   },
+   {
+    "menu_item_id": 1,
+    "qty": 4,
+    "amount": 220,
+    "latest_name": "ข้าวกะเพราหมูสับไข่ดาว"
+   },
+   {
+    "menu_item_id": 8,
+    "qty": 4,
+    "amount": 4,
+    "latest_name": "น้ำเปล่า"
+   },
+   {
+    "menu_item_id": 4,
+    "qty": 3,
+    "amount": 150,
+    "latest_name": "ก๋วยเตี๋ยวเรือ"
+   },
+   {
+    "menu_item_id": 5,
+    "qty": 3,
+    "amount": 136.5,
+    "latest_name": "ส้มตำไทย"
+   },
+   {
+    "menu_item_id": 6,
+    "qty": 3,
+    "amount": 269.25,
+    "latest_name": "ไก่ทอดหาดใหญ่ (3 ชิ้น) & ข้าวเหนียว"
+   },
+   {
+    "menu_item_id": 9,
+    "qty": 3,
+    "amount": 105,
+    "latest_name": "ชาไทยเย็น"
+   },
+   {
+    "menu_item_id": 10,
+    "qty": 2,
+    "amount": 2500,
+    "latest_name": "ชุดสุกี้รวมมิตร (Party Set)"
+   },
+   {
+    "menu_item_id": 2,
+    "qty": 1,
+    "amount": 65,
+    "latest_name": "ข้าวผัดกุ้ง"
+   },
+   {
+    "menu_item_id": 7,
+    "qty": 1,
+    "amount": 120,
+    "latest_name": "ข้าวมันไก่ต้ม-ทอด ผสม พิเศษ เพิ่มเลือด เพิ่มตับ ไม่ใส่ผักชี (ชื่อยาวมากเพื่อทดสอบการตัดบรรทัด)"
+   }
+  ]
+ },
+ "R9": {
+  "bills": 3,
+  "customers": 2,
+  "grand": 2866.25,
+  "cust": [
+   {
+    "name": "Mock User A",
+    "email": "uc02.user.a@example.com",
+    "bills": 2,
+    "total": 2656.5
+   },
+   {
+    "name": "Mock User B",
+    "email": "uc02.user.b@example.com",
+    "bills": 1,
+    "total": 209.75
+   }
+  ],
+  "menu": [
+   {
+    "menu_item_id": 1,
+    "qty": 2,
+    "amount": 110,
+    "latest_name": "ข้าวกะเพราหมูสับไข่ดาว"
+   },
+   {
+    "menu_item_id": 10,
+    "qty": 2,
+    "amount": 2500,
+    "latest_name": "ชุดสุกี้รวมมิตร (Party Set)"
+   },
+   {
+    "menu_item_id": 5,
+    "qty": 1,
+    "amount": 45.5,
+    "latest_name": "ส้มตำไทย"
+   },
+   {
+    "menu_item_id": 6,
+    "qty": 1,
+    "amount": 89.75,
+    "latest_name": "ไก่ทอดหาดใหญ่ (3 ชิ้น) & ข้าวเหนียว"
+   },
+   {
+    "menu_item_id": 7,
+    "qty": 1,
+    "amount": 120,
+    "latest_name": "ข้าวมันไก่ต้ม-ทอด ผสม พิเศษ เพิ่มเลือด เพิ่มตับ ไม่ใส่ผักชี (ชื่อยาวมากเพื่อทดสอบการตัดบรรทัด)"
+   },
+   {
+    "menu_item_id": 8,
+    "qty": 1,
+    "amount": 1,
+    "latest_name": "น้ำเปล่า"
+   }
+  ]
+ },
+ "R10": {
+  "bills": 5,
+  "customers": 3,
+  "grand": 3161.25,
+  "cust": [
+   {
+    "name": "Mock User A",
+    "email": "uc02.user.a@example.com",
+    "bills": 2,
+    "total": 2656.5
+   },
+   {
+    "name": "Dr.Rattakorn Poonsuph",
+    "email": "rattakorn@as.nida.ac.th",
+    "bills": 2,
+    "total": 295
+   },
+   {
+    "name": "Mock User B",
+    "email": "uc02.user.b@example.com",
+    "bills": 1,
+    "total": 209.75
+   }
+  ],
+  "menu": [
+   {
+    "menu_item_id": 1,
+    "qty": 3,
+    "amount": 165,
+    "latest_name": "ข้าวกะเพราหมูสับไข่ดาว"
+   },
+   {
+    "menu_item_id": 3,
+    "qty": 2,
+    "amount": 140,
+    "latest_name": "ผัดไทยกุ้งสด"
+   },
+   {
+    "menu_item_id": 4,
+    "qty": 2,
+    "amount": 100,
+    "latest_name": "ก๋วยเตี๋ยวเรือ"
+   },
+   {
+    "menu_item_id": 10,
+    "qty": 2,
+    "amount": 2500,
+    "latest_name": "ชุดสุกี้รวมมิตร (Party Set)"
+   },
+   {
+    "menu_item_id": 5,
+    "qty": 1,
+    "amount": 45.5,
+    "latest_name": "ส้มตำไทย"
+   },
+   {
+    "menu_item_id": 6,
+    "qty": 1,
+    "amount": 89.75,
+    "latest_name": "ไก่ทอดหาดใหญ่ (3 ชิ้น) & ข้าวเหนียว"
+   },
+   {
+    "menu_item_id": 7,
+    "qty": 1,
+    "amount": 120,
+    "latest_name": "ข้าวมันไก่ต้ม-ทอด ผสม พิเศษ เพิ่มเลือด เพิ่มตับ ไม่ใส่ผักชี (ชื่อยาวมากเพื่อทดสอบการตัดบรรทัด)"
+   },
+   {
+    "menu_item_id": 8,
+    "qty": 1,
+    "amount": 1,
+    "latest_name": "น้ำเปล่า"
+   }
+  ]
+ },
+ "R11": {
+  "bills": 3,
+  "customers": 3,
+  "grand": 195,
+  "cust": [
+   {
+    "name": "Mock User A",
+    "email": "uc02.user.a@example.com",
+    "bills": 1,
+    "total": 65
+   },
+   {
+    "name": "Mock User B",
+    "email": "uc02.user.b@example.com",
+    "bills": 1,
+    "total": 65
+   },
+   {
+    "name": "UC05 Mock Admin",
+    "email": "uc05.admin@example.com",
+    "bills": 1,
+    "total": 65
+   }
+  ],
+  "menu": [
+   {
+    "menu_item_id": 8,
+    "qty": 15,
+    "amount": 15,
+    "latest_name": "น้ำเปล่า"
+   },
+   {
+    "menu_item_id": 2,
+    "qty": 2,
+    "amount": 130,
+    "latest_name": "ข้าวผัดกุ้ง"
+   },
+   {
+    "menu_item_id": 4,
+    "qty": 1,
+    "amount": 50,
+    "latest_name": "ก๋วยเตี๋ยวเรือ"
+   }
+  ]
+ },
+ "R12": {
+  "bills": 2,
+  "customers": 2,
+  "grand": 161,
+  "cust": [
+   {
+    "name": "Mock User A",
+    "email": "uc02.user.a@example.com",
+    "bills": 1,
+    "total": 91
+   },
+   {
+    "name": "Mock User B",
+    "email": "uc02.user.b@example.com",
+    "bills": 1,
+    "total": 70
+   }
+  ],
+  "menu": [
+   {
+    "menu_item_id": 5,
+    "qty": 2,
+    "amount": 91,
+    "latest_name": "ส้มตำไทย"
+   },
+   {
+    "menu_item_id": 9,
+    "qty": 2,
+    "amount": 70,
+    "latest_name": "ชาไทยเย็น"
+   }
+  ]
+ },
+ "M06only": {
+  "bills": 3,
+  "customers": 2,
+  "grand": 310,
+  "cust": [
+   {
+    "name": "Mock User A",
+    "email": "uc02.user.a@example.com",
+    "bills": 2,
+    "total": 170
+   },
+   {
+    "name": "Mock User B",
+    "email": "uc02.user.b@example.com",
+    "bills": 1,
+    "total": 140
+   }
+  ],
+  "menu": [
+   {
+    "menu_item_id": 3,
+    "qty": 2,
+    "amount": 140,
+    "latest_name": "ผัดไทยกุ้งสด"
+   },
+   {
+    "menu_item_id": 1,
+    "qty": 1,
+    "amount": 55,
+    "latest_name": "ข้าวกะเพราหมูสับไข่ดาว"
+   },
+   {
+    "menu_item_id": 2,
+    "qty": 1,
+    "amount": 65,
+    "latest_name": "ข้าวผัดกุ้ง"
+   },
+   {
+    "menu_item_id": 4,
+    "qty": 1,
+    "amount": 50,
+    "latest_name": "ก๋วยเตี๋ยวเรือ"
+   }
+  ]
+ }
+}
