@@ -1,4 +1,4 @@
-# Data Model — Office Food Ordering (US-101 + UC02 + UC03 + UC04)
+# Data Model — Office Food Ordering (US-101 + UC02 + UC03 + UC04 + UC05)
 
 - เวอร์ชันเอกสาร: 1.3 (App v1.3.0, UC04) | ผู้จัดทำ: 202 Dev | วันที่: 2026-11-30
 - Supabase project: `vibecode-office-food` (ref `yhcjsgbffgabsmsybnle`, region ap-southeast-1) | schema: `public` + `auth` (ผู้ใช้)
@@ -223,3 +223,46 @@ select 1, id from public.categories where code = 'rice';
 - อีเมลจาก `auth.user.email` เท่านั้น ไม่ดึงจากช่องกรอกของ client
 - Avatar เป็นตัวอักษรแรกของชื่อที่แสดง (หลัง trim, ตัวพิมพ์ใหญ่) หรือตัวอักษรแรกของอีเมลถ้าไม่มีชื่อ — เป็นวงกลม CSS ไม่ใช้รูปจาก Google และไม่ผ่อน CSP
 - ไม่บันทึก PII เพิ่มในฐานข้อมูล, log, หรือ localStorage นอกเหนือเซสชันที่ supabase-js เก็บอยู่แล้ว
+
+
+## 12. UC05 — รายงานการสั่งอาหาร (admin) (v1.5.0)
+
+สร้างด้วย `db/007_uc05_admin_report.sql` (migration `uc05_admin_report` แล้ว `uc05_admin_report_r2`) — ตั้งชื่อตาม UC05-OD1
+
+**`app_admins`** — รายชื่อผู้ดูแลระบบ (ขยายเป็นหลายบทบาทได้ในอนาคต เช่นตาราง roles + ตารางเชื่อม user_roles แบบ M:N)
+
+| คอลัมน์ | ชนิด | บังคับ | ค่าเริ่มต้น | ความหมาย |
+|---|---|---|---|---|
+| user_id | uuid (PK, FK → auth.users.id, ON DELETE CASCADE) | ✔ | – | ผู้ใช้ที่เป็น admin (= auth.uid()) |
+| created_at | timestamptz | ✔ | now() | เวลาที่ให้สิทธิ์ |
+| note | text | – | – | หมายเหตุว่าใคร/ทำไมจึงให้สิทธิ์ |
+
+- RLS เปิด **ไม่มี policy**; REVOKE ALL จาก public/anon/authenticated → client อ่าน/เขียนตรงไม่ได้ (advisor INFO `rls_enabled_no_policy` = ตั้งใจ)
+- `public.is_admin()` → boolean ของ auth.uid() ปัจจุบัน (SECURITY DEFINER, `search_path = ''`, EXECUTE เฉพาะ authenticated) ใช้ซ่อน/แสดงลิงก์เท่านั้น
+- `public.admin_order_report(p_from text, p_to text)` → jsonb (SECURITY DEFINER, `search_path = ''`, ชื่อเต็มทุกตัว, EXECUTE เฉพาะ authenticated; anon = 42501)
+  1. ตรวจ auth.uid() ไม่ว่าง และอยู่ใน app_admins ก่อนอ่านข้อมูลใดๆ ทุกครั้ง
+  2. ตรวจพารามิเตอร์: `YYYY-MM-DD` วันที่จริง (ปี 2000–2999), from ≤ to, `(to − from) + 1 ≤ 92`
+  3. ช่วงเวลา `[from 00:00, (to+1) 00:00)` เวลา Asia/Bangkok (= `(created_at at time zone 'Asia/Bangkok')::date between from and to`)
+  4. ไม่นับ `status = 'cancelled'` (นับ confirmed / preparing / completed)
+  5. คืน `{from, to, timezone, summary{bill_count, customer_count, total_amount}, by_customer[{user_id, full_name, email, bill_count, total_amount}], by_menu[{menu_item_id, name, total_qty, total_amount}]}`
+  - full_name = `profiles.display_name` ปัจจุบัน (trim; ว่าง/"undefined"/"null" = ไม่มี) ถ้าไม่มีใช้อีเมล; email = `auth.users.email` (สำรอง profiles.email)
+  - by_menu รวมตาม menu_item_id; name = name_snapshot ของบิลล่าสุดในช่วง
+  - เรียง: ลูกค้า = ยอดรวมมาก→น้อย, อีเมล A–Z; เมนู = จำนวนรวมมาก→น้อย, menu_item_id น้อย→มาก
+  - error SQLSTATE P0001 + DETAIL: `UC05_NOT_LOGGED_IN`, `UC05_FORBIDDEN`, `UC05_BAD_DATE`, `UC05_RANGE_ORDER`, `UC05_RANGE_TOO_LONG` (หน้าเว็บแปลงเป็นข้อความไทย ไม่แสดงข้อความดิบ)
+- index `orders_created_at_idx (created_at)` สำหรับค้นตามช่วงเวลา
+- advisor WARN `authenticated_security_definer_function_executable` สำหรับ 2 ฟังก์ชันนี้ = ตั้งใจ (ตรวจสิทธิ์ภายในเหมือน place_order)
+
+**เพิ่ม / ลบ admin (ผู้ดูแลฐานข้อมูลเท่านั้น ผ่าน SQL editor หรือ migration)**
+
+```sql
+-- ตรวจก่อนว่าพบบัญชีเดียว
+select id, email, email_confirmed_at from auth.users where lower(email) = lower('someone@example.com');
+-- เพิ่ม
+insert into public.app_admins (user_id, note)
+select id, 'เหตุผล/ผู้อนุมัติ' from auth.users where lower(email) = lower('someone@example.com')
+on conflict (user_id) do nothing;
+-- ลบ
+delete from public.app_admins where user_id = '<uuid>';
+```
+
+**Seed admin เจ้าของ (D-UC05-02)** — `db/008_uc05_seed_owner_admin.sql`: poonxup@gmail.com เฉพาะแถวที่ email_confirmed_at ไม่ว่าง และมี auth.identities provider = 'google'; insert เมื่อพบ 1 แถวพอดี (0 หรือ >1 = ไม่ insert + NOTICE). **รันแบบ manual เท่านั้น** หลัง 201 ประกาศในห้องว่าเจ้าของล็อกอินแล้ว; ก่อนรันให้ใช้ pre-check ในหัวไฟล์ ถ้าไม่ใช่ 1 ให้หยุดและแจ้ง 201. สถานะ 2026-12-08: ถูก apply 1 ครั้งเป็น no-op (0 แถว) — ครั้งถัดไปรอ 201

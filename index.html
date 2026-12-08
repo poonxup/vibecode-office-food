@@ -49,6 +49,22 @@
     <div id="history-detail" class="history-detail" hidden></div>
     <button type="button" class="btn-secondary" id="history-back">กลับไปเลือกเมนู</button>
   </section>
+  <section id="report" class="report-panel" hidden aria-labelledby="report-h">
+    <h2 id="report-h">รายงานการสั่งอาหาร</h2>
+    <form id="report-form" class="report-form" hidden novalidate>
+      <label>จากวันที่
+        <input id="report-from" name="from" type="date" required>
+      </label>
+      <label>ถึงวันที่
+        <input id="report-to" name="to" type="date" required>
+      </label>
+      <button type="submit" class="btn-confirm" id="report-submit">แสดงรายงาน</button>
+      <p class="report-hint">นับตามวันเวลาไทย รวมทั้งวันเริ่มและวันสิ้นสุด เลือกได้ไม่เกิน 92 วัน</p>
+    </form>
+    <p id="report-msg" class="report-msg" role="status" hidden></p>
+    <div id="report-body" class="report-body"></div>
+    <button type="button" class="btn-secondary" id="report-back">กลับไปเลือกเมนู</button>
+  </section>
   <footer class="footer"><span id="app-version"></span></footer>
   <script type="module" src="js/app.js"></script>
 </body>

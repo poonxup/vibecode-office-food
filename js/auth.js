@@ -27,6 +27,7 @@ function hashLooksLikeQuery(raw) {
   if (
     raw.startsWith("history") ||
     raw.startsWith("order/") ||
+    raw.startsWith("report") ||
     raw.startsWith("summary") ||
     raw.startsWith("menu")
   ) {

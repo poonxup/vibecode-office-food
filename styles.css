@@ -128,3 +128,36 @@ h2{margin:.4em 0 .8em;font-size:1.2rem}
 
 /* v1.4.0: รูปภาพเมนู (same-origin /images/menu/*.webp) — คง aspect-ratio 4/3 และ object-fit: cover จากกฎด้านบน กัน layout shift */
 .menu-card .menu-img{display:block;height:auto}
+
+
+/* UC05 (v1.5.0): หน้ารายงาน (#report) เฉพาะ admin */
+.report-panel{max-width:1100px;margin:0 auto 24px;width:calc(100% - 32px);padding:16px;background:var(--card);border-radius:var(--r);box-shadow:0 8px 24px #ff6b3520}
+.report-panel[hidden],.report-form[hidden],.report-msg[hidden],.btn-report[hidden]{display:none}
+.report-form{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin-bottom:12px}
+.report-form label{display:flex;flex-direction:column;gap:4px;font-size:.9rem;color:var(--mute);flex:1 1 140px;min-width:0}
+.report-form input{font:inherit;border:1px solid #ffd2b8;border-radius:8px;padding:8px 10px;color:var(--ink);width:100%;min-width:0}
+.report-form .btn-confirm{flex:0 0 auto;width:auto;margin:0}
+.report-hint{flex:1 1 100%;margin:0;font-size:.8rem;color:var(--mute)}
+.report-msg{margin:0 0 10px;color:var(--mute)}
+.report-msg.is-error{color:#7a4b00;background:#fff4d6;border-radius:8px;padding:8px 10px}
+.report-range{margin:0 0 10px;color:var(--mute);font-size:.9rem}
+.report-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.report-stat{background:#fff;border:2px solid #ffe1cc;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.report-stat-label{font-size:.85rem;color:var(--mute)}
+.report-stat-value{font-size:1.2rem;color:var(--ok);overflow-wrap:anywhere}
+.report-table-wrap{overflow-x:auto;margin-bottom:16px;-webkit-overflow-scrolling:touch}
+.report-table{width:100%;border-collapse:collapse;font-size:.9rem}
+.report-table caption{text-align:left;font-weight:600;margin-bottom:6px}
+.report-table th,.report-table td{padding:8px 6px;border-bottom:1px dashed #eee;text-align:left;vertical-align:top}
+.report-table th{color:var(--mute);font-weight:600;border-bottom:1px solid #ffd2b8}
+.report-table .num{text-align:right;white-space:nowrap}
+.report-table .txt{overflow-wrap:anywhere;word-break:break-word;min-width:6em}
+@media (max-width:640px){
+  .user-actions .btn-report{width:100%}
+  .report-summary{grid-template-columns:1fr}
+  .report-form .btn-confirm{width:100%}
+  .report-table{font-size:.8rem}
+  .report-table th,.report-table td{padding:6px 3px}
+  .report-table .txt{min-width:5em}
+  .report-panel{padding:12px}
+}

@@ -26,6 +26,7 @@ import {
   MSG_HISTORY_FAILED,
   MSG_ORDER_NOT_FOUND,
 } from "./orders.js";
+import { showReport, hideReport, isAdminUser, clearAdminCache } from "./report-view.js";
 
 export { requireAuth, getSession, isLoggedIn };
 
@@ -277,6 +278,16 @@ async function showOrderDetail(id) {
 // เส้นทาง (hash): #history = รายการ, #order/<uuid> = รายละเอียดบิล — ต้องล็อกอินก่อนเสมอ (AC3)
 async function applyRoute() {
   const hash = location.hash;
+  if (hash === "#report") {                 // UC05: หน้ารายงาน (admin) — ตรวจสิทธิ์ใน report-view + RPC
+    if (!$("history").hidden) hideHistory();
+    await showReport({
+      supabase,
+      requireAuth,
+      onLoginRequired: (msg) => { setAuthMessage(msg, "info"); },
+    });
+    return;
+  }
+  if (!$("report").hidden) hideReport();
   const m = /^#order\/(.+)$/.exec(hash);
   if (hash !== "#history" && !m) { if (!$("history").hidden) hideHistory(); return; }
   const session = await requireAuth();
@@ -292,7 +303,7 @@ async function applyRoute() {
 }
 
 function clearRouteHash() {
-  if (location.hash === "#history" || location.hash.startsWith("#order/")) {
+  if (location.hash === "#history" || location.hash.startsWith("#order/") || location.hash === "#report") {
     history.replaceState({}, document.title, `${location.pathname}${location.search}`);
   }
 }
@@ -300,6 +311,7 @@ function clearRouteHash() {
 function clearProfileCache() {
   cachedProfile = null;
   profileFetchSeq += 1;
+  clearAdminCache();
 }
 
 function closeUserPanel() {
@@ -439,7 +451,14 @@ function renderLoggedInBar(root, view) {
   logout.className = "btn-logout";
   logout.id = "btn-logout";
   logout.textContent = "ออกจากระบบ";
-  actions.append(hist, logout);
+  // UC05: ลิงก์ "รายงาน" แสดงเฉพาะ admin (is_admin() ฝั่ง DB); ค่าเริ่มต้นซ่อน
+  const report = document.createElement("button");
+  report.type = "button";
+  report.className = "btn-history btn-report";
+  report.id = "btn-report";
+  report.textContent = "รายงาน";
+  report.hidden = true;
+  actions.append(hist, report, logout);
   panel.append(meta, actions);
 
   const msg = document.createElement("p");
@@ -451,6 +470,12 @@ function renderLoggedInBar(root, view) {
   root.appendChild(cluster);
 
   hist.addEventListener("click", onHistoryClick);
+  report.addEventListener("click", () => {
+    closeUserPanel();
+    if (location.hash === "#report") applyRoute();
+    else location.hash = "#report";
+  });
+  refreshAdminLink(report);
   logout.addEventListener("click", onLogoutClick);
   toggle.addEventListener("click", (event) => {
     event.stopPropagation();
@@ -459,6 +484,19 @@ function renderLoggedInBar(root, view) {
   });
   bindHeaderDismiss();
   bindHeaderMedia();
+}
+
+let adminLinkSeq = 0;
+function refreshAdminLink(btn) {
+  const user = currentSession && currentSession.user;
+  const uid = user && user.id;
+  const my = ++adminLinkSeq;
+  if (!uid) { btn.hidden = true; return; }
+  isAdminUser(supabase, uid).then(({ isAdmin }) => {
+    if (my !== adminLinkSeq) return;
+    const cur = $("btn-report");
+    if (cur) cur.hidden = !isAdmin;
+  });
 }
 
 function renderAuthBar() {
@@ -586,6 +624,7 @@ async function onLogoutClick() {
     setOrderGuard("");
     setOrderSuccess("");
     hideHistory();
+    hideReport();
     clearRouteHash();
     if (error) setAuthMessage(authErrorMessage(error, "signout"));
   } catch (err) {
@@ -674,6 +713,11 @@ function setupCartPill() {
 
 function setupGuards() {
   $("btn-confirm").addEventListener("click", onConfirmClick);
+  $("report-back").addEventListener("click", () => {
+    hideReport();
+    clearRouteHash();
+    $("menu-h").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
   $("history-back").addEventListener("click", () => {
     hideHistory();
     clearRouteHash();
@@ -709,7 +753,7 @@ async function bootAuth() {
     currentSession = session;
     if (!isLoggedIn(session)) clearProfileCache();
     renderAuthBar();
-    if (changed && !isLoggedIn(session)) { setOrderSuccess(""); hideHistory(); clearRouteHash(); }
+    if (changed && !isLoggedIn(session)) { setOrderSuccess(""); hideHistory(); hideReport(); clearRouteHash(); }
   });
   window.addEventListener("hashchange", applyRoute);
   window.addEventListener("pageshow", async () => {

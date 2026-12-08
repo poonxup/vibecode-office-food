@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.5.0 — 2026-12-08 — UC05 รายงานการสั่งอาหารของลูกค้าทั้งหมด (admin)
+- หน้าใหม่ **รายงาน** (`#report`) เฉพาะ admin: ลิงก์ "รายงาน" ในเมนูผู้ใช้แสดงเฉพาะเมื่อ `is_admin()` = true; ผู้ใช้ทั่วไปเปิด `#report` ตรงเห็น "คุณไม่มีสิทธิ์ดูรายงานนี้ (เฉพาะผู้ดูแลระบบ)" ไม่มีข้อมูล; ไม่ล็อกอินเห็น "กรุณาเข้าสู่ระบบก่อนดูรายงาน"
+- เลือกช่วง จากวันที่–ถึงวันที่ (ค่าเริ่มต้น วันนี้–วันนี้ ตาม Asia/Bangkok เสมอ ไม่ขึ้นกับ timezone เครื่อง) ตรวจฝั่ง client ก่อน (ไม่เรียก RPC ถ้าผิด) และ DB ตรวจซ้ำ
+- สรุป จำนวนบิล / จำนวนลูกค้า (ไม่ซ้ำ) / ยอดรวม + ตารางตามลูกค้า + ตารางตามเมนู; ไม่นับบิล `cancelled`; สร้าง DOM ด้วย createElement/textContent เท่านั้น
+- DB (migration `uc05_admin_report` + `uc05_admin_report_r2`, ไฟล์ `db/007_uc05_admin_report.sql`): ตาราง `app_admins` (RLS เปิด, ไม่มี policy, REVOKE ALL จาก anon/authenticated), RPC `is_admin()` และ `admin_order_report(p_from text, p_to text)` (SECURITY DEFINER, `search_path = ''`, EXECUTE เฉพาะ authenticated), index `orders_created_at_idx`; ไม่ผ่อน RLS ของ orders / order_items / profiles; ไม่แก้ข้อมูลเมนู
+- Seed admin เจ้าของ (D-UC05-02): `db/008_uc05_seed_owner_admin.sql` (poonxup@gmail.com + email confirmed + Google identity, insert เฉพาะเมื่อพบ 1 แถวพอดี) — **PENDING**: รันซ้ำแบบ manual หลัง 201 ประกาศในห้องว่าเจ้าของล็อกอินแล้ว (ถูก apply ไปแล้ว 1 ครั้งเป็น no-op ได้ 0 แถว ก่อนคำสั่งให้รอ)
+- คำตัดสิน 201 ที่ implement: (1) ช่วงนับรวมทั้งสองวัน `(to-from)+1 <= 92` (15 ต.ค.–15 ม.ค. = 93 วัน ถูกปฏิเสธ) (2) ชื่อ-สกุล = `profiles.display_name` ปัจจุบัน ถ้าไม่มีใช้อีเมล (3) นับทุกสถานะยกเว้น cancelled (4) ตารางเมนูรวมตาม `menu_item_id` ชื่อ = name_snapshot ของบิลล่าสุดในช่วง (5) เรียงลูกค้า: ยอดรวมมาก→น้อย แล้วอีเมล A–Z; เรียงเมนู: จำนวนรวมมาก→น้อย แล้ว `menu_item_id` น้อย→มาก (6) วันสุดท้ายรวมถึง 23:59:59.999 เวลาไทย (ก่อน 00:00 ของวันถัดไป)
+- ตารางแสดงยอดเงินแบบ BA-C1 ไม่มีคำว่า "บาท" (หัวคอลัมน์ "ยอดรวม (บาท)") เพื่อให้พอดีจอ 360px; กล่องสรุปแสดง "1,250.00 บาท"
+- `js/auth.js`: เพิ่ม `report` ในรายการ hash route (ปฏิบัติเหมือน `#history`)
+- ไฟล์ที่แก้/เพิ่ม: `js/report.js`, `js/report-view.js` (ใหม่), `js/app.js`, `js/auth.js`, `js/config.js` (1.5.0 / UC05), `index.html`, `styles.css`, `db/007_*`, `db/008_*`, `Design/UC05_user_story.md` (ของ 201; 202 แก้เฉพาะบรรทัด D-UC05-02 ตามที่ 201 มอบหมาย), `Design/Data_Model.md`, README.md, CHANGELOG.md; ไฟล์ของ 203 (UC05 TC v1.0/v1.1, mock data plan v1.0/v1.1) commit ตามต้นฉบับ
+
 ## v1.4.0 — 2026-12-04 — เพิ่มรูปภาพอาหารให้ตรงกับชื่อเมนู (Menu images)
 - การ์ดเมนูแสดงรูปอาหารที่ตรงกับชื่อเมนู (จับคู่ฝั่ง client ตาม `menu_items.id` ใน `js/menu-images.js`) ครบทั้ง 12 รายการในฐานข้อมูล (รวม id 11, 12 ที่ปิดขาย ซึ่งยังไม่แสดงบนหน้าเว็บตามเดิม)
 - ไฟล์รูป WebP 640×480 อยู่ใน repo ที่ `images/menu/` และ serve จากเว็บเราเอง (same-origin; ไม่แก้ CSP) — แหล่งที่มา/ผู้ถ่าย/ไลเซนส์อยู่ใน `Design/Menu_Images_Sources.md`

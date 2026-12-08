@@ -18,6 +18,8 @@ js/vendor/            supabase-js 2.119.2 แบบไฟล์เดียว (
 js/orders.js          UC03: เรียก RPC place_order, อ่านประวัติ/รายละเอียดบิล (RLS), จัดรูปแบบวันเวลา Asia/Bangkok, แปลง error เป็นข้อความไทย
 js/cart.js            logic ตะกร้า (pure functions, ทดสอบด้วย Node ได้)
 js/app.js             โหลดเมนูจาก Supabase REST, แสดงผล, ข้อความ error ภาษาไทย, UI ล็อกอินและกลุ่มผู้ใช้ UC04
+js/report.js          v1.5.0 UC05: ตรวจช่วงวันที่ / เรียก RPC รายงาน / ข้อความ error ไทย (pure)
+js/report-view.js     v1.5.0 UC05: หน้า #report (DOM API + textContent เท่านั้น)
 js/menu-images.js     v1.4.0: จับคู่รูปเมนูตาม menu_items.id (same-origin) และสร้าง <img>/placeholder ด้วย DOM API
 images/menu/          v1.4.0: รูปอาหารของแต่ละเมนู (WebP 640×480)
 db/001_*.sql          โครงสร้างตารางเมนู + RLS + comment
@@ -26,6 +28,8 @@ db/003_*.sql          ถอนสิทธิ์เขียนจาก anon/a
 db/004_*.sql          RLS: menu_items อ่านได้เฉพาะ is_available = true; ปิดการอ่าน categories / menu_item_categories — v1.0.3
 db/005_*.sql          ตาราง profiles + trigger + backfill บัญชีที่มีอยู่แล้ว — v1.1.0 UC02
 db/006_*.sql          ตาราง orders, order_items + RLS + RPC place_order — v1.2.0 UC03
+db/007_*.sql          ตาราง app_admins + RPC is_admin / admin_order_report — v1.5.0 UC05
+db/008_*.sql          seed admin เจ้าของ (fail-safe, รันแบบ manual เมื่อ 201 สั่ง) — UC05
 vercel.json           Security headers ทุก route (CSP แอป / CSP แยกสำหรับ /Design/*, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, HSTS)
 .vercelignore         ไฟล์ที่ไม่ deploy (db/, Design/Test Case/scripts/, Design/Teaching/, tester/)
 Design/               เอกสารโครงการ (Story, Data Model, Mock Data, Test Cases/Results, Bug Reports)
@@ -101,3 +105,8 @@ Deploy อัตโนมัติจาก GitHub: push เข้า branch `ma
 - ปุ่ม "ยืนยันสั่งซื้อ" ในสรุปรายการ: ต้องล็อกอิน, ปิดเมื่อตะกร้าว่าง, บันทึกผ่าน RPC `place_order` เท่านั้น (ส่งแค่ `menu_item_id` + `qty`; ราคา/ยอดรวม/เจ้าของบิล DB กำหนดเอง)
 - ประวัติ: ปุ่ม "ประวัติการสั่งซื้อ" หลังล็อกอิน (`#history`), รายละเอียดบิล `#order/<uuid>`
 - Security: RLS ตาม `auth.uid()`, anon ไม่มีสิทธิ์ orders/order_items, ไม่มี INSERT/UPDATE/DELETE ตรง — รายละเอียดใน `Design/Data_Model.md` หัวข้อ 10
+
+## รายงานการสั่งอาหาร (UC05, v1.5.0)
+- หน้า `#report` เฉพาะ admin (ตาราง `app_admins`); ลิงก์ "รายงาน" อยู่ในเมนูผู้ใช้และแสดงเฉพาะ admin
+- ข้อมูลจาก RPC `admin_order_report(p_from, p_to)` (SECURITY DEFINER ตรวจสิทธิ์ทุกครั้ง) ช่วงวันที่ตาม Asia/Bangkok รวมสองวัน ไม่เกิน 92 วัน ไม่นับบิลยกเลิก
+- เพิ่ม admin: ทำโดยผู้ดูแลฐานข้อมูลผ่าน SQL/migration เท่านั้น — ดู `Design/Data_Model.md` หัวข้อ 12
