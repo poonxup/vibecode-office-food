@@ -269,4 +269,6 @@ delete from public.app_admins where user_id = '<uuid>';
 
 **Seed admin NIDA (D-UC05-02 ฉบับปรับ 2026-12-08 15:22 ตามที่เจ้าของสั่งผ่าน 201)** — `db/009_uc05_seed_nida_admin.sql` (สคริปต์ manual ไม่ใช่ migration): user_id `7d98acb3-5276-457d-9ff5-2cd6569ba535` เฉพาะเมื่ออีเมลลงท้าย `@as.nida.ac.th`, email_confirmed_at ไม่ว่าง, มี identity google และนับได้ 1 แถวพอดี. รันแล้ว 2026-12-08 15:32 (เวลาไทย) หลัง 204 จบรอบ security: pre-check = 1 แถว, เพิ่ม 1 แถว
 
-**Baseline `app_admins` (ตั้งแต่ 2026-12-08 15:32) = 1 แถว** (`7d98acb3-…` บัญชี NIDA ของเจ้าของ) — ห้ามลบตอนกู้ baseline; ผู้ทดสอบลบได้เฉพาะ mock admin ที่ตัวเองสร้างตาม id. poonxup@gmail.com ยังไม่ได้เป็น admin (รอ 201 สั่ง)
+**Seed admin 2 บัญชี (D-UC05-02 ฉบับสุดท้าย 2026-12-08 15:33)** — `db/010_uc05_seed_owner_admins_2.sql` (manual, แทน 008/009): (1) NIDA `7d98acb3-…` (2) `poonxup@gmail.com` ตรงทุกตัวอักษร (`952fe9a8-…`) ทั้งสองต้องยืนยันอีเมลแล้ว มี identity google และนับได้ 1 แถวพอดีต่อบัญชี. รันแล้ว 2026-12-08 15:33 เวลาไทย: pre-check ได้ 1/1, NIDA มีอยู่แล้ว (on conflict), เพิ่ม Gmail 1 แถว
+
+**Baseline (ตั้งแต่ 2026-12-08 15:33)**: users/profiles 4/4, orders/items 6/12, menu 12/10/1,781.25, **`app_admins` = 2 แถว** (`7d98acb3-…` NIDA, `952fe9a8-…` Gmail ของเจ้าของ) — ห้ามลบข้อมูลจริงของเจ้าของ (บัญชี `952fe9a8`, order `ca1e0f4e`, admin 2 แถวนี้) ตอนกู้ baseline; ผู้ทดสอบลบได้เฉพาะ mock ที่ตัวเองสร้างตาม id
