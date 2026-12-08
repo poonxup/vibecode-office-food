@@ -266,3 +266,7 @@ delete from public.app_admins where user_id = '<uuid>';
 ```
 
 **Seed admin เจ้าของ (D-UC05-02)** — `db/008_uc05_seed_owner_admin.sql`: poonxup@gmail.com เฉพาะแถวที่ email_confirmed_at ไม่ว่าง และมี auth.identities provider = 'google'; insert เมื่อพบ 1 แถวพอดี (0 หรือ >1 = ไม่ insert + NOTICE). **รันแบบ manual เท่านั้น** หลัง 201 ประกาศในห้องว่าเจ้าของล็อกอินแล้ว; ก่อนรันให้ใช้ pre-check ในหัวไฟล์ ถ้าไม่ใช่ 1 ให้หยุดและแจ้ง 201. สถานะ 2026-12-08: ถูก apply 1 ครั้งเป็น no-op (0 แถว) — ครั้งถัดไปรอ 201
+
+**Seed admin NIDA (D-UC05-02 ฉบับปรับ 2026-12-08 15:22 ตามที่เจ้าของสั่งผ่าน 201)** — `db/009_uc05_seed_nida_admin.sql` (สคริปต์ manual ไม่ใช่ migration): user_id `7d98acb3-5276-457d-9ff5-2cd6569ba535` เฉพาะเมื่ออีเมลลงท้าย `@as.nida.ac.th`, email_confirmed_at ไม่ว่าง, มี identity google และนับได้ 1 แถวพอดี. รันแล้ว 2026-12-08 15:32 (เวลาไทย) หลัง 204 จบรอบ security: pre-check = 1 แถว, เพิ่ม 1 แถว
+
+**Baseline `app_admins` (ตั้งแต่ 2026-12-08 15:32) = 1 แถว** (`7d98acb3-…` บัญชี NIDA ของเจ้าของ) — ห้ามลบตอนกู้ baseline; ผู้ทดสอบลบได้เฉพาะ mock admin ที่ตัวเองสร้างตาม id. poonxup@gmail.com ยังไม่ได้เป็น admin (รอ 201 สั่ง)
