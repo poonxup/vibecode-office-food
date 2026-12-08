@@ -1,0 +1,21 @@
+(bearer tokens MASKED; attempting self-escalation writes that MUST be rejected)
+### anon INSERT app_admins
+{"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT, INSERT ON public.app_admins TO anon;","message":"permission denied for table app_admins"}
+[HTTP 401]
+-----
+### userA INSERT app_admins
+{"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT, INSERT ON public.app_admins TO authenticated;","message":"permission denied for table app_admins"}
+[HTTP 403]
+-----
+### userA UPSERT app_admins
+{"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT, INSERT, UPDATE ON public.app_admins TO authenticated;","message":"permission denied for table app_admins"}
+[HTTP 403]
+-----
+### userA UPDATE app_admins
+{"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT, UPDATE ON public.app_admins TO authenticated;","message":"permission denied for table app_admins"}
+[HTTP 403]
+-----
+### userA DELETE app_admins
+{"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT, DELETE ON public.app_admins TO authenticated;","message":"permission denied for table app_admins"}
+[HTTP 403]
+-----

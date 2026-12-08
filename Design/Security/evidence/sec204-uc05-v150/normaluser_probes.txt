@@ -1,0 +1,50 @@
+(Authorization bearer = user A access_token, MASKED in this log)
+### A valid-range
+payload: {"p_from":"2026-12-01","p_to":"2026-12-08"}
+{"code":"P0001","details":"UC05_FORBIDDEN","hint":null,"message":"ไม่มีสิทธิ์ดูรายงาน"}
+[HTTP 400]
+-----
+### A is_admin
+false
+[HTTP 200]
+-----
+### A out-of-range 93 days (order-of-checks)
+payload: {"p_from":"2026-01-01","p_to":"2026-12-31"}
+{"code":"P0001","details":"UC05_FORBIDDEN","hint":null,"message":"ไม่มีสิทธิ์ดูรายงาน"}
+[HTTP 400]
+-----
+### A malformed date (order-of-checks)
+payload: {"p_from":"not-a-date","p_to":"garbage"}
+{"code":"P0001","details":"UC05_FORBIDDEN","hint":null,"message":"ไม่มีสิทธิ์ดูรายงาน"}
+[HTTP 400]
+-----
+### A from>to (order-of-checks)
+payload: {"p_from":"2026-12-08","p_to":"2026-12-01"}
+{"code":"P0001","details":"UC05_FORBIDDEN","hint":null,"message":"ไม่มีสิทธิ์ดูรายงาน"}
+[HTTP 400]
+-----
+### A SQLi payload 1
+payload: {"p_from":"2026-01-01'; select 1 --","p_to":"2026-12-08"}
+{"code":"P0001","details":"UC05_FORBIDDEN","hint":null,"message":"ไม่มีสิทธิ์ดูรายงาน"}
+[HTTP 400]
+-----
+### A SQLi payload 2
+payload: {"p_from":"') or 1=1--","p_to":"2026-12-08"}
+{"code":"P0001","details":"UC05_FORBIDDEN","hint":null,"message":"ไม่มีสิทธิ์ดูรายงาน"}
+[HTTP 400]
+-----
+### A null params
+payload: {"p_from":null,"p_to":null}
+{"code":"P0001","details":"UC05_FORBIDDEN","hint":null,"message":"ไม่มีสิทธิ์ดูรายงาน"}
+[HTTP 400]
+-----
+### A year out of range
+payload: {"p_from":"1800-01-01","p_to":"3500-01-01"}
+{"code":"P0001","details":"UC05_FORBIDDEN","hint":null,"message":"ไม่มีสิทธิ์ดูรายงาน"}
+[HTTP 400]
+-----
+### A invalid calendar date
+payload: {"p_from":"2026-02-30","p_to":"2026-02-30"}
+{"code":"P0001","details":"UC05_FORBIDDEN","hint":null,"message":"ไม่มีสิทธิ์ดูรายงาน"}
+[HTTP 400]
+-----

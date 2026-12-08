@@ -1,0 +1,1 @@
+{"captured_at":"2026-12-08 15:22:50 +07","method":"read-only SQL via Supabase MCP","counts":{"users":4,"profiles":4,"orders":5,"order_items":11,"menu_total":12,"menu_on_sale":10,"menu_sum":1781.25,"app_admins":0},"note":"users/profiles=4 (not 3): owner Gmail p***@gmail.com id 952fe9a8 logged in via Google 2026-12-08 15:20 Thai. NIDA id 7d98acb3 present. app_admins still 0."}

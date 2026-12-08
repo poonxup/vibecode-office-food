@@ -1,0 +1,20 @@
+### anon rpc/admin_order_report apikey-only
+{"code":"42501","details":null,"hint":null,"message":"permission denied for function admin_order_report"}
+[HTTP 401]
+-----
+### anon rpc/admin_order_report apikey+anon-bearer
+{"code":"42501","details":null,"hint":null,"message":"permission denied for function admin_order_report"}
+[HTTP 401]
+-----
+### anon rpc/is_admin apikey+anon-bearer
+{"code":"42501","details":null,"hint":null,"message":"permission denied for function is_admin"}
+[HTTP 401]
+-----
+### anon GET app_admins
+{"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.app_admins TO anon;","message":"permission denied for table app_admins"}
+[HTTP 401]
+-----
+### no-key rpc/admin_order_report
+{"message":"No API key found in request","hint":"No `apikey` request header or url param was found."}
+[HTTP 401]
+-----

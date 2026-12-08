@@ -1,0 +1,25 @@
+(userA bearer MASKED; expect A sees only own rows, cross-user blocked by RLS)
+### userA GET all orders (count)
+[{"id":"065b0006…","user_id":"a8d807b4…","total":155.50,"status":"confirmed"}, 
+ {"id":"f10caf72…","user_id":"a8d807b4…","total":2501.00,"status":"confirmed"}]
+[HTTP 200]
+-----
+### userA GET all profiles
+[{"id":"a8d807b4…","display_name":"Mock User A","email":"u***@example.com"}]
+[HTTP 200]
+-----
+### userA GET all order_items
+[{"id":23,"order_id":"065b0006…","menu_item_id":1,"qty":2}, 
+ {"id":24,"order_id":"065b0006…","menu_item_id":5,"qty":1}, 
+ {"id":25,"order_id":"f10caf72…","menu_item_id":8,"qty":1}, 
+ {"id":26,"order_id":"f10caf72…","menu_item_id":10,"qty":2}]
+[HTTP 200]
+-----
+### anon GET all orders
+{"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.orders TO anon;","message":"permission denied for table orders"}
+[HTTP 401]
+-----
+### anon GET all profiles
+{"code":"42501","details":null,"hint":"Grant the required privileges to the current role with: GRANT SELECT ON public.profiles TO anon;","message":"permission denied for table profiles"}
+[HTTP 401]
+-----

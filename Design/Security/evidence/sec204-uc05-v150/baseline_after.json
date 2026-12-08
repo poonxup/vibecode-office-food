@@ -1,0 +1,5 @@
+{"captured_at":"2026-12-08 15:25:34 +07","method":"read-only SQL via Supabase MCP",
+ "counts":{"users":4,"profiles":4,"orders":6,"order_items":12,"menu_total":12,"menu_on_sale":10,"menu_sum":1781.25,"app_admins":0},
+ "my_test_residue":"NONE — all my write attempts (app_admins insert/upsert/update/delete via anon+userA) were rejected 42501/401/403; app_admins unchanged at 0; no auth users created by me (used existing A/B).",
+ "external_change_not_mine":"orders 5->6 and order_items 11->12 caused by the OWNER (952fe9a8 p***@gmail.com) placing a REAL order id ca1e0f4e (฿120, confirmed) at 2026-12-08 15:22 Thai via the live site, concurrent with my test. Real production data — NOT deleted/restored by me.",
+ "users_profiles":"4 (not 3): owner Gmail logged in 15:20 Thai today — real account, left intact."}

@@ -1,0 +1,6 @@
+{"note":"read-only pg catalog via Supabase MCP",
+ "functions":[
+  {"proname":"admin_order_report","prosecdef":true,"proconfig":["search_path=\"\""],"args":"p_from text, p_to text","execute_grants":["postgres","service_role","authenticated"],"anon_or_public_execute":false},
+  {"proname":"is_admin","prosecdef":true,"proconfig":["search_path=\"\""],"args":"","execute_grants":["postgres","service_role","authenticated"],"anon_or_public_execute":false}
+ ],
+ "app_admins":{"rls_on":true,"policy_count":0,"acl":"only postgres & service_role (full); anon/authenticated/public have NONE"}}
