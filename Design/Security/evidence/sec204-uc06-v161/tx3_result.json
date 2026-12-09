@@ -1,0 +1,36 @@
+{
+ "executed_th": "2026-12-09 ~10:05",
+ "termination": "RAISE EXCEPTION 'SEC204_ROLLBACK ...' => ERROR P0001, whole DO block/transaction rolled back (nothing committed)",
+ "note": "ids in tx are temporary and never existed outside the transaction; uuids shortened to 8 chars",
+ "result": {
+  "uid": "a8d807b4",
+  "who": "authenticated",
+  "call_5_7": {
+   "hint": "",
+   "detail": "UC06_BAD_OPTIONS",
+   "message": "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ",
+   "sqlstate": "P0001"
+  },
+  "call_5_8": {
+   "hint": "",
+   "detail": "UC06_BAD_OPTIONS",
+   "message": "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ",
+   "sqlstate": "P0001"
+  },
+  "oio_in_tx": 2,
+  "active_in_tx": 7,
+  "orders_in_tx": 8,
+  "call_1_7_control": "ACCEPTED a177ce3a",
+  "updated_rows_in_tx": 1,
+  "control_menu1_no_options": "ACCEPTED (rolled back) 8267e77e",
+  "anon_view_options_visible_as_A": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   7,
+   8
+  ]
+ }
+}

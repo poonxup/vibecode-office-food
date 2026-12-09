@@ -1,0 +1,372 @@
+# UC06 v1.6.1 code review (commit 728365a) — XSS sinks / cart fallback / focus wrap / embed — 204, 2026-12-09 Asia/Bangkok
+
+## grep for HTML sinks in js/*.js and index.html
+js/app.js:99:  $("menu-grid").innerHTML = "";
+js/app.js:101:  if (state === "loading") box.innerHTML = `<div class="spinner"></div><p>กำลังโหลดเมนู...</p>`;
+js/app.js:102:  if (state === "empty") box.innerHTML = `<p class="state-title">ยังไม่มีเมนูให้เลือกในขณะนี้</p><p>กรุณาลองใหม่ภายหลัง</p>`;
+js/app.js:103:  if (state === "error") box.innerHTML = `<p class="state-title">⚠️ ${esc(msg)}</p><button class="btn-retry" id="retry">ลองใหม่</button>`;
+js/app.js:109:  $("menu-grid").innerHTML = menu.map((m) => `
+js/app.js:175:    $("sum-lines").innerHTML = `<li class="empty">ยังไม่มีรายการ</li>`;
+js/app.js:178:  // UC06: สร้างด้วย DOM API + textContent (ชื่อตัวเลือกไม่ผ่าน innerHTML)
+js/app.js:254:  $("history-list").innerHTML = "";
+js/app.js:255:  $("history-detail").innerHTML = "";
+js/app.js:261:  $("history-detail").innerHTML = "";
+js/app.js:265:    list.innerHTML = "";
+js/app.js:270:  list.innerHTML = orders.map((o) => `
+js/app.js:294:  box.innerHTML = `
+js/app.js:320:  $("history-list").innerHTML = "";
+js/app.js:337:  $("history-detail").innerHTML = "";
+js/app.js:347:    $("history-msg").innerHTML = `${esc(MSG_ORDER_NOT_FOUND)} <button type="button" class="btn-secondary" id="notfound-back">กลับไปรายการประวัติ</button>`;
+js/app.js:602:  root.innerHTML = `
+js/menu-images.js:35:// สร้าง <img> ด้วย DOM API (ไม่ใช้ innerHTML) — alt = ชื่อเมนู, กำหนด width/height กัน layout shift
+js/report-view.js:2:// ชื่อ-สกุล/อีเมล/ชื่อเมนู ไม่ผ่าน innerHTML เด็ดขาด (AC10 / 204 ข้อ 5)
+
+## menu-options.js: no sink at all (dialog built with createElement + textContent)
+0
+    56	function el(tag, className, text) {
+    57	  const n = document.createElement(tag);
+    58	  if (className) n.className = className;
+    59	  if (text !== undefined) n.textContent = text;
+    60	  return n;
+    82	    if (i === -1) next = e.shiftKey ? list.length - 1 : 0;
+    83	    else next = (i + (e.shiftKey ? -1 : 1) + list.length) % list.length;
+    84	    list[next].focus();
+    85	  });
+    86	}
+    87	
+    88	let dialogSeq = 0;
+    89	
+    90	/**
+    91	 * เปิด dialog เลือกตัวเลือก -> Promise<options[] | null>
+    92	 * null = ยกเลิก (ปุ่มยกเลิก, Esc, คลิกนอก dialog) ไม่เพิ่มอะไรลงตะกร้า (AC4)
+    93	 */
+    94	export function openOptionsDialog(item, groups, priceText) {
+    95	  return new Promise((resolve) => {
+    96	    const seq = ++dialogSeq;
+    97	    const opener = document.activeElement;
+    98	    const dlg = el("dialog", "opt-dialog");
+    99	    dlg.id = "opt-dialog";
+   100	    dlg.setAttribute("aria-labelledby", `opt-title-${seq}`);
+   101	    dlg.setAttribute("aria-describedby", `opt-hint-${seq}`);
+   102	
+   103	    const form = el("form", "opt-form");
+   104	    form.method = "dialog";
+   105	    form.noValidate = true;
+   118	      const fs = el("fieldset", "opt-group");
+   119	      fs.dataset.groupId = String(g.id);
+   120	      const legend = el("legend", "opt-legend", g.name);
+   121	      if (g.is_required) legend.append(el("span", "opt-req", " (เลือก 1)"));
+   122	      fs.append(legend);
+   123	      const list = el("div", "opt-choices");
+   124	      g.options.forEach((o) => {
+   125	        const label = el("label", "opt-choice");
+   126	        const input = document.createElement("input");
+   127	        input.type = "radio";
+   128	        input.name = `opt-g${seq}-${gi}`;
+   129	        input.value = String(o.id);
+   130	        input.checked = false;                     // AC3: ไม่มีค่าเลือกไว้ล่วงหน้า
+   131	        input.dataset.groupId = String(g.id);
+   132	        label.append(input, el("span", "opt-choice-name", o.name));
+   133	        list.append(label);
+   203	    const dlg = el("dialog", "opt-dialog opt-notice");
+   204	    dlg.id = "opt-dialog";
+   205	    dlg.setAttribute("role", "alertdialog");
+   206	    dlg.setAttribute("aria-labelledby", `opt-title-${seq}`);
+   207	    dlg.setAttribute("aria-describedby", `opt-msg-${seq}`);
+   208	    const box = el("div", "opt-form");
+   209	    const h = el("h2", "opt-title", String(title));
+   210	    h.id = `opt-title-${seq}`;
+   211	    const p = el("p", "opt-notice-msg", message);
+   212	    p.id = `opt-msg-${seq}`;
+
+## app.js loadMenu embed + click handler (error/fallback paths)
+    65	async function loadMenu() {
+    66	  showMenuState("loading");
+    67	  try {
+    68	    // v1.6.1 (BUG-UC06-01): รู้ว่าเมนูไหน "ผูกกลุ่มตัวเลือก" จากตารางเชื่อมที่ embed มากับคำขอเมนูเดียวกัน (pathname /menu_items)
+    69	    //  จึงแสดงเมนูได้แม้คำขอ Master ตัวเลือก (menu_item_option_groups/menu_option_groups/menu_options แยก) ล้มเหลว
+    70	    const url = `${SUPABASE_URL}/rest/v1/menu_items?select=id,name,price,category,image_url,is_available,sort_order,menu_item_option_groups(option_group_id)&is_available=eq.true&order=sort_order.asc,id.asc`;
+    71	    const res = await fetch(url, { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` } });
+    72	    if (!res.ok) {
+    73	      let detail = "";
+    74	      try { detail = await res.text(); } catch { /* ignore */ }
+    75	      const e = new Error(`HTTP ${res.status}`);
+    76	      e.detail = detail;
+    77	      throw e;
+    78	    }
+    79	    const data = await res.json();
+    80	    if (!Array.isArray(data)) throw Object.assign(new Error("รูปแบบข้อมูลไม่ถูกต้อง"), { detail: JSON.stringify(data) });
+    81	    menu = data;
+    82	    optionLinked = new Set(data.filter((m) => Array.isArray(m.menu_item_option_groups) && m.menu_item_option_groups.length > 0).map((m) => String(m.id)));
+    83	    // v1.6.1 (BUG-UC06-01): โหลดรายละเอียดตัวเลือกล่วงหน้าแบบไม่รอ — ล้มเหลวก็ไม่กระทบการแสดงเมนู (ตอนกดเลือกจะโหลดใหม่ทุกครั้ง)
+    84	    fetchOptionConfig().then((cfg) => { optionConfig = cfg; }).catch((err) => {
+    85	      console.error("โหลดตัวเลือกเมนูล่วงหน้าไม่สำเร็จ:", err && err.message);
+    86	    });
+    87	    if (menu.length === 0) { showMenuState("empty"); return true; }
+    88	    renderMenu();
+    89	    return true;
+    90	  } catch (err) {
+    91	    console.error("โหลดเมนูไม่สำเร็จ:", err && err.message, err && err.detail ? err.detail : "");
+    92	    showMenuState("error", navigator.onLine === false ? MSG_OFFLINE : MSG_LOAD_FAILED);
+    93	    return false;
+    94	  }
+    95	}
+   120	    el.addEventListener("click", () => {
+   121	      const item = menu.find((m) => String(m.id) === el.dataset.id);
+   122	      if (!item) return;
+   123	      if (optionLinked.has(String(item.id)) || optionConfig.has(String(item.id))) {
+   124	        // UC06: เมนูที่ผูกกลุ่มตัวเลือก -> โหลดตัวเลือกล่าสุดจาก DB แล้วเปิด dialog; เลือกครบแล้วจึงเพิ่มลงตะกร้า
+   125	        if (optionDialogOpen) return;
+   126	        optionDialogOpen = true;
+   127	        const bump = () => { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); };
+   128	        (async () => {
+   129	          let fresh;
+   130	          try { fresh = await fetchOptionConfig(); } catch (err) {
+   131	            console.error("โหลดตัวเลือกเมนูไม่สำเร็จ:", err && err.message);
+   132	            await openNoticeDialog(item.name, MSG_OPTIONS_LOAD_FAILED);     // Q7: ไม่เพิ่มอะไร
+   133	            return;
+   134	          }
+   135	          optionConfig = fresh;
+   136	          const groups = fresh.get(String(item.id));
+   137	          if (!groups || groups.length === 0) {
+   138	            // เมนูถูกระบุว่ามีตัวเลือก (ตารางเชื่อม) แต่โหลดรายละเอียดตัวเลือกไม่ได้ -> ไม่เพิ่ม แจ้งข้อความไทย (Q7)
+   139	            console.error("ไม่พบรายละเอียดตัวเลือกของเมนูที่ผูกกลุ่มตัวเลือก");
+   140	            await openNoticeDialog(item.name, MSG_OPTIONS_LOAD_FAILED);
+   141	            return;
+   142	          }
+   143	          if (groups.some((g) => g.is_required && g.options.length === 0)) {
+   144	            await openNoticeDialog(item.name, MSG_OPTIONS_UNAVAILABLE);     // Q6: กลุ่มบังคับไม่เหลือตัวเลือก
+   145	            return;
+   146	          }
+   147	          const chosen = await openOptionsDialog(item, groups, formatBaht(item.price));
+   148	          if (!chosen) return;                  // AC4: ยกเลิก/Esc/คลิกนอก = ไม่เพิ่ม
+   149	          cart = addItem(cart, item, chosen);
+   150	          setOrderSuccess("");
+   151	          bump();
+   152	          renderSummary();
+   153	        })().finally(() => { optionDialogOpen = false; });
+   154	        return;
+   155	      }
+   156	      cart = addItem(cart, item);
+   157	      setOrderSuccess("");
+   158	      el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
+   159	      renderSummary();
+   160	    });
+
+## app.js cart render (textContent) and history option nodes
+   178	  // UC06: สร้างด้วย DOM API + textContent (ชื่อตัวเลือกไม่ผ่าน innerHTML)
+   179	  const list = $("sum-lines");
+   180	  list.replaceChildren(...cart.lines.map((l) => {
+   181	    const li = node("li", "line");
+   182	    li.dataset.id = String(l.id);
+   183	    li.dataset.key = lineKey(l);
+   184	    const name = node("span", "line-name", l.name);
+   185	    if (l.options && l.options.length) name.append(node("span", "line-opts", optionsLabel(l.options)));
+   186	    const calc = node("span", "line-calc", `${formatBaht(l.price)} x `);
+   187	    calc.append(node("b", "line-qty", String(l.qty)));
+   188	    li.append(name, calc, node("span", "line-total", formatBaht(lineTotal(l))));
+   189	    return li;
+   190	  }));
+   191	}
+   192	
+   193	function node(tag, className, text) {
+   194	  const n = document.createElement(tag);
+   195	  if (className) n.className = className;
+   196	  if (text !== undefined) n.textContent = text;
+   197	  return n;
+   198	}
+   199	
+   200	// UC06: ตัวเลือกจาก snapshot ใต้ชื่อเมนู เช่น "เส้นเล็ก · น้ำ" (บิลเดิมไม่มีตัวเลือก = ไม่แสดงอะไรเพิ่ม)
+   201	function optionNodes(it, className) {
+   202	  const label = itemOptionsLabel(it);
+   203	  return label ? [node("span", className, label)] : [];
+   204	}
+   278	  list.querySelectorAll(".order-card").forEach((el) => {
+   279	    el.addEventListener("click", () => { location.hash = `#order/${el.dataset.orderId}`; });
+   280	    const o = orders.find((x) => String(x.id) === el.dataset.orderId);
+   281	    if (!o) return;
+   282	    el.querySelectorAll(".order-line").forEach((line) => {
+   283	      const it = o.order_items.find((x) => String(x.id) === line.dataset.itemId);
+   284	      if (it) line.after(...optionNodes(it, "order-line-opts"));
+   285	    });
+   286	  });
+   308	  box.querySelectorAll(".detail-line").forEach((li) => {
+   309	    const it = o.order_items.find((x) => String(x.id) === li.dataset.itemId);
+   310	    const name = li.querySelector(".detail-name");
+   311	    if (it && name) name.append(...optionNodes(it, "detail-opts"));
+   312	  });
+
+## cart.js / orders.js option label
+    14	  const ids = (line.options || []).map((o) => Number(o.option_id)).sort((a, b) => a - b);
+    15	  return ids.length ? `${line.id}|${ids.join(",")}` : String(line.id);
+    16	}
+    17	
+    18	export function optionsLabel(options) {
+    19	  return (options || []).map((o) => String(o.option_name)).join(" · ");
+    20	}
+    21	
+    22	export function addItem(cart, item, options) {
+    23	  const opts = Array.isArray(options) && options.length
+    24	    ? options.map((o) => ({
+    25	        group_id: Number(o.group_id),
+    26	        group_name: String(o.group_name),
+    27	        option_id: Number(o.option_id),
+    28	        option_name: String(o.option_name),
+    29	      }))
+    30	    : null;
+    31	  const candidate = opts
+    32	    ? { id: item.id, name: item.name, price: Number(item.price), qty: 1, options: opts }
+    33	    : { id: item.id, name: item.name, price: Number(item.price), qty: 1 };
+    33	/** แปลงตะกร้า -> payload ที่ส่งให้ RPC (menu_item_id + qty และ option_ids เฉพาะบรรทัดที่มีตัวเลือก — UC06)
+    34	 *  ไม่ส่งชื่อ/ราคา: DB อ่านชื่อตัวเลือกและราคาจากตารางจริงเอง */
+    35	export function buildOrderPayload(cart) {
+    36	  return cart.lines.map((l) => {
+    37	    const row = { menu_item_id: Number(l.id), qty: Number(l.qty) };
+    38	    if (Array.isArray(l.options) && l.options.length) row.option_ids = l.options.map((o) => Number(o.option_id));
+    39	    return row;
+    40	  });
+    50	const ORDER_SELECT =
+    51	  "id,created_at,total,status,order_items(id,menu_item_id,name_snapshot,unit_price_snapshot,qty,line_total," +
+    52	  "order_item_options(id,group_name_snapshot,option_name_snapshot))";
+    53	
+    54	// UC06: 1 แถว order_items = 1 เมนู + 1 ชุดตัวเลือก; ตัวเลือก (snapshot) เรียงตาม id ที่ place_order บันทึกตามลำดับกลุ่ม
+    55	//   บิลเดิม/เมนูไม่มีตัวเลือก = [] (แสดงเหมือนเดิม)
+    56	function sortItems(order) {
+    57	  const items = (order.order_items || []).slice().sort((a, b) => a.id - b.id).map((it) => ({
+    58	    ...it,
+    59	    order_item_options: (it.order_item_options || []).slice().sort((a, b) => a.id - b.id),
+    60	  }));
+    61	  return { ...order, order_items: items };
+    62	}
+    63	
+    64	/** ข้อความตัวเลือกจาก snapshot เช่น "เส้นเล็ก · น้ำ" ("" ถ้าไม่มี) */
+    65	export function itemOptionsLabel(item) {
+    66	  return (item.order_item_options || []).map((o) => String(o.option_name_snapshot)).join(" · ");
+    67	}
+
+## diff ca1427b..728365a js/
+diff --git a/js/app.js b/js/app.js
+index 209e4fe..64923a5 100644
+--- a/js/app.js
++++ b/js/app.js
+@@ -35,6 +35,7 @@ export { requireAuth, getSession, isLoggedIn };
+ let cart = createCart();
+ let menu = [];
+ let optionConfig = new Map();   // UC06: menu_item_id -> กลุ่มตัวเลือก (จาก DB)
++let optionLinked = new Set();   // v1.6.1: menu_item_id ที่ผูกกลุ่มตัวเลือก (จาก embed ในคำขอเมนู)
+ let optionDialogOpen = false;
+ let currentSession = null;
+ let authBusy = false;
+@@ -64,7 +65,9 @@ const GOOGLE_ICON = `<svg class="g-icon" viewBox="0 0 18 18" aria-hidden="true">
+ async function loadMenu() {
+   showMenuState("loading");
+   try {
+-    const url = `${SUPABASE_URL}/rest/v1/menu_items?select=id,name,price,category,image_url,is_available,sort_order&is_available=eq.true&order=sort_order.asc,id.asc`;
++    // v1.6.1 (BUG-UC06-01): รู้ว่าเมนูไหน "ผูกกลุ่มตัวเลือก" จากตารางเชื่อมที่ embed มากับคำขอเมนูเดียวกัน (pathname /menu_items)
++    //  จึงแสดงเมนูได้แม้คำขอ Master ตัวเลือก (menu_item_option_groups/menu_option_groups/menu_options แยก) ล้มเหลว
++    const url = `${SUPABASE_URL}/rest/v1/menu_items?select=id,name,price,category,image_url,is_available,sort_order,menu_item_option_groups(option_group_id)&is_available=eq.true&order=sort_order.asc,id.asc`;
+     const res = await fetch(url, { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` } });
+     if (!res.ok) {
+       let detail = "";
+@@ -75,9 +78,12 @@ async function loadMenu() {
+     }
+     const data = await res.json();
+     if (!Array.isArray(data)) throw Object.assign(new Error("รูปแบบข้อมูลไม่ถูกต้อง"), { detail: JSON.stringify(data) });
+-    // UC06: ต้องรู้ว่าเมนูไหนมีตัวเลือก ก่อนให้กดเลือก (โหลดไม่ได้ = แสดงข้อความโหลดไม่สำเร็จ + ปุ่มลองใหม่)
+-    optionConfig = await fetchOptionConfig();
+     menu = data;
++    optionLinked = new Set(data.filter((m) => Array.isArray(m.menu_item_option_groups) && m.menu_item_option_groups.length > 0).map((m) => String(m.id)));
++    // v1.6.1 (BUG-UC06-01): โหลดรายละเอียดตัวเลือกล่วงหน้าแบบไม่รอ — ล้มเหลวก็ไม่กระทบการแสดงเมนู (ตอนกดเลือกจะโหลดใหม่ทุกครั้ง)
++    fetchOptionConfig().then((cfg) => { optionConfig = cfg; }).catch((err) => {
++      console.error("โหลดตัวเลือกเมนูล่วงหน้าไม่สำเร็จ:", err && err.message);
++    });
+     if (menu.length === 0) { showMenuState("empty"); return true; }
+     renderMenu();
+     return true;
+@@ -114,7 +120,7 @@ function renderMenu() {
+     el.addEventListener("click", () => {
+       const item = menu.find((m) => String(m.id) === el.dataset.id);
+       if (!item) return;
+-      if (optionConfig.has(String(item.id))) {
++      if (optionLinked.has(String(item.id)) || optionConfig.has(String(item.id))) {
+         // UC06: เมนูที่ผูกกลุ่มตัวเลือก -> โหลดตัวเลือกล่าสุดจาก DB แล้วเปิด dialog; เลือกครบแล้วจึงเพิ่มลงตะกร้า
+         if (optionDialogOpen) return;
+         optionDialogOpen = true;
+@@ -128,8 +134,11 @@ function renderMenu() {
+           }
+           optionConfig = fresh;
+           const groups = fresh.get(String(item.id));
+-          if (!groups || groups.length === 0) {                         // เลิกผูกกลุ่มแล้ว -> ทำงานแบบเมนูปกติ
+-            cart = addItem(cart, item); setOrderSuccess(""); bump(); renderSummary(); return;
++          if (!groups || groups.length === 0) {
++            // เมนูถูกระบุว่ามีตัวเลือก (ตารางเชื่อม) แต่โหลดรายละเอียดตัวเลือกไม่ได้ -> ไม่เพิ่ม แจ้งข้อความไทย (Q7)
++            console.error("ไม่พบรายละเอียดตัวเลือกของเมนูที่ผูกกลุ่มตัวเลือก");
++            await openNoticeDialog(item.name, MSG_OPTIONS_LOAD_FAILED);
++            return;
+           }
+           if (groups.some((g) => g.is_required && g.options.length === 0)) {
+             await openNoticeDialog(item.name, MSG_OPTIONS_UNAVAILABLE);     // Q6: กลุ่มบังคับไม่เหลือตัวเลือก
+diff --git a/js/config.js b/js/config.js
+index 09862c0..51feb22 100644
+--- a/js/config.js
++++ b/js/config.js
+@@ -1,6 +1,6 @@
+ // ค่าคอนฟิกสาธารณะ (publishable key อ่านได้เฉพาะข้อมูลที่ RLS อนุญาต ปลอดภัยที่จะอยู่ฝั่งเบราว์เซอร์)
+ export const APP_NAME = "Office Food Ordering";
+-export const APP_VERSION = "1.6.0";          // เปลี่ยนทุกครั้งที่ Deploy
++export const APP_VERSION = "1.6.1";          // เปลี่ยนทุกครั้งที่ Deploy
+ export const APP_STORY = "UC06";
+ export const SUPABASE_URL = "https://yhcjsgbffgabsmsybnle.supabase.co";
+ export const SUPABASE_KEY = "[publishable-key-redacted]";
+diff --git a/js/menu-options.js b/js/menu-options.js
+index 4d06664..2723d90 100644
+--- a/js/menu-options.js
++++ b/js/menu-options.js
+@@ -60,6 +60,31 @@ function el(tag, className, text) {
+   return n;
+ }
+ 
++// v1.6.1 (BUG-UC06-02): focus wrap — Tab/Shift+Tab วนอยู่ภายใน dialog เท่านั้น ไม่หลุดไปที่ BODY (native showModal ปล่อยหลุด 1 จังหวะต่อรอบ)
++const FOCUSABLE = 'a[href],button,input,select,textarea,[tabindex]';
++function tabbables(dlg) {
++  const all = [...dlg.querySelectorAll(FOCUSABLE)].filter((n) => !n.disabled && n.tabIndex >= 0 && n.getClientRects().length > 0);
++  return all.filter((n) => {
++    if (!(n instanceof HTMLInputElement) || n.type !== "radio" || !n.name) return true;
++    const group = all.filter((m) => m instanceof HTMLInputElement && m.type === "radio" && m.name === n.name);
++    const checked = group.find((m) => m.checked);
++    return checked ? n === checked : n === group[0];   // radio group = 1 จุด tab
++  });
++}
++function installFocusWrap(dlg) {
++  dlg.addEventListener("keydown", (e) => {
++    if (e.key !== "Tab" || e.altKey || e.ctrlKey || e.metaKey) return;
++    const list = tabbables(dlg);
++    e.preventDefault();
++    if (list.length === 0) { dlg.tabIndex = -1; dlg.focus(); return; }
++    const i = list.indexOf(document.activeElement);
++    let next;
++    if (i === -1) next = e.shiftKey ? list.length - 1 : 0;
++    else next = (i + (e.shiftKey ? -1 : 1) + list.length) % list.length;
++    list[next].focus();
++  });
++}
++
+ let dialogSeq = 0;
+ 
+ /**
+@@ -163,6 +188,7 @@ export function openOptionsDialog(item, groups, priceText) {
+     dlg.addEventListener("click", (e) => { if (e.target === dlg) finish(null); });   // คลิกที่ backdrop (นอกกล่อง)
+ 
+     document.body.append(dlg);
++    installFocusWrap(dlg);
+     dlg.showModal();
+     const first = form.querySelector("input[type=radio]");
+     if (first) first.focus();
+@@ -205,6 +231,7 @@ export function openNoticeDialog(title, message) {
+     dlg.addEventListener("close", finish);
+     dlg.addEventListener("click", (e) => { if (e.target === dlg) finish(); });
+     document.body.append(dlg);
++    installFocusWrap(dlg);
+     dlg.showModal();
+     close.focus();
+   });

@@ -1,0 +1,62 @@
+{
+ "taken_th": "2026-12-09 10:06:18 (+ per-user 10:07:10)",
+ "users": 4,
+ "profiles": 4,
+ "orders": 6,
+ "order_items": 12,
+ "order_items_option_set_key_nonempty": 0,
+ "order_item_options": 0,
+ "app_admins": 2,
+ "menu": 12,
+ "menu_on_sale": 10,
+ "menu_sum": "1781.25",
+ "groups": 2,
+ "options": 8,
+ "options_active": 8,
+ "links": 2,
+ "md5": {
+  "menu_option_groups": "52cae18cd1a8f974141696a92d324453",
+  "menu_options": "6017b401cf48765e865428b0e3241042",
+  "menu_item_option_groups": "ea3c41a4b659a14d2c993e680651ea4e",
+  "orders_all": "d530dd0d80b31b79a1392ca2580c24f6",
+  "order_items_all": "9dacdc3e0b3a8dad4a42257e7d8da1f5",
+  "menu_items": "ba0aa29374bf4f466531e41bf6030ac6",
+  "app_admins": "74c40e2de3f6dc572a47907461c8a9c2",
+  "policies_public": "5d5d5717e5d5d4fb6e364efdfb3f121a",
+  "table_grants_public": "2d6bc7ae3fd1baead47a41b572964f21",
+  "functions_public_def_acl": "d0f6092b5853caa37300f364c8dfd6f4"
+ },
+ "per_user_md5": {
+  "7d98acb3 (owner, 2 orders/5 items)": {
+   "orders": "d7bc6f9009cd3abad827c80d71eb3698",
+   "items": "6d72844ca15c264d487fb2ae753c37e5"
+  },
+  "952fe9a8 (owner, 1 order ca1e0f4e/1 item)": {
+   "orders": "9dfe12f7231d27e83415b2fbf254e7be",
+   "items": "d292c452f1b4d5b8256c3a0a78ea22f0"
+  },
+  "a75d00df (user B, 1/2 legacy)": {
+   "orders": "071f8cec0bbc5bab3d2887f4182f309e",
+   "items": "170fe51b3464c374ce4bb7c68ef21dca"
+  },
+  "a8d807b4 (user A, 2/4 legacy)": {
+   "orders": "9f9511cfa6e7a74a4d12f9585ada46cf",
+   "items": "a70689f29698382f86ff2f59d6c269f5"
+  }
+ },
+ "reference_0917_by_204": {
+  "menu_option_groups": "52cae18cd1a8f974141696a92d324453",
+  "menu_options": "6017b401cf48765e865428b0e3241042",
+  "menu_item_option_groups": "ea3c41a4b659a14d2c993e680651ea4e",
+  "match": true
+ },
+ "md5_extra_end": {
+  "place_order_def": "66c1580e2bd10d2b1e80ca6107c2f3ba",
+  "policies_uc06_tables": "c1042d3e7b451af968e4b936a14c95ed",
+  "grants_uc06_tables": "0b4f773052e82461d627612a4268fa6a",
+  "owner_orders_combined": "f0c6eefb0a06d8776f6f2223bf420935",
+  "owner_items_combined": "8d812e2879628d5ef01267f0819909ab"
+ },
+ "last_order_created_th": "2026-12-08 15:22:11 (no new order)",
+ "identical_to_before": true
+}

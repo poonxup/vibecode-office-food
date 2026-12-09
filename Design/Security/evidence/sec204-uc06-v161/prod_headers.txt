@@ -1,0 +1,24 @@
+# curl -sI https://vibecode-office-food.vercel.app/  (10:05 Asia/Bangkok)
+HTTP/2 200 
+accept-ranges: bytes
+access-control-allow-origin: *
+age: 0
+cache-control: public, max-age=0, must-revalidate
+content-disposition: inline
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src https://yhcjsgbffgabsmsybnle.supabase.co; frame-ancestors 'none'
+content-type: text/html; charset=utf-8
+date: Wed, 09 Dec 2026 03:06:28 GMT
+etag: "0979988a9320974ae5db8d5d109288d2"
+last-modified: Wed, 09 Dec 2026 03:06:28 GMT
+permissions-policy: camera=(), microphone=(), geolocation=()
+referrer-policy: strict-origin-when-cross-origin
+server: Vercel
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-vercel-cache: MISS
+x-vercel-id: sin1::tvjr5-1796785588218-173466879cbe
+content-length: 3843
+
+
+# security headers compared with sec204-uc05-v150/prod_headers.txt: IDENTICAL (diff empty)

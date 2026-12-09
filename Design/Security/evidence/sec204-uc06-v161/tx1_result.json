@@ -1,0 +1,137 @@
+{
+ "executed_th": "2026-12-09 ~10:05",
+ "termination": "RAISE EXCEPTION 'SEC204_ROLLBACK ...' => ERROR P0001, whole DO block/transaction rolled back (nothing committed)",
+ "note": "ids in tx are temporary and never existed outside the transaction; uuids shortened to 8 chars",
+ "result": {
+  "uid": "a8d807b4",
+  "who": "authenticated",
+  "B_uid": "a75d00df",
+  "menu_price": {
+   "1": 55.0,
+   "4": 50.0
+  },
+  "master_names": {
+   "1": "ชนิดเส้น/เส้นเล็ก",
+   "2": "ชนิดเส้น/เส้นใหญ่",
+   "3": "ชนิดเส้น/บะหมี่กลม",
+   "4": "ชนิดเส้น/บะหมี่แบน",
+   "5": "ชนิดเส้น/วุ้นเส้น",
+   "6": "ชนิดเส้น/เส้นหมี่",
+   "7": "น้ำ/แห้ง/น้ำ",
+   "8": "น้ำ/แห้ง/แห้ง"
+  },
+  "orders_in_tx": 10,
+  "A_oio_visible": 6,
+  "A_read_B_item": 0,
+  "B_oio_visible": 2,
+  "A_read_B_order": 0,
+  "A_direct_delete": "42501 permission denied for table order_item_options",
+  "A_direct_insert": "42501 permission denied for table order_item_options",
+  "A_direct_update": "42501 permission denied for table order_item_options",
+  "B_item_has_bitem": true,
+  "A_read_B_oio_by_item": 0,
+  "A_oio_visible_after_B": 6,
+  "A_orders_visible_via_RLS": [
+   {
+    "user": "a8d807b4",
+    "items": [
+     {
+      "key": "3,8",
+      "qty": 1,
+      "line": 50.0,
+      "menu": 4,
+      "name": "ก๋วยเตี๋ยวเรือ",
+      "opts": [
+       {
+        "g": 1,
+        "o": 3,
+        "gname": "ชนิดเส้น",
+        "oname": "บะหมี่กลม"
+       },
+       {
+        "g": 2,
+        "o": 8,
+        "gname": "น้ำ/แห้ง",
+        "oname": "แห้ง"
+       }
+      ],
+      "unit": 50.0
+     }
+    ],
+    "order": "0839e16e",
+    "total": 50.0,
+    "status": "confirmed"
+   },
+   {
+    "user": "a8d807b4",
+    "items": [
+     {
+      "key": "2,7",
+      "qty": 1,
+      "line": 50.0,
+      "menu": 4,
+      "name": "ก๋วยเตี๋ยวเรือ",
+      "opts": [
+       {
+        "g": 1,
+        "o": 2,
+        "gname": "ชนิดเส้น",
+        "oname": "เส้นใหญ่"
+       },
+       {
+        "g": 2,
+        "o": 7,
+        "gname": "น้ำ/แห้ง",
+        "oname": "น้ำ"
+       }
+      ],
+      "unit": 50.0
+     }
+    ],
+    "order": "53eec835",
+    "total": 50.0,
+    "status": "confirmed"
+   },
+   {
+    "user": "a8d807b4",
+    "items": [
+     {
+      "key": "1,7",
+      "qty": 3,
+      "line": 150.0,
+      "menu": 4,
+      "name": "ก๋วยเตี๋ยวเรือ",
+      "opts": [
+       {
+        "g": 1,
+        "o": 1,
+        "gname": "ชนิดเส้น",
+        "oname": "เส้นเล็ก"
+       },
+       {
+        "g": 2,
+        "o": 7,
+        "gname": "น้ำ/แห้ง",
+        "oname": "น้ำ"
+       }
+      ],
+      "unit": 50.0
+     },
+     {
+      "key": "",
+      "qty": 1,
+      "line": 55.0,
+      "menu": 1,
+      "name": "ข้าวกะเพราหมูสับไข่ดาว",
+      "opts": null,
+      "unit": 55.0
+     }
+    ],
+    "order": "849f02aa",
+    "total": 205.0,
+    "status": "confirmed"
+   }
+  ],
+  "total_oio_in_tx_as_postgres": 8
+ }
+}

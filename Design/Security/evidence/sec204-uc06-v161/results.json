@@ -1,0 +1,95 @@
+{
+ "report": "Design/Security/UC06_menu_options_security_test_v1.0.html",
+ "target": {
+  "web": "1.6.1",
+  "commit": "728365a",
+  "deploy": "dpl_6L1gLDVThxhCwAVuRgt1XqyQgy6a"
+ },
+ "time_th": {
+  "start": "2026-12-09 09:59",
+  "end": "2026-12-09 10:08"
+ },
+ "checks": [
+  {
+   "id": "UC06-SEC-01",
+   "status": "ตรวจสำเร็จ (ยิง payload)",
+   "severity": "—"
+  },
+  {
+   "id": "UC06-SEC-02",
+   "status": "ตรวจสำเร็จ (ยิง payload + rollback tx)",
+   "severity": "—"
+  },
+  {
+   "id": "UC06-SEC-03",
+   "status": "ตรวจสำเร็จ (ยิง payload)",
+   "severity": "Info (float เทียบเท่าจำนวนเต็ม)"
+  },
+  {
+   "id": "UC06-SEC-04",
+   "status": "ตรวจสำเร็จ (rollback tx)",
+   "severity": "—"
+  },
+  {
+   "id": "UC06-SEC-05",
+   "status": "ตรวจสำเร็จ (rollback tx)",
+   "severity": "—"
+  },
+  {
+   "id": "UC06-SEC-06",
+   "status": "ตรวจสำเร็จ (catalog + code review)",
+   "severity": "Info"
+  },
+  {
+   "id": "UC06-SEC-07",
+   "status": "ตรวจสำเร็จ (catalog)",
+   "severity": "Info (CASCADE ที่รับได้)"
+  },
+  {
+   "id": "UC06-SEC-08",
+   "status": "ตรวจสำเร็จ (จากผลยิงจริง)",
+   "severity": "Info / Low"
+  },
+  {
+   "id": "UC06-SEC-09",
+   "status": "ตรวจด้วย code review เท่านั้น (ไม่ได้ทดสอบ dynamic เพราะต้องเขียนชื่อ payload ลง Master ซึ่งเป็นข้อมูลจริง)",
+   "severity": "—"
+  },
+  {
+   "id": "UC06-SEC-10",
+   "status": "ตรวจสำเร็จ",
+   "severity": "—"
+  },
+  {
+   "id": "UC06-SEC-11",
+   "status": "ตรวจด้วย code review เท่านั้น",
+   "severity": "Info"
+  },
+  {
+   "id": "UC06-SEC-12",
+   "status": "ตรวจสำเร็จ (ยิง payload)",
+   "severity": "—"
+  },
+  {
+   "id": "UC06-SEC-13",
+   "status": "ตรวจด้วย code review เท่านั้น (ส่วน DB ตรวจจริงแล้ว)",
+   "severity": "—"
+  }
+ ],
+ "counts": {
+  "run": 10,
+  "code_review_only": 3,
+  "not_run": 0
+ },
+ "severity": {
+  "critical": 0,
+  "high": 0,
+  "medium": 0,
+  "low": 0,
+  "info": 5
+ },
+ "rest_requests": 117,
+ "rollback_transactions": 3,
+ "baseline_identical": true,
+ "rows_deleted": 0
+}
