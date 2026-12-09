@@ -1,6 +1,7 @@
 # Office Food Ordering
 
 Web App สั่งอาหารในออฟฟิศ: แสดงเมนู + ราคา (บาท) ให้เลือก และแสดงสรุปรายการที่สั่ง
+เวอร์ชันปัจจุบัน **1.6.0 (UC06)** — เมนูก๋วยเตี๋ยว (ตอนนี้: ก๋วยเตี๋ยวเรือ) เปิด Pop-up ให้เลือกชนิดเส้นและน้ำ/แห้งก่อนเพิ่มลงตะกร้า ตัวเลือกเก็บเป็น Master ใน DB
 เวอร์ชัน **1.4.0** — เพิ่มรูปภาพอาหารที่ตรงกับชื่อเมนูในการ์ดเมนู (ไฟล์ WebP ใน `images/menu/`, จับคู่ตาม id ฝั่ง client, แหล่งที่มาใน `Design/Menu_Images_Sources.md`); ก่อนหน้า v1.3.2 — แก้ BUG-UC02-02 (ล้าง token ที่ปนมากับ error ใน URL) และ BUG-UC02-01 (แสดงข้อความไทยเมื่อ OAuth redirect กลับมาพร้อม error); UC04 แสดงชื่อ/อีเมล/avatar ของผู้ใช้ที่มุมขวาบน; UC03 ยืนยันสั่งซื้อ + ประวัติการสั่งซื้อ; UC02 เข้าสู่ระบบ (Email+Password และ Google OAuth) และ US-101 ยังใช้ได้เช่นเดิม
 
 - Hosting: Vercel (static site, ไม่มี build) — project `vibecode-office-food`, team rattakorn-1187
@@ -20,6 +21,7 @@ js/cart.js            logic ตะกร้า (pure functions, ทดสอบ�
 js/app.js             โหลดเมนูจาก Supabase REST, แสดงผล, ข้อความ error ภาษาไทย, UI ล็อกอินและกลุ่มผู้ใช้ UC04
 js/report.js          v1.5.0 UC05: ตรวจช่วงวันที่ / เรียก RPC รายงาน / ข้อความ error ไทย (pure)
 js/report-view.js     v1.5.0 UC05: หน้า #report (DOM API + textContent เท่านั้น)
+js/menu-options.js    v1.6.0 UC06: โหลด Master ตัวเลือกเมนู (ชนิดเส้น/น้ำ-แห้ง) จาก DB และ Pop-up Dialog (<dialog> + DOM API/textContent)
 js/menu-images.js     v1.4.0: จับคู่รูปเมนูตาม menu_items.id (same-origin) และสร้าง <img>/placeholder ด้วย DOM API
 images/menu/          v1.4.0: รูปอาหารของแต่ละเมนู (WebP 640×480)
 db/001_*.sql          โครงสร้างตารางเมนู + RLS + comment
@@ -110,3 +112,9 @@ Deploy อัตโนมัติจาก GitHub: push เข้า branch `ma
 - หน้า `#report` เฉพาะ admin (ตาราง `app_admins`); ลิงก์ "รายงาน" อยู่ในเมนูผู้ใช้และแสดงเฉพาะ admin
 - ข้อมูลจาก RPC `admin_order_report(p_from, p_to)` (SECURITY DEFINER ตรวจสิทธิ์ทุกครั้ง) ช่วงวันที่ตาม Asia/Bangkok รวมสองวัน ไม่เกิน 92 วัน ไม่นับบิลยกเลิก
 - เพิ่ม admin: ทำโดยผู้ดูแลฐานข้อมูลผ่าน SQL/migration เท่านั้น — ดู `Design/Data_Model.md` หัวข้อ 12
+
+## ตัวเลือกชนิดเส้น / น้ำ-แห้ง (UC06, v1.6.0)
+- กด **+ เลือก** ที่เมนูที่ผูกกลุ่มตัวเลือก (ตาราง `menu_item_option_groups`; รอบนี้มีแค่ ก๋วยเตี๋ยวเรือ) จะเปิด Pop-up ให้เลือก **ชนิดเส้น** 1 ค่า และ **น้ำ/แห้ง** 1 ค่า (ไม่มีค่าเลือกไว้ก่อน ปุ่ม "เพิ่มลงตะกร้า" ใช้ได้เมื่อเลือกครบ) ยกเลิก/Esc/คลิกนอกกล่อง = ไม่เพิ่ม
+- ตะกร้าแยกบรรทัดตามชุดตัวเลือก (ชุดเดียวกันรวมจำนวน) แสดงตัวเลือกใต้ชื่อเมนู เช่น "เส้นเล็ก · น้ำ" ตัวเลือกไม่มีผลต่อราคา
+- ประวัติการสั่งซื้อแสดงตัวเลือกจาก snapshot ใต้ชื่อเมนู เช่น "เส้นเล็ก · น้ำ" (1 ชุดตัวเลือก = 1 แถว order_items)
+- แก้ Master (เพิ่ม/ปิดตัวเลือก, ผูกเมนูอื่น) ผ่าน SQL เท่านั้น — ดู `Design/Data_Model.md` §13 และ `db/011_uc06_menu_options.sql` + `db/012_uc06_option_set_key.sql`

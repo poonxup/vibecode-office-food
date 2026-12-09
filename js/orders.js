@@ -9,6 +9,7 @@ const ERR_DETAIL_MESSAGES = {
   UC03_BAD_QTY: "จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99 ต่อเมนู",
   UC03_ITEM_NOT_FOUND: "ไม่พบเมนูที่เลือก กรุณารีเฟรชหน้าแล้วเลือกใหม่",
   UC03_ITEM_UNAVAILABLE: "มีเมนูที่ไม่พร้อมจำหน่ายในขณะนี้",
+  UC06_BAD_OPTIONS: "สั่งไม่สำเร็จ ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ กรุณาลองใหม่อีกครั้ง",
 };
 export const MSG_ORDER_GENERIC = "บันทึกคำสั่งซื้อไม่สำเร็จ กรุณาลองใหม่อีกครั้ง";
 export const MSG_ORDER_OFFLINE = "ไม่สามารถเชื่อมต่อได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่";
@@ -29,9 +30,14 @@ export function orderErrorMessage(error) {
   return MSG_ORDER_GENERIC;
 }
 
-/** แปลงตะกร้า -> payload ที่ส่งให้ RPC (เฉพาะ menu_item_id + qty) */
+/** แปลงตะกร้า -> payload ที่ส่งให้ RPC (menu_item_id + qty และ option_ids เฉพาะบรรทัดที่มีตัวเลือก — UC06)
+ *  ไม่ส่งชื่อ/ราคา: DB อ่านชื่อตัวเลือกและราคาจากตารางจริงเอง */
 export function buildOrderPayload(cart) {
-  return cart.lines.map((l) => ({ menu_item_id: Number(l.id), qty: Number(l.qty) }));
+  return cart.lines.map((l) => {
+    const row = { menu_item_id: Number(l.id), qty: Number(l.qty) };
+    if (Array.isArray(l.options) && l.options.length) row.option_ids = l.options.map((o) => Number(o.option_id));
+    return row;
+  });
 }
 
 /** บันทึกคำสั่งซื้อผ่าน RPC place_order -> { orderId } หรือ { error } */
@@ -42,11 +48,22 @@ export async function placeOrder(supabase, cart) {
 }
 
 const ORDER_SELECT =
-  "id,created_at,total,status,order_items(id,menu_item_id,name_snapshot,unit_price_snapshot,qty,line_total)";
+  "id,created_at,total,status,order_items(id,menu_item_id,name_snapshot,unit_price_snapshot,qty,line_total," +
+  "order_item_options(id,group_name_snapshot,option_name_snapshot))";
 
+// UC06: 1 แถว order_items = 1 เมนู + 1 ชุดตัวเลือก; ตัวเลือก (snapshot) เรียงตาม id ที่ place_order บันทึกตามลำดับกลุ่ม
+//   บิลเดิม/เมนูไม่มีตัวเลือก = [] (แสดงเหมือนเดิม)
 function sortItems(order) {
-  const items = (order.order_items || []).slice().sort((a, b) => a.id - b.id);
+  const items = (order.order_items || []).slice().sort((a, b) => a.id - b.id).map((it) => ({
+    ...it,
+    order_item_options: (it.order_item_options || []).slice().sort((a, b) => a.id - b.id),
+  }));
   return { ...order, order_items: items };
+}
+
+/** ข้อความตัวเลือกจาก snapshot เช่น "เส้นเล็ก · น้ำ" ("" ถ้าไม่มี) */
+export function itemOptionsLabel(item) {
+  return (item.order_item_options || []).map((o) => String(o.option_name_snapshot)).join(" · ");
 }
 
 /** ประวัติของผู้ใช้ที่ล็อกอิน เรียงใหม่ -> เก่า (RLS จำกัดเฉพาะของตนเอง) */

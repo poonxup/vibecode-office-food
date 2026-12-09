@@ -1,22 +1,44 @@
 // cart.js — logic ล้วน (ไม่ยุ่ง DOM) ทดสอบได้ด้วย Node
 // รายการที่เลือกเก็บใน state ของเบราว์เซอร์เท่านั้น (US-101: ไม่บันทึก DB)
-// state รูปแบบ: { lines: [ { id, name, price, qty } ] }  1 เมนู = 1 บรรทัด
+// state รูปแบบ: { lines: [ { id, name, price, qty, options? } ] }  1 (เมนู + ชุดตัวเลือก) = 1 บรรทัด (UC06)
 
 export function createCart() {
   return { lines: [] };
 }
 
 // AC2/AC3: กดครั้งแรกได้ qty 1, กดซ้ำเพิ่มบรรทัดเดิมทีละ 1 (ไม่สร้างบรรทัดซ้ำ)
-export function addItem(cart, item) {
-  const existing = cart.lines.find((l) => l.id === item.id);
+// UC06: options (ไม่บังคับ) = [{ group_id, group_name, option_id, option_name }] เรียงตามลำดับกลุ่ม
+//   บรรทัดแยกตาม (เมนู + ชุดตัวเลือก) — ชุดเดียวกันรวมจำนวนในบรรทัดเดิม (AC6)
+//   เมนูที่ไม่มีตัวเลือก: รูปแบบบรรทัดเหมือนเดิม { id, name, price, qty }
+export function lineKey(line) {
+  const ids = (line.options || []).map((o) => Number(o.option_id)).sort((a, b) => a - b);
+  return ids.length ? `${line.id}|${ids.join(",")}` : String(line.id);
+}
+
+export function optionsLabel(options) {
+  return (options || []).map((o) => String(o.option_name)).join(" · ");
+}
+
+export function addItem(cart, item, options) {
+  const opts = Array.isArray(options) && options.length
+    ? options.map((o) => ({
+        group_id: Number(o.group_id),
+        group_name: String(o.group_name),
+        option_id: Number(o.option_id),
+        option_name: String(o.option_name),
+      }))
+    : null;
+  const candidate = opts
+    ? { id: item.id, name: item.name, price: Number(item.price), qty: 1, options: opts }
+    : { id: item.id, name: item.name, price: Number(item.price), qty: 1 };
+  const key = lineKey(candidate);
+  const existing = cart.lines.find((l) => lineKey(l) === key);
   if (existing) {
     return {
-      lines: cart.lines.map((l) => (l.id === item.id ? { ...l, qty: l.qty + 1 } : l)),
+      lines: cart.lines.map((l) => (lineKey(l) === key ? { ...l, qty: l.qty + 1 } : l)),
     };
   }
-  return {
-    lines: [...cart.lines, { id: item.id, name: item.name, price: Number(item.price), qty: 1 }],
-  };
+  return { lines: [...cart.lines, candidate] };
 }
 
 // AC5: ราคารวมบรรทัด = price x qty (คำนวณเป็นสตางค์เพื่อตัดปัญหาทศนิยม)

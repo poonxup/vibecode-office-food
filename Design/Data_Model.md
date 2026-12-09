@@ -1,4 +1,4 @@
-# Data Model — Office Food Ordering (US-101 + UC02 + UC03 + UC04 + UC05)
+# Data Model — Office Food Ordering (US-101 + UC02 + UC03 + UC04 + UC05 + UC06)
 
 - เวอร์ชันเอกสาร: 1.3 (App v1.3.0, UC04) | ผู้จัดทำ: 202 Dev | วันที่: 2026-11-30
 - Supabase project: `vibecode-office-food` (ref `yhcjsgbffgabsmsybnle`, region ap-southeast-1) | schema: `public` + `auth` (ผู้ใช้)
@@ -272,3 +272,85 @@ delete from public.app_admins where user_id = '<uuid>';
 **Seed admin 2 บัญชี (D-UC05-02 ฉบับสุดท้าย 2026-12-08 15:33)** — `db/010_uc05_seed_owner_admins_2.sql` (manual, แทน 008/009): (1) NIDA `7d98acb3-…` (2) `poonxup@gmail.com` ตรงทุกตัวอักษร (`952fe9a8-…`) ทั้งสองต้องยืนยันอีเมลแล้ว มี identity google และนับได้ 1 แถวพอดีต่อบัญชี. รันแล้ว 2026-12-08 15:33 เวลาไทย: pre-check ได้ 1/1, NIDA มีอยู่แล้ว (on conflict), เพิ่ม Gmail 1 แถว
 
 **Baseline (ตั้งแต่ 2026-12-08 15:33)**: users/profiles 4/4, orders/items 6/12, menu 12/10/1,781.25, **`app_admins` = 2 แถว** (`7d98acb3-…` NIDA, `952fe9a8-…` Gmail ของเจ้าของ) — ห้ามลบข้อมูลจริงของเจ้าของ (บัญชี `952fe9a8`, order `ca1e0f4e`, admin 2 แถวนี้) ตอนกู้ baseline; ผู้ทดสอบลบได้เฉพาะ mock ที่ตัวเองสร้างตาม id
+
+
+## 13. UC06 — ตัวเลือกชนิดเส้น / น้ำ-แห้ง (v1.6.0)
+
+ไฟล์: `db/011_uc06_menu_options.sql` (Supabase migrations `uc06_menu_options`, `uc06_menu_options_r2_place_order`) และ `db/012_uc06_option_set_key.sql` (migration `uc06_option_set_key` ตามคำตัดสิน 201 Q1–Q17 วันที่ 2026-12-09) — **สถานะสุดท้ายคือหลัง 012**
+
+### 13.1 ตาราง (ER)
+```
+menu_items 1──* menu_item_option_groups *──1 menu_option_groups 1──* menu_options
+orders 1──* order_items 1──* order_item_options *──1 menu_options (FK คู่ option_id+option_group_id, RESTRICT)
+                                              *──1 menu_option_groups (RESTRICT)
+```
+| ตาราง | คอลัมน์ | ความหมาย |
+|---|---|---|
+| `menu_option_groups` (Master) | `id` int identity PK · `code` text unique (`noodle_type`, `soup_style`) · `name` text · `is_required` bool (true = บังคับเลือก 1) · `sort_order` int · `created_at` | กลุ่มตัวเลือก **ไม่มี is_active** (201 Q6) |
+| `menu_options` (Master) | `id` int identity PK · `option_group_id` FK→groups RESTRICT · `code` text (unique ในกลุ่ม) · `name` text · `sort_order` int · `is_active` bool · `created_at` | ตัวเลือก; เลิกใช้ด้วย `is_active=false` ห้ามลบ (Q8) |
+| `menu_item_option_groups` (M:N) | PK (`menu_item_id` FK→menu_items, `option_group_id` FK→groups RESTRICT) · `sort_order` · `created_at` | เมนูก๋วยเตี๋ยว = เมนูที่มีแถวในตารางนี้ |
+| `order_items` (เพิ่มคอลัมน์) | `option_set_key` text not null default `''` CHECK `^([0-9]+(,[0-9]+)*)?$` | กุญแจชุดตัวเลือก = `menu_options.id` เรียงน้อย→มาก คั่น `,` เช่น `"1,7"`; `''` = ไม่มีตัวเลือก (บิลเดิมทั้ง 12 แถว) |
+| `order_item_options` (snapshot) | `id` bigint identity · `order_item_id` FK→order_items CASCADE · `option_group_id` FK RESTRICT · `option_id` (FK คู่ → menu_options(id, option_group_id) RESTRICT) · `group_name_snapshot` · `option_name_snapshot` · UNIQUE (`order_item_id`, `option_group_id`) | 1 แถวต่อกลุ่มต่อรายการ ชื่อเก็บเป็นข้อความ ณ เวลาสั่ง |
+
+Unique ของ order_items: `order_items_order_menu_optset_uniq` UNIQUE INDEX (`order_id`, `menu_item_id`, `option_set_key`) — สร้าง**ก่อน** แล้วจึงลบ constraint เดิม `order_items_order_menu_uniq` (order_id, menu_item_id) ใน transaction เดียวกัน (201 Q1) ⇒ 1 ชุดตัวเลือก = 1 แถว; เมนูไม่มีตัวเลือกยัง 1 แถวต่อบิล. ตาราง snapshot ชุดแรกของ 011 (`order_item_option_sets`, `order_item_options` แบบอ้าง set) ถูกลบใน 012 ขณะยังว่าง (ตรวจ 0 แถวก่อนลบ) และไม่เคยมีเวอร์ชันเว็บใดใช้
+
+### 13.2 Master เริ่มต้น (AC1)
+| group id | code | name | is_required | sort |
+|---|---|---|---|---|
+| 1 | noodle_type | ชนิดเส้น | true | 10 |
+| 2 | soup_style | น้ำ/แห้ง | true | 20 |
+
+| option id | group | code | name | sort |
+|---|---|---|---|---|
+| 1 | 1 | sen_lek | เส้นเล็ก | 10 |
+| 2 | 1 | sen_yai | เส้นใหญ่ | 20 |
+| 3 | 1 | bami_klom | บะหมี่กลม | 30 |
+| 4 | 1 | bami_baen | บะหมี่แบน | 40 |
+| 5 | 1 | wun_sen | วุ้นเส้น | 50 |
+| 6 | 1 | sen_mee | เส้นหมี่ | 60 |
+| 7 | 2 | nam | น้ำ | 10 |
+| 8 | 2 | haeng | แห้ง | 20 |
+
+ตารางเชื่อม: (menu_item_id 4 ก๋วยเตี๋ยวเรือ, group 1, sort 10), (4, group 2, sort 20)
+
+### 13.3 สิทธิ์ / RLS
+- Master 3 ตาราง: RLS เปิด, GRANT SELECT ให้ anon+authenticated เท่านั้น, policy SELECT: groups/links `using (true)`, options `using (is_active = true)`; ไม่มี INSERT/UPDATE/DELETE grant/policy (AC9)
+- `order_item_options`: RLS เปิด, SELECT เฉพาะ authenticated ที่เป็นเจ้าของบิล (join order_items → orders.user_id = auth.uid()) เหมือน order_items; anon ไม่มีสิทธิ์
+- ไม่ผ่อน RLS ของ orders / order_items / profiles
+
+### 13.4 RPC `place_order(items jsonb) returns uuid`
+SECURITY DEFINER, `search_path = ''`, ชื่อเต็มทุกตัว, EXECUTE เฉพาะ authenticated (revoke public/anon). Payload:
+```json
+[{"menu_item_id": 4, "qty": 2, "option_ids": [1, 7]},
+ {"menu_item_id": 4, "qty": 1, "option_ids": [3, 8]},
+ {"menu_item_id": 1, "qty": 1}]
+```
+- `option_ids` ไม่บังคับ: ไม่ส่ง / `null` / `[]` = ไม่มีตัวเลือก (ผ่านสำหรับเมนูที่ไม่มีกลุ่ม, Q4)
+- (เมนู, ชุด) เดียวกันรวม qty เป็นแถวเดียว (Q2); 1–99 ต่อแถวหลังรวม (Q3) เกิน = `UC03_BAD_QTY`
+- ปฏิเสธทั้งบิล (atomic) `P0001` DETAIL `UC06_BAD_OPTIONS` เมื่อ: option_ids ไม่ใช่ array ของจำนวนเต็มบวก/เกิน 10 ค่า, id ซ้ำ (Q5), id ไม่มีจริง, inactive, กลุ่มไม่ได้ผูกกับเมนูนั้น, เกิน 1 ค่าต่อกลุ่ม, ขาดกลุ่ม is_required (รวมกรณีกลุ่มบังคับไม่เหลือตัวเลือก active — Q6), ส่งตัวเลือกให้เมนูที่ไม่มีกลุ่ม
+- ชื่อ snapshot และราคา มาจากตารางฝั่ง DB เท่านั้น; ตัวเลือกไม่มีผลต่อราคา
+- รายงาน UC05 ไม่แก้: รวมตาม `menu_item_id` ⇒ ก๋วยเตี๋ยวเรือทุกชุดเป็นแถวเดียว
+
+### 13.5 ข้อความภาษาไทย (หน้าเว็บ)
+| กรณี | ข้อความ |
+|---|---|
+| dialog คำแนะนำ | กรุณาเลือกให้ครบทุกข้อ แล้วกด "เพิ่มลงตะกร้า" |
+| dialog ยังเลือกไม่ครบ | ยังเลือกไม่ครบ กรุณาเลือกให้ครบทุกข้อ |
+| dialog เลือกครบ | เลือกครบแล้ว กด "เพิ่มลงตะกร้า" ได้เลย |
+| ราคา | ตัวเลือกไม่มีผลต่อราคา |
+| เมนูไม่พร้อมชั่วคราว (กลุ่มบังคับไม่เหลือตัวเลือก) | ขออภัย เมนูนี้ไม่พร้อมจำหน่ายชั่วคราว กรุณาเลือกเมนูอื่น |
+| โหลดตัวเลือกไม่สำเร็จ (Q7) | โหลดตัวเลือกของเมนูไม่สำเร็จ ยังไม่ได้เพิ่มลงตะกร้า กรุณาลองใหม่อีกครั้ง |
+| DB ปฏิเสธตัวเลือก `UC06_BAD_OPTIONS` (Q16, ตะกร้าคงเดิม) | สั่งไม่สำเร็จ ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ กรุณาลองใหม่อีกครั้ง |
+| ข้อความดิบจาก RPC (ไม่แสดงในหน้าเว็บ) | ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ |
+ปุ่ม: "ยกเลิก", "เพิ่มลงตะกร้า", "ปิด"; ป้ายกลุ่ม: "<ชื่อกลุ่ม> (เลือก 1)"; ตะกร้า/ประวัติแสดง "เส้นเล็ก · น้ำ" (Q9)
+
+### 13.6 วิธีแก้ Master (SQL ของผู้ดูแล)
+- ปิดตัวเลือกชั่วคราว: `update public.menu_options set is_active = false where code = 'wun_sen';` (เปิดคืน = true)
+- เพิ่มตัวเลือก: `insert into public.menu_options (option_group_id, code, name, sort_order) select id, 'sen_kuay_jab', 'เส้นก๋วยจั๊บ', 70 from public.menu_option_groups where code = 'noodle_type';`
+- ผูกเมนูอื่น: `insert into public.menu_item_option_groups (menu_item_id, option_group_id, sort_order) select <menu_id>, id, sort_order from public.menu_option_groups;`
+- ห้ามลบตัวเลือก/กลุ่มที่เคยถูกสั่ง (FK RESTRICT)
+
+### 13.7 คำตัดสิน 201 (2026-12-09) ที่บันทึกไว้
+Q1 แทน UNIQUE เดิมด้วย unique ที่รวม option_set_key (สร้างใหม่ก่อน ลบเดิมหลัง ใน transaction เดียว) · Q2 ชุดซ้ำรวม qty · Q3 เพดาน 99 ต่อแถว · Q4 เมนูไม่มีกลุ่ม: []/null/ไม่ส่ง ผ่าน · Q5 id ซ้ำปฏิเสธ · Q6 กลุ่มไม่มี is_active; กลุ่มบังคับไม่เหลือตัวเลือก ⇒ dialog แจ้งไม่พร้อมจำหน่ายชั่วคราว + RPC ปฏิเสธ · Q7 dialog โหลดไม่ได้ ⇒ ไม่เพิ่ม + ข้อความไทย · Q8 ไม่ลบตัวเลือก FK RESTRICT snapshot เก็บชื่อ · Q9 รูปแบบ "เส้นเล็ก · น้ำ" · Q10 ไม่มีปุ่มลบบรรทัด (นอกขอบเขต; ตะกร้าปัจจุบันไม่มีปุ่มลด qty ⇒ บันทึกเป็น Backlog/Info) · Q14 กดการ์ด/ปุ่ม "+ เลือก" ของก๋วยเตี๋ยวเรือเปิด dialog · Q15 focus อยู่ใน dialog + Esc ปิด (focus กลับการ์ดและ aria ทำแล้ว) · Q16 DB ปฏิเสธ ⇒ ตะกร้าคงเดิม + ข้อความไทย ไม่มีบิลบางส่วน · Q17 ข้อความไทยทั่วไป ไม่เผยชื่อตาราง/คอลัมน์/id รหัส UC06_* อยู่ใน DETAIL
+
+**Baseline หลัง UC06 (2026-12-09)**: menu 12/10/1,781.25 · users/profiles 4/4 · orders/items 6/12 (option_set_key = '' ทั้งหมด) · order_item_options 0 · app_admins 2 · Master: groups 2, options 8 (active ทั้งหมด), links 2

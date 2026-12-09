@@ -1,6 +1,7 @@
 import { APP_NAME, APP_VERSION, APP_STORY, SUPABASE_URL, SUPABASE_KEY, AUTH_PROVIDERS } from "./config.js";
 import { resolveDisplayName, metadataNameOf, setText, HEADER_COLLAPSE_MQ, isCompactHeader } from "./header.js";
-import { createCart, addItem, lineTotal, totals, formatBaht } from "./cart.js";
+import { createCart, addItem, lineTotal, totals, formatBaht, lineKey, optionsLabel } from "./cart.js";
+import { fetchOptionConfig, openOptionsDialog, openNoticeDialog, MSG_OPTIONS_LOAD_FAILED, MSG_OPTIONS_UNAVAILABLE } from "./menu-options.js";
 import { createMenuImage, createMenuPlaceholder } from "./menu-images.js";
 import {
   consumeAuthCallback,
@@ -22,6 +23,7 @@ import {
   fetchOrders,
   fetchOrder,
   orderErrorMessage,
+  itemOptionsLabel,
   formatBangkok,
   MSG_HISTORY_FAILED,
   MSG_ORDER_NOT_FOUND,
@@ -32,6 +34,8 @@ export { requireAuth, getSession, isLoggedIn };
 
 let cart = createCart();
 let menu = [];
+let optionConfig = new Map();   // UC06: menu_item_id -> กลุ่มตัวเลือก (จาก DB)
+let optionDialogOpen = false;
 let currentSession = null;
 let authBusy = false;
 let ordering = false;
@@ -71,6 +75,8 @@ async function loadMenu() {
     }
     const data = await res.json();
     if (!Array.isArray(data)) throw Object.assign(new Error("รูปแบบข้อมูลไม่ถูกต้อง"), { detail: JSON.stringify(data) });
+    // UC06: ต้องรู้ว่าเมนูไหนมีตัวเลือก ก่อนให้กดเลือก (โหลดไม่ได้ = แสดงข้อความโหลดไม่สำเร็จ + ปุ่มลองใหม่)
+    optionConfig = await fetchOptionConfig();
     menu = data;
     if (menu.length === 0) { showMenuState("empty"); return true; }
     renderMenu();
@@ -108,6 +114,36 @@ function renderMenu() {
     el.addEventListener("click", () => {
       const item = menu.find((m) => String(m.id) === el.dataset.id);
       if (!item) return;
+      if (optionConfig.has(String(item.id))) {
+        // UC06: เมนูที่ผูกกลุ่มตัวเลือก -> โหลดตัวเลือกล่าสุดจาก DB แล้วเปิด dialog; เลือกครบแล้วจึงเพิ่มลงตะกร้า
+        if (optionDialogOpen) return;
+        optionDialogOpen = true;
+        const bump = () => { el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump"); };
+        (async () => {
+          let fresh;
+          try { fresh = await fetchOptionConfig(); } catch (err) {
+            console.error("โหลดตัวเลือกเมนูไม่สำเร็จ:", err && err.message);
+            await openNoticeDialog(item.name, MSG_OPTIONS_LOAD_FAILED);     // Q7: ไม่เพิ่มอะไร
+            return;
+          }
+          optionConfig = fresh;
+          const groups = fresh.get(String(item.id));
+          if (!groups || groups.length === 0) {                         // เลิกผูกกลุ่มแล้ว -> ทำงานแบบเมนูปกติ
+            cart = addItem(cart, item); setOrderSuccess(""); bump(); renderSummary(); return;
+          }
+          if (groups.some((g) => g.is_required && g.options.length === 0)) {
+            await openNoticeDialog(item.name, MSG_OPTIONS_UNAVAILABLE);     // Q6: กลุ่มบังคับไม่เหลือตัวเลือก
+            return;
+          }
+          const chosen = await openOptionsDialog(item, groups, formatBaht(item.price));
+          if (!chosen) return;                  // AC4: ยกเลิก/Esc/คลิกนอก = ไม่เพิ่ม
+          cart = addItem(cart, item, chosen);
+          setOrderSuccess("");
+          bump();
+          renderSummary();
+        })().finally(() => { optionDialogOpen = false; });
+        return;
+      }
       cart = addItem(cart, item);
       setOrderSuccess("");
       el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
@@ -130,12 +166,32 @@ function renderSummary() {
     $("sum-lines").innerHTML = `<li class="empty">ยังไม่มีรายการ</li>`;
     return;
   }
-  $("sum-lines").innerHTML = cart.lines.map((l) => `
-    <li class="line" data-id="${esc(l.id)}">
-      <span class="line-name">${esc(l.name)}</span>
-      <span class="line-calc">${esc(formatBaht(l.price))} x <b class="line-qty">${l.qty}</b></span>
-      <span class="line-total">${esc(formatBaht(lineTotal(l)))}</span>
-    </li>`).join("");
+  // UC06: สร้างด้วย DOM API + textContent (ชื่อตัวเลือกไม่ผ่าน innerHTML)
+  const list = $("sum-lines");
+  list.replaceChildren(...cart.lines.map((l) => {
+    const li = node("li", "line");
+    li.dataset.id = String(l.id);
+    li.dataset.key = lineKey(l);
+    const name = node("span", "line-name", l.name);
+    if (l.options && l.options.length) name.append(node("span", "line-opts", optionsLabel(l.options)));
+    const calc = node("span", "line-calc", `${formatBaht(l.price)} x `);
+    calc.append(node("b", "line-qty", String(l.qty)));
+    li.append(name, calc, node("span", "line-total", formatBaht(lineTotal(l))));
+    return li;
+  }));
+}
+
+function node(tag, className, text) {
+  const n = document.createElement(tag);
+  if (className) n.className = className;
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+// UC06: ตัวเลือกจาก snapshot ใต้ชื่อเมนู เช่น "เส้นเล็ก · น้ำ" (บิลเดิมไม่มีตัวเลือก = ไม่แสดงอะไรเพิ่ม)
+function optionNodes(it, className) {
+  const label = itemOptionsLabel(it);
+  return label ? [node("span", className, label)] : [];
 }
 
 function setAuthMessage(text, kind) {
@@ -206,12 +262,18 @@ function renderHistoryList(orders) {
     <li>
       <button type="button" class="order-card" data-order-id="${esc(o.id)}" aria-label="ดูรายละเอียดคำสั่งซื้อเมื่อ ${esc(formatBangkok(o.created_at))}">
         <span class="order-head"><span class="order-date">${esc(formatBangkok(o.created_at))}</span><b class="order-total">${esc(formatBaht(o.total))}</b></span>
-        <span class="order-lines">${o.order_items.map((it) => `<span class="order-line">${itemLine(it)}</span>`).join("")}</span>
+        <span class="order-lines">${o.order_items.map((it) => `<span class="order-line" data-item-id="${esc(it.id)}">${itemLine(it)}</span>`).join("")}</span>
         <span class="order-more">ดูรายละเอียด ›</span>
       </button>
     </li>`).join("");
   list.querySelectorAll(".order-card").forEach((el) => {
     el.addEventListener("click", () => { location.hash = `#order/${el.dataset.orderId}`; });
+    const o = orders.find((x) => String(x.id) === el.dataset.orderId);
+    if (!o) return;
+    el.querySelectorAll(".order-line").forEach((line) => {
+      const it = o.order_items.find((x) => String(x.id) === line.dataset.itemId);
+      if (it) line.after(...optionNodes(it, "order-line-opts"));
+    });
   });
 }
 
@@ -226,7 +288,7 @@ function renderOrderDetail(o) {
     <p class="detail-meta">สถานะ: <b>${esc(STATUS_LABELS[o.status] || o.status)}</b></p>
     <ul class="detail-lines">
       ${o.order_items.map((it) => `
-      <li class="detail-line">
+      <li class="detail-line" data-item-id="${esc(it.id)}">
         <span class="detail-name">${esc(it.name_snapshot)}</span>
         <span class="detail-calc">${esc(formatBaht(it.unit_price_snapshot))} × <b>${esc(it.qty)}</b></span>
         <span class="detail-total">${esc(formatBaht(it.line_total))}</span>
@@ -234,6 +296,11 @@ function renderOrderDetail(o) {
     </ul>
     <p class="detail-grand"><span>ยอดรวมบิล</span><b>${esc(formatBaht(o.total))}</b></p>
     <button type="button" class="btn-secondary" id="detail-back">กลับไปรายการประวัติ</button>`;
+  box.querySelectorAll(".detail-line").forEach((li) => {
+    const it = o.order_items.find((x) => String(x.id) === li.dataset.itemId);
+    const name = li.querySelector(".detail-name");
+    if (it && name) name.append(...optionNodes(it, "detail-opts"));
+  });
   $("detail-back").addEventListener("click", () => { location.hash = "#history"; });
 }
 
@@ -675,6 +742,7 @@ async function onConfirmClick() {
       setOrderGuard(orderErrorMessage(error));
       const detail = String((error && (error.details || error.detail)) || "");
       if (detail === "UC03_ITEM_UNAVAILABLE" || detail === "UC03_ITEM_NOT_FOUND") await refreshMenuAndPrune();
+      // UC06 (201 Q16): DB ปฏิเสธตัวเลือก -> คงตะกร้าเดิมไว้ทั้งหมด แสดงข้อความไทย (ไม่มีบิลบางส่วน)
       return;
     }
     cart = createCart();                      // ล้างตะกร้าหลังบันทึกสำเร็จ (ยอดรวม 0.00)
