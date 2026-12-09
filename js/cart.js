@@ -56,3 +56,8 @@ export function formatBaht(n) {
   // BA-C1 (req v1.1): ทศนิยม 2 ตำแหน่งเสมอ + คอมมาคั่นหลักพัน เช่น 45.50 บาท, 1,250.00 บาท
   return Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " บาท";
 }
+
+// UC07: ลบทั้งบรรทัดด้วย key ที่เสถียร (menu_item_id + ชุด option_id เรียง) ไม่ใช้ลำดับใน DOM หรือข้อความที่แสดง
+export function removeLine(cart, key) {
+  return { lines: cart.lines.filter((l) => lineKey(l) !== String(key)) };
+}

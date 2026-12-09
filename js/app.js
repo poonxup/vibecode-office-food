@@ -1,6 +1,6 @@
 import { APP_NAME, APP_VERSION, APP_STORY, SUPABASE_URL, SUPABASE_KEY, AUTH_PROVIDERS } from "./config.js";
 import { resolveDisplayName, metadataNameOf, setText, HEADER_COLLAPSE_MQ, isCompactHeader } from "./header.js";
-import { createCart, addItem, lineTotal, totals, formatBaht, lineKey, optionsLabel } from "./cart.js";
+import { createCart, addItem, removeLine, lineTotal, totals, formatBaht, lineKey, optionsLabel } from "./cart.js";
 import { fetchOptionConfig, openOptionsDialog, openNoticeDialog, MSG_OPTIONS_LOAD_FAILED, MSG_OPTIONS_UNAVAILABLE } from "./menu-options.js";
 import { createMenuImage, createMenuPlaceholder } from "./menu-images.js";
 import {
@@ -186,8 +186,36 @@ function renderSummary() {
     const calc = node("span", "line-calc", `${formatBaht(l.price)} x `);
     calc.append(node("b", "line-qty", String(l.qty)));
     li.append(name, calc, node("span", "line-total", formatBaht(lineTotal(l))));
+    // UC07: ปุ่มลบทั้งบรรทัด — ระบุบรรทัดด้วย lineKey (menu_item_id + ชุดตัวเลือก) ชื่อปุ่มผ่าน setAttribute/textContent เท่านั้น
+    const del = node("button", "line-del", "ลบ");
+    del.type = "button";
+    del.dataset.key = lineKey(l);
+    const optsText = l.options && l.options.length ? ` ${optionsLabel(l.options)}` : "";
+    del.setAttribute("aria-label", `ลบ ${l.name}${optsText}`);
+    del.disabled = ordering;
+    del.addEventListener("click", () => onDeleteLine(del.dataset.key));
+    li.append(del);
     return li;
   }));
+}
+
+// UC07: ลบทันที ไม่มี dialog ยืนยัน; ใช้ไม่ได้ระหว่างกำลังส่งคำสั่งซื้อ (AC8)
+function onDeleteLine(key) {
+  if (ordering) return;
+  const idx = cart.lines.findIndex((l) => lineKey(l) === String(key));
+  if (idx < 0) return;
+  cart = removeLine(cart, key);
+  renderSummary();
+  if (cart.lines.length === 0) {
+    const h = $("sum-h");
+    h.setAttribute("tabindex", "-1");
+    h.focus();
+    return;
+  }
+  // focus ไปปุ่มลบของบรรทัดถัดไป (ถ้าลบบรรทัดสุดท้าย ใช้บรรทัดก่อนหน้าซึ่งกลายเป็นบรรทัดสุดท้าย)
+  const dels = $("sum-lines").querySelectorAll(".line-del");
+  const target = dels[Math.min(idx, dels.length - 1)];
+  if (target) target.focus();
 }
 
 function node(tag, className, text) {
@@ -735,6 +763,8 @@ async function onConfirmClick() {
   if (t.qty === 0) return;
   setOrderSuccess("");
   ordering = true;
+  // 204 (UC07): ส่ง payload จากสำเนาตะกร้า ณ เวลาที่กด; ปุ่มลบถูกปิดตลอดช่วงส่ง (renderSummary ใช้ ordering)
+  const cartSnapshot = { lines: cart.lines.map((l) => ({ ...l, options: l.options ? l.options.map((o) => ({ ...o })) : undefined })) };
   renderSummary();
   try {
     const session = await requireAuth();
@@ -745,7 +775,7 @@ async function onConfirmClick() {
       return;
     }
     setOrderGuard("");
-    const { orderId, error } = await placeOrder(supabase, cart);
+    const { orderId, error } = await placeOrder(supabase, cartSnapshot);
     if (error || !orderId) {
       console.error("บันทึกคำสั่งซื้อไม่สำเร็จ:", error && (error.code || ""), error && (error.message || ""));
       setOrderGuard(orderErrorMessage(error));
