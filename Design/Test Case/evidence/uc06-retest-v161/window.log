@@ -1,0 +1,5 @@
+prepared
+T0 2026-12-09T02:52:04.869Z
+UC06-123 Pass | anon options=1,2,3,4,5,6 (6) · dialogs=[{"id":"opt-dialog","cls":"opt-dialog opt-notice","text":"ก๋วยเตี๋ยวเรือ ขออภัย เมนูนี้ไม่พร้อมจำหน่ายชั่วคราว กรุณาเลือกเมนูอื่น ปิด","buttons":["ปิด"],"radios":0}] · exactMsg=true confirmEnabled=false · noodleLines=0 · after กะเพรา=ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท | 1 ชิ้น 55.00 บาท badge 1
+UC06-124 Pass | [1,7]: HTTP 400 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS · [1,8]: HTTP 400 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS · rowsSame=true · กะเพรา: สำเร็จ 2c2cb902-c7cd-467c-8b4c-e246655d386b
+done after 14.336

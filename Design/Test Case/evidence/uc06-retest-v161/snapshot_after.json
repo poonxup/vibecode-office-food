@@ -1,0 +1,379 @@
+{
+ "rls": {
+  "orders": true,
+  "profiles": true,
+  "app_admins": true,
+  "categories": true,
+  "menu_items": true,
+  "order_items": true,
+  "menu_options": true,
+  "menu_option_groups": true,
+  "order_item_options": true,
+  "menu_item_categories": true,
+  "menu_item_option_groups": true
+ },
+ "menu": "12/10/1781.25",
+ "links": [
+  {
+   "created_at": "2026-12-09T01:13:42.979048+00:00",
+   "sort_order": 10,
+   "menu_item_id": 4,
+   "option_group_id": 1
+  },
+  {
+   "created_at": "2026-12-09T01:13:42.979048+00:00",
+   "sort_order": 20,
+   "menu_item_id": 4,
+   "option_group_id": 2
+  }
+ ],
+ "users": 4,
+ "at_ict": "2026-12-09 09:54:10.000",
+ "fk_all": [
+  "app_admins.app_admins_user_id_fkey -> auth.users del=c",
+  "menu_item_categories.menu_item_categories_category_id_fkey -> categories del=c",
+  "menu_item_categories.menu_item_categories_menu_item_id_fkey -> menu_items del=c",
+  "menu_item_option_groups.menu_item_option_groups_menu_item_id_fkey -> menu_items del=c",
+  "menu_item_option_groups.menu_item_option_groups_option_group_id_fkey -> menu_option_groups del=r",
+  "menu_options.menu_options_option_group_id_fkey -> menu_option_groups del=r",
+  "order_item_options.order_item_options_option_fk -> menu_options del=r",
+  "order_item_options.order_item_options_option_group_id_fkey -> menu_option_groups del=r",
+  "order_item_options.order_item_options_order_item_id_fkey -> order_items del=c",
+  "order_items.order_items_menu_item_id_fkey -> menu_items del=r",
+  "order_items.order_items_order_id_fkey -> orders del=c",
+  "orders.orders_user_id_fkey -> auth.users del=c",
+  "profiles.profiles_id_fkey -> auth.users del=c"
+ ],
+ "grants": [
+  "anon:menu_item_option_groups:SELECT",
+  "anon:menu_items:SELECT",
+  "anon:menu_option_groups:SELECT",
+  "anon:menu_options:SELECT",
+  "authenticated:menu_item_option_groups:SELECT",
+  "authenticated:menu_items:SELECT",
+  "authenticated:menu_option_groups:SELECT",
+  "authenticated:menu_options:SELECT",
+  "authenticated:order_item_options:SELECT",
+  "authenticated:order_items:SELECT",
+  "authenticated:orders:SELECT",
+  "authenticated:profiles:SELECT"
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "code": "noodle_type",
+   "name": "ชนิดเส้น",
+   "created_at": "2026-12-09T01:13:42.979048+00:00",
+   "sort_order": 10,
+   "is_required": true
+  },
+  {
+   "id": 2,
+   "code": "soup_style",
+   "name": "น้ำ/แห้ง",
+   "created_at": "2026-12-09T01:13:42.979048+00:00",
+   "sort_order": 20,
+   "is_required": true
+  }
+ ],
+ "orders": 6,
+ "options": [
+  {
+   "id": 1,
+   "code": "sen_lek",
+   "name": "เส้นเล็ก",
+   "is_active": true,
+   "created_at": "2026-12-09T01:13:42.979048+00:00",
+   "sort_order": 10,
+   "option_group_id": 1
+  },
+  {
+   "id": 2,
+   "code": "sen_yai",
+   "name": "เส้นใหญ่",
+   "is_active": true,
+   "created_at": "2026-12-09T01:13:42.979048+00:00",
+   "sort_order": 20,
+   "option_group_id": 1
+  },
+  {
+   "id": 3,
+   "code": "bami_klom",
+   "name": "บะหมี่กลม",
+   "is_active": true,
+   "created_at": "2026-12-09T01:13:42.979048+00:00",
+   "sort_order": 30,
+   "option_group_id": 1
+  },
+  {
+   "id": 4,
+   "code": "bami_baen",
+   "name": "บะหมี่แบน",
+   "is_active": true,
+   "created_at": "2026-12-09T01:13:42.979048+00:00",
+   "sort_order": 40,
+   "option_group_id": 1
+  },
+  {
+   "id": 5,
+   "code": "wun_sen",
+   "name": "วุ้นเส้น",
+   "is_active": true,
+   "created_at": "2026-12-09T01:13:42.979048+00:00",
+   "sort_order": 50,
+   "option_group_id": 1
+  },
+  {
+   "id": 6,
+   "code": "sen_mee",
+   "name": "เส้นหมี่",
+   "is_active": true,
+   "created_at": "2026-12-09T01:13:42.979048+00:00",
+   "sort_order": 60,
+   "option_group_id": 1
+  },
+  {
+   "id": 7,
+   "code": "nam",
+   "name": "น้ำ",
+   "is_active": true,
+   "created_at": "2026-12-09T01:13:42.979048+00:00",
+   "sort_order": 10,
+   "option_group_id": 2
+  },
+  {
+   "id": 8,
+   "code": "haeng",
+   "name": "แห้ง",
+   "is_active": true,
+   "created_at": "2026-12-09T01:13:42.979048+00:00",
+   "sort_order": 20,
+   "option_group_id": 2
+  }
+ ],
+ "menu_md5": "81d17b8be2eade2ada3bca09addd87a0",
+ "policies": [
+  {
+   "p": "menu_item_option_groups_select_all",
+   "t": "menu_item_option_groups",
+   "cmd": "SELECT",
+   "qual": "true",
+   "roles": "{anon,authenticated}",
+   "with_check": null
+  },
+  {
+   "p": "menu_items_read",
+   "t": "menu_items",
+   "cmd": "SELECT",
+   "qual": "(is_available = true)",
+   "roles": "{anon,authenticated}",
+   "with_check": null
+  },
+  {
+   "p": "menu_option_groups_select_all",
+   "t": "menu_option_groups",
+   "cmd": "SELECT",
+   "qual": "true",
+   "roles": "{anon,authenticated}",
+   "with_check": null
+  },
+  {
+   "p": "menu_options_select_active",
+   "t": "menu_options",
+   "cmd": "SELECT",
+   "qual": "(is_active = true)",
+   "roles": "{anon,authenticated}",
+   "with_check": null
+  },
+  {
+   "p": "order_item_options_select_own",
+   "t": "order_item_options",
+   "cmd": "SELECT",
+   "qual": "(EXISTS ( SELECT 1\n   FROM (order_items i\n     JOIN orders o ON ((o.id = i.order_id)))\n  WHERE ((i.id = order_item_options.order_item_id) AND (o.user_id = ( SELECT auth.uid() AS uid)))))",
+   "roles": "{authenticated}",
+   "with_check": null
+  },
+  {
+   "p": "order_items_select_own",
+   "t": "order_items",
+   "cmd": "SELECT",
+   "qual": "(EXISTS ( SELECT 1\n   FROM orders o\n  WHERE ((o.id = order_items.order_id) AND (o.user_id = ( SELECT auth.uid() AS uid)))))",
+   "roles": "{authenticated}",
+   "with_check": null
+  },
+  {
+   "p": "orders_select_own",
+   "t": "orders",
+   "cmd": "SELECT",
+   "qual": "(user_id = ( SELECT auth.uid() AS uid))",
+   "roles": "{authenticated}",
+   "with_check": null
+  },
+  {
+   "p": "profiles_select_own",
+   "t": "profiles",
+   "cmd": "SELECT",
+   "qual": "(( SELECT auth.uid() AS uid) = id)",
+   "roles": "{authenticated}",
+   "with_check": null
+  },
+  {
+   "p": "profiles_update_own",
+   "t": "profiles",
+   "cmd": "UPDATE",
+   "qual": "(( SELECT auth.uid() AS uid) = id)",
+   "roles": "{authenticated}",
+   "with_check": "(( SELECT auth.uid() AS uid) = id)"
+  }
+ ],
+ "profiles": 4,
+ "functions": [
+  {
+   "f": "admin_order_report",
+   "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+   "args": "p_from text, p_to text",
+   "config": [
+    "search_path=\"\""
+   ],
+   "secdef": true
+  },
+  {
+   "f": "handle_new_user",
+   "acl": "{postgres=X/postgres,service_role=X/postgres}",
+   "args": "",
+   "config": [
+    "search_path=\"\""
+   ],
+   "secdef": true
+  },
+  {
+   "f": "is_admin",
+   "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+   "args": "",
+   "config": [
+    "search_path=\"\""
+   ],
+   "secdef": true
+  },
+  {
+   "f": "place_order",
+   "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}",
+   "args": "items jsonb",
+   "config": [
+    "search_path=\"\""
+   ],
+   "secdef": true
+  },
+  {
+   "f": "set_updated_at",
+   "acl": "{=X/postgres,postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}",
+   "args": "",
+   "config": [
+    "search_path=\"\""
+   ],
+   "secdef": false
+  }
+ ],
+ "order_ids": [
+  "065b0006",
+  "13a5ed67",
+  "5a5f5881",
+  "ca1e0f4e",
+  "caa7445c",
+  "f10caf72"
+ ],
+ "app_admins": 2,
+ "master_md5": "c7a13594e2ca9724b64f69117881aaf6",
+ "oi_columns": [
+  "id:bigint:NO:",
+  "order_id:uuid:NO:",
+  "menu_item_id:integer:NO:",
+  "name_snapshot:text:NO:",
+  "unit_price_snapshot:numeric:NO:",
+  "qty:integer:NO:",
+  "line_total:numeric:NO:",
+  "option_set_key:text:NO:''::text"
+ ],
+ "oi_indexes": [
+  "order_items_menu_item_idx: CREATE INDEX order_items_menu_item_idx ON public.order_items USING btree (menu_item_id)",
+  "order_items_order_idx: CREATE INDEX order_items_order_idx ON public.order_items USING btree (order_id)",
+  "order_items_order_menu_optset_uniq: CREATE UNIQUE INDEX order_items_order_menu_optset_uniq ON public.order_items USING btree (order_id, menu_item_id, option_set_key)",
+  "order_items_pkey: CREATE UNIQUE INDEX order_items_pkey ON public.order_items USING btree (id)"
+ ],
+ "oio_columns": [
+  "id:bigint:NO:",
+  "order_item_id:bigint:NO:",
+  "option_group_id:integer:NO:",
+  "option_id:integer:NO:",
+  "group_name_snapshot:text:NO:",
+  "option_name_snapshot:text:NO:"
+ ],
+ "order_items": 12,
+ "baseline_keys": [
+  ""
+ ],
+ "public_tables": [
+  "app_admins",
+  "categories",
+  "menu_item_categories",
+  "menu_item_option_groups",
+  "menu_items",
+  "menu_option_groups",
+  "menu_options",
+  "order_item_options",
+  "order_items",
+  "orders",
+  "profiles"
+ ],
+ "app_admins_md5": "222d7ef049d10e35e57e11602c6e313f",
+ "master_columns": [
+  "menu_item_option_groups.menu_item_id:integer",
+  "menu_item_option_groups.option_group_id:integer",
+  "menu_item_option_groups.sort_order:integer",
+  "menu_item_option_groups.created_at:timestamp with time zone",
+  "menu_option_groups.id:integer",
+  "menu_option_groups.code:text",
+  "menu_option_groups.name:text",
+  "menu_option_groups.is_required:boolean",
+  "menu_option_groups.sort_order:integer",
+  "menu_option_groups.created_at:timestamp with time zone",
+  "menu_options.id:integer",
+  "menu_options.option_group_id:integer",
+  "menu_options.code:text",
+  "menu_options.name:text",
+  "menu_options.sort_order:integer",
+  "menu_options.is_active:boolean",
+  "menu_options.created_at:timestamp with time zone"
+ ],
+ "oi_constraints": [
+  "order_items_line_total_chk c CHECK ((line_total = (unit_price_snapshot * (qty)::numeric)))",
+  "order_items_menu_item_id_fkey f FOREIGN KEY (menu_item_id) REFERENCES menu_items(id) ON DELETE RESTRICT",
+  "order_items_option_set_key_chk c CHECK ((option_set_key ~ '^([0-9]+(,[0-9]+)*)?$'::text))",
+  "order_items_order_id_fkey f FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE",
+  "order_items_pkey p PRIMARY KEY (id)",
+  "order_items_qty_check c CHECK (((qty > 0) AND (qty <= 99)))",
+  "order_items_unit_price_snapshot_check c CHECK ((unit_price_snapshot > (0)::numeric))"
+ ],
+ "owner_users_md5": "e32811106a1b91db28957b55c5d3ff2d",
+ "baseline_items_n": 12,
+ "latest_order_ict": "2026-12-08 15:22:11",
+ "mock_profiles_md5": "1f09387ebcf2abd841c88acb255ce426",
+ "baseline_items_md5": {
+  "065b0006": "ea34f5a07151e4e996852775d1969268",
+  "13a5ed67": "cfeb86d9404d9468d7d7735fb4745548",
+  "5a5f5881": "eb5e64eae46b44bdcacd974f749168e1",
+  "ca1e0f4e": "8f4deee83b8f590e598adc5ce8d25319",
+  "caa7445c": "4e316dacbd64548b0c52236e7e773561",
+  "f10caf72": "125da63d3d45b149ed7fc8d81445ab44"
+ },
+ "order_item_options": 0,
+ "owner_profiles_md5": "bdc714cc29916d38f6f9d3836ac3fb83",
+ "baseline_orders_md5": {
+  "065b0006": "75075e8cfb0344d71259fd080d41ab62",
+  "13a5ed67": "8ece761bcbef5f4c621d38f26cc8b40d",
+  "5a5f5881": "9c6807db499a853cf2375a24cd7a5cac",
+  "ca1e0f4e": "f53152ee86db94cb0b4cb08377e0e481",
+  "caa7445c": "59985f50d554ddfcad7e56af14571f7b",
+  "f10caf72": "fd4e06239c6182ff94a256b3ec5567c2"
+ }
+}

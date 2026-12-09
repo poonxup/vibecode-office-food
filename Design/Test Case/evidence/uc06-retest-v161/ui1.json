@@ -1,0 +1,281 @@
+{
+ "results": [
+  {
+   "tc": "UC06-010",
+   "status": "Pass",
+   "expected": "ไม่ล็อกอิน: dialog เลือกได้ เพิ่ม \"เส้นเล็ก · น้ำ\" ได้ · ยืนยัน → ให้ล็อกอินก่อน ไม่มีบิล",
+   "actual": "ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท | 1 ชิ้น 50.00 บาท badge 1 · guard=\"กรุณาเข้าสู่ระบบก่อนยืนยันคำสั่งซื้อ\" · place_order requests=0",
+   "ev": "ui_010_anon_guard.png",
+   "at": "2026-12-09 09:28:24"
+  },
+  {
+   "tc": "UC06-029",
+   "status": "Pass",
+   "expected": "ไม่มีการ์ด id 11/12",
+   "actual": "card ids=1,2,3,4,5,6,7,8,9,10",
+   "ev": "",
+   "at": "2026-12-09 09:28:24"
+  },
+  {
+   "tc": "UC06-008",
+   "status": "Pass",
+   "expected": "กดก๋วยเตี๋ยวเรือ 1 ครั้ง → dialog เปิด, ตะกร้ายังว่าง 0 ชิ้น 0.00, 2 กลุ่ม \"ชนิดเส้น\",\"น้ำ/แห้ง\"",
+   "actual": "open=true groups=ชนิดเส้น (เลือก 1) | น้ำ/แห้ง (เลือก 1) cart= | 0 ชิ้น 0.00 บาท badge 0",
+   "ev": "ui_008_dialog_1280.png",
+   "at": "2026-12-09 09:28:31"
+  },
+  {
+   "tc": "UC06-009",
+   "status": "Pass",
+   "expected": "DOM = Master (REST) ทุกตัวตามลำดับ 6+2",
+   "actual": "DOM=[[\"เส้นเล็ก\",\"เส้นใหญ่\",\"บะหมี่กลม\",\"บะหมี่แบน\",\"วุ้นเส้น\",\"เส้นหมี่\"],[\"น้ำ\",\"แห้ง\"]] REST=[[\"เส้นเล็ก\",\"เส้นใหญ่\",\"บะหมี่กลม\",\"บะหมี่แบน\",\"วุ้นเส้น\",\"เส้นหมี่\"],[\"น้ำ\",\"แห้ง\"]]",
+   "ev": "ui_008_dialog_1280.png",
+   "at": "2026-12-09 09:28:31"
+  },
+  {
+   "tc": "UC06-014",
+   "status": "Pass",
+   "expected": "ไม่มีตัวเลือกถูกเลือกทั้ง 8 · ปุ่มยืนยันใช้ไม่ได้ กดแล้วไม่เพิ่ม",
+   "actual": "checked=false okDisabled=true afterClick cart= | 0 ชิ้น 0.00 บาท badge 0 open=true status=\"ยังเลือกไม่ครบ กรุณาเลือกให้ครบทุกข้อ\"",
+   "ev": "ui_008_dialog_1280.png",
+   "at": "2026-12-09 09:28:31"
+  },
+  {
+   "tc": "UC06-015",
+   "status": "Pass",
+   "expected": "เลือก N1 อย่างเดียว: ปุ่มยืนยันใช้ไม่ได้ · กด/Enter ตะกร้าว่าง dialog ยังเปิด",
+   "actual": "okDisabled=true open=true cart= | 0 ชิ้น 0.00 บาท badge 0 status=\"ยังเลือกไม่ครบ กรุณาเลือกให้ครบทุกข้อ\"",
+   "ev": "",
+   "at": "2026-12-09 09:28:32"
+  },
+  {
+   "tc": "UC06-016",
+   "status": "Pass",
+   "expected": "เลือก S2 อย่างเดียว: ปุ่มใช้ไม่ได้ · ตะกร้าว่าง dialog ยังเปิด",
+   "actual": "okDisabled=true open=true cart= | 0 ชิ้น 0.00 บาท badge 0",
+   "ev": "",
+   "at": "2026-12-09 09:28:33"
+  },
+  {
+   "tc": "UC06-018",
+   "status": "Pass",
+   "expected": "ทุกคลิกมีตัวที่เลือกในกลุ่มนั้น 1 ตัวพอดี อีกกลุ่มไม่ถูกกระทบ ปุ่มใช้ได้เมื่อครบ",
+   "actual": "1:[1][]okX 2:[2][]okX 3:[3][]okX 4:[4][]okX 5:[5][]okX 6:[6][]okX 1:[1][]okX 7:[1][7]ok✓ 8:[1][8]ok✓ 7:[1][7]ok✓",
+   "ev": "",
+   "at": "2026-12-09 09:28:35"
+  },
+  {
+   "tc": "UC06-017",
+   "status": "Pass",
+   "expected": "N1+S1 → ปุ่มใช้ได้ · กดแล้ว dialog ปิด เพิ่ม 1 บรรทัด \"เส้นเล็ก · น้ำ\" qty 1",
+   "actual": "okDisabled=false status=\"เลือกครบแล้ว กด \"เพิ่มลงตะกร้า\" ได้เลย\" open=false cart=ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท | 1 ชิ้น 50.00 บาท badge 1",
+   "ev": "",
+   "at": "2026-12-09 09:28:39"
+  },
+  {
+   "tc": "UC06-019",
+   "status": "Pass",
+   "expected": "เปิดใหม่หลังเพิ่ม/หลังยกเลิก: ไม่มีค่าเลือกค้าง ปุ่มใช้ไม่ได้",
+   "actual": "after add: none=true dis=true; after cancel: none=true dis=true",
+   "ev": "",
+   "at": "2026-12-09 09:28:42"
+  },
+  {
+   "tc": "UC06-020",
+   "status": "Pass",
+   "expected": "N3+S2 ครบ แล้ว cancel → dialog ปิด ตะกร้าว่าง",
+   "actual": "open=false cart= | 0 ชิ้น 0.00 บาท badge 0",
+   "ev": "",
+   "at": "2026-12-09 09:28:47"
+  },
+  {
+   "tc": "UC06-021",
+   "status": "Pass",
+   "expected": "N3+S2 ครบ แล้ว esc → dialog ปิด ตะกร้าว่าง",
+   "actual": "open=false cart= | 0 ชิ้น 0.00 บาท badge 0",
+   "ev": "",
+   "at": "2026-12-09 09:28:50"
+  },
+  {
+   "tc": "UC06-022",
+   "status": "Pass",
+   "expected": "N3+S2 ครบ แล้ว outside → dialog ปิด ตะกร้าว่าง",
+   "actual": "open=false cart= | 0 ชิ้น 0.00 บาท badge 0",
+   "ev": "",
+   "at": "2026-12-09 09:28:55"
+  },
+  {
+   "tc": "UC06-023",
+   "status": "Pass",
+   "expected": "เลือกบางส่วน (N1) แล้วยกเลิก/Esc/คลิกนอก: ปิด ไม่เพิ่ม เปิดใหม่ไม่เหลือ N1",
+   "actual": "cancel: open=false empty=true reopenN1=false; esc: open=false empty=true reopenN1=false; outside: open=false empty=true reopenN1=false",
+   "ev": "",
+   "at": "2026-12-09 09:29:05"
+  },
+  {
+   "tc": "UC06-024",
+   "status": "Pass",
+   "expected": "ตะกร้าเดิม (กะเพรา×1 + เส้นเล็ก·น้ำ×1) ไม่เปลี่ยนทั้ง 3 วิธี: 2 บรรทัด qty 1 รวม 2 ชิ้น 105.00",
+   "actual": "cancel: ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท | 2 ชิ้น 105.00 บาท badge 2 || esc: ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท | 2 ชิ้น 105.00 บาท badge 2 || outside: ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท | 2 ชิ้น 105.00 บาท badge 2",
+   "ev": "",
+   "at": "2026-12-09 09:29:18"
+  },
+  {
+   "tc": "UC06-025",
+   "status": "Pass",
+   "expected": "ยืนยันแล้วเปิดใหม่+Esc: บรรทัดเดียว qty 1",
+   "actual": "ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · แห้ง] x1=50.00 บาท | 1 ชิ้น 50.00 บาท badge 1",
+   "ev": "",
+   "at": "2026-12-09 09:29:25"
+  },
+  {
+   "tc": "UC06-026",
+   "status": "Pass",
+   "expected": "เมนูอื่น 9 เมนู: กด 1 ครั้งเพิ่ม qty 1 ทันที ไม่มี dialog ราคา 55.00…1,250.00",
+   "actual": "id1:55.00 บาท dlg=0 id2:65.00 บาท dlg=0 id3:70.00 บาท dlg=0 id5:45.50 บาท dlg=0 id6:89.75 บาท dlg=0 id7:120.00 บาท dlg=0 id8:1.00 บาท dlg=0 id9:35.00 บาท dlg=0 id10:1,250.00 บาท dlg=0",
+   "ev": "",
+   "at": "2026-12-09 09:29:53"
+  },
+  {
+   "tc": "UC06-027",
+   "status": "Pass",
+   "expected": "กะเพรา ×3 → บรรทัดเดียว qty 3 165.00 ไม่มี dialog",
+   "actual": "ข้าวกะเพราหมูสับไข่ดาว x3=165.00 บาท | 3 ชิ้น 165.00 บาท badge 3 dlg=0",
+   "ev": "",
+   "at": "2026-12-09 09:29:57"
+  },
+  {
+   "tc": "UC06-028",
+   "status": "Pass",
+   "expected": "บรรทัดกะเพรา/น้ำเปล่าไม่มีข้อความตัวเลือก ไม่มี \" · \"/undefined/null",
+   "actual": "\"ข้าวกะเพราหมูสับไข่ดาว\\n55.00 บาท x 3\\n165.00 บาท\" ; \"น้ำเปล่า\\n1.00 บาท x 1\\n1.00 บาท\"",
+   "ev": "",
+   "at": "2026-12-09 09:29:58"
+  },
+  {
+   "tc": "UC06-030",
+   "status": "Pass",
+   "expected": "2 บรรทัด \"เส้นเล็ก · น้ำ\"/\"บะหมี่กลม · แห้ง\" qty 1 @50.00 · 2 ชิ้น 100.00 · badge 2",
+   "actual": "ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [บะหมี่กลม · แห้ง] x1=50.00 บาท | 2 ชิ้น 100.00 บาท badge 2",
+   "ev": "ui_030_two_lines.png",
+   "at": "2026-12-09 09:30:13"
+  },
+  {
+   "tc": "UC06-031",
+   "status": "Pass",
+   "expected": "\"เส้นเล็ก · น้ำ\" qty 2 (100.00), \"บะหมี่กลม · แห้ง\" qty 1 · 3 ชิ้น 150.00",
+   "actual": "ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x2=100.00 บาท; ก๋วยเตี๋ยวเรือ [บะหมี่กลม · แห้ง] x1=50.00 บาท | 3 ชิ้น 150.00 บาท badge 3",
+   "ev": "",
+   "at": "2026-12-09 09:30:19"
+  },
+  {
+   "tc": "UC06-032",
+   "status": "Pass",
+   "expected": "3 บรรทัดแยก qty 1 · 3 ชิ้น 150.00",
+   "actual": "ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นเล็ก · แห้ง] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · น้ำ] x1=50.00 บาท | 3 ชิ้น 150.00 บาท badge 3",
+   "ev": "",
+   "at": "2026-12-09 09:30:40"
+  },
+  {
+   "tc": "UC06-033",
+   "status": "Fail",
+   "expected": "(ดู TC)",
+   "actual": "ERROR page.waitForSelector: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('#opt-dialog[open]') to be visible\n",
+   "ev": "",
+   "at": "2026-12-09 09:33:35"
+  },
+  {
+   "tc": "UC06-034",
+   "status": "Pass",
+   "expected": "บรรทัด 100.00/150.00/50.00 @50.00 · 6 ชิ้น 300.00",
+   "actual": "ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x2=100.00 บาท; ก๋วยเตี๋ยวเรือ [วุ้นเส้น · แห้ง] x3=150.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นหมี่ · น้ำ] x1=50.00 บาท | 6 ชิ้น 300.00 บาท badge 6",
+   "ev": "",
+   "at": "2026-12-09 09:34:35"
+  },
+  {
+   "tc": "UC06-035",
+   "status": "Pass",
+   "expected": "รีเฟรช → ตะกร้าว่าง ไม่มีบิล",
+   "actual": "before=ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · แห้ง] x1=50.00 บาท; ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท | 3 ชิ้น 155.00 บาท badge 3 after= | 0 ชิ้น 0.00 บาท badge 0 newOrders=0",
+   "ev": "",
+   "at": "2026-12-09 09:34:54"
+  },
+  {
+   "tc": "UC06-036",
+   "status": "Pass",
+   "expected": "\"เส้นใหญ่ · น้ำ\" qty 2 (100.00) + กะเพรา qty 3 (165.00) · 5 ชิ้น 265.00",
+   "actual": "ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · น้ำ] x2=100.00 บาท; ข้าวกะเพราหมูสับไข่ดาว x3=165.00 บาท | 5 ชิ้น 265.00 บาท badge 5",
+   "ev": "",
+   "at": "2026-12-09 09:35:10"
+  },
+  {
+   "tc": "UC06-125",
+   "status": "Info",
+   "expected": "ไม่มีปุ่มลบ · ถ้ามีปุ่มลด: ลดจน 0 บรรทัดหาย · ทำไม่ได้ = Info + Backlog (BL-UC06-CARTLINE)",
+   "actual": "ปุ่มในบรรทัดตะกร้า=[] (ไม่มีปุ่มลบและไม่มีปุ่มลดจำนวน → ลดเป็น 0 ไม่ได้; ล้างได้ด้วยรีเฟรชเท่านั้น) · ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x2=100.00 บาท; ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท | 3 ชิ้น 155.00 บาท badge 3 → Info อ้าง BL-UC06-CARTLINE",
+   "ev": "ui_125_cart_no_buttons.png",
+   "at": "2026-12-09 09:35:25"
+  },
+  {
+   "tc": "UC06-037",
+   "status": "Pass",
+   "expected": "K01 สำเร็จ ตะกร้าล้าง · บิล A confirmed 150.00 · 2 แถวเมนู 4 (2×50=100 เส้นเล็ก/น้ำ) (1×50=50 บะหมี่กลม/แห้ง) snapshot ชื่อกลุ่ม+ตัวเลือกเป็นข้อความ",
+   "actual": "success=\"บันทึกคำสั่งซื้อสำเร็จ ขอบคุณที่สั่งซื้อ\" cart= | 0 ชิ้น 0.00 บาท badge 0 order=[{\"id\":\"a4d819f2-a49c-430c-86cf-674aa44020b4\",\"user_id\":\"a8d807b4-7b9b-4b44-ad93-dbd2dfc716fd\",\"status\":\"confirmed\",\"total\":150,\"created_at\":\"2026-12-09T02:35:47.302982+00:00\"}] items=[{\"id\":161,\"menu_item_id\":4,\"name_snapshot\":\"ก๋วยเตี๋ยวเรือ\",\"unit_price_snapshot\":50,\"qty\":2,\"line_total\":100,\"option_set_key\":\"1,7\",\"order_item_options\":[{\"option_id\":1,\"option_group_id\":1,\"group_name_snapshot\":\"ชนิดเส้น\",\"option_name_snapshot\":\"เส้นเล็ก\"},{\"option_id\":7,\"option_group_id\":2,\"group_name_snapshot\":\"น้ำ/แห้ง\",\"option_name_snapshot\":\"น้ำ\"}]},{\"id\":162,\"menu_item_id\":4,\"name_snapshot\":\"ก๋วยเตี๋ยวเรือ\",\"unit_price_snapshot\":50,\"qty\":1,\"line_total\":50,\"option_set_key\":\"3,8\",\"order_item_options\":[{\"option_id\":3,\"option_group_id\":1,\"group_name_snapshot\":\"ชนิดเส้น\",\"option_name_snapshot\":\"บะหมี่กลม\"},{\"option_id\":8,\"option_group_id\":2,\"group_name_snapshot\":\"น้ำ/แห้ง\",\"option_name_snapshot\":\"แห้ง\"}]}]",
+   "ev": "ui_037_K01_success.png",
+   "at": "2026-12-09 09:35:49"
+  },
+  {
+   "tc": "UC06-038",
+   "status": "Pass",
+   "expected": "K02 total 261.00 · id1 2/110 · id4 3/150 วุ้นเส้น+แห้ง · id8 1/1 · เมนู 1,8 ไม่มีตัวเลือก",
+   "actual": "order=[{\"id\":\"00a9f772-ee38-4d05-8ef3-0ce3c8829b53\",\"user_id\":\"a8d807b4-7b9b-4b44-ad93-dbd2dfc716fd\",\"status\":\"confirmed\",\"total\":261,\"created_at\":\"2026-12-09T02:36:11.022504+00:00\"}] items=[{\"id\":163,\"menu_item_id\":1,\"name_snapshot\":\"ข้าวกะเพราหมูสับไข่ดาว\",\"unit_price_snapshot\":55,\"qty\":2,\"line_total\":110,\"option_set_key\":\"\",\"order_item_options\":[]},{\"id\":164,\"menu_item_id\":4,\"name_snapshot\":\"ก๋วยเตี๋ยวเรือ\",\"unit_price_snapshot\":50,\"qty\":3,\"line_total\":150,\"option_set_key\":\"5,8\",\"order_item_options\":[{\"option_id\":5,\"option_group_id\":1,\"group_name_snapshot\":\"ชนิดเส้น\",\"option_name_snapshot\":\"วุ้นเส้น\"},{\"option_id\":8,\"option_group_id\":2,\"group_name_snapshot\":\"น้ำ/แห้ง\",\"option_name_snapshot\":\"แห้ง\"}]},{\"id\":165,\"menu_item_id\":8,\"name_snapshot\":\"น้ำเปล่า\",\"unit_price_snapshot\":1,\"qty\":1,\"line_total\":1,\"option_set_key\":\"\",\"order_item_options\":[]}]",
+   "ev": "",
+   "at": "2026-12-09 09:36:13"
+  },
+  {
+   "tc": "UC06-042",
+   "status": "Pass",
+   "expected": "คลิกยืนยัน ≥3 ครั้งใน 300ms → บิลเดียว แถวเดียว qty 1 ตะกร้าล้าง",
+   "actual": "newOrders=1 items=[[4,1,\"1,7\"]] cart= | 0 ชิ้น 0.00 บาท badge 0",
+   "ev": "",
+   "at": "2026-12-09 09:36:30"
+  },
+  {
+   "tc": "RG04-UC03-04",
+   "status": "Pass",
+   "expected": "UC03-04 ดับเบิลคลิกยืนยัน (เมนูไม่มีตัวเลือก) → 1 ออเดอร์",
+   "actual": "newOrders=1 [35]",
+   "ev": "",
+   "at": "2026-12-09 09:36:39"
+  },
+  {
+   "tc": "RG04-UC03-02ui",
+   "status": "Pass",
+   "expected": "ตะกร้าว่าง ปุ่มยืนยัน disabled",
+   "actual": "disabled=true",
+   "ev": "",
+   "at": "2026-12-09 09:36:42"
+  },
+  {
+   "tc": "K09-setup",
+   "status": "Pass",
+   "expected": "(เตรียม) K09 วุ้นเส้น·น้ำ ×1 ก่อนปิด 50.00",
+   "actual": "{\"n\":[{\"id\":\"976552f9-3ddf-418e-8fea-4ef0514aabe6\",\"user_id\":\"a8d807b4-7b9b-4b44-ad93-dbd2dfc716fd\",\"status\":\"confirmed\",\"total\":50,\"created_at\":\"2026-12-09T02:36:51.709614+00:00\"}],\"it\":[{\"id\":168,\"menu_item_id\":4,\"name_snapshot\":\"ก๋วยเตี๋ยวเรือ\",\"unit_price_snapshot\":50,\"qty\":1,\"line_total\":50,\"option_set_key\":\"5,7\",\"order_item_options\":[{\"option_id\":5,\"option_group_id\":1,\"group_name_snapshot\":\"ชนิดเส้น\",\"option_name_snapshot\":\"วุ้นเส้น\"},{\"option_id\":7,\"option_group_id\":2,\"group_name_snapshot\":\"น้ำ/แห้ง\",\"option_name_snapshot\":\"น้ำ\"}]}]}",
+   "ev": "",
+   "at": "2026-12-09 09:36:53"
+  },
+  {
+   "tc": "UC06-041",
+   "status": "Pass",
+   "expected": "บิลของ B 50.00 qty 1 เส้นใหญ่/น้ำ · ไม่มีผลกับ A",
+   "actual": "order=[{\"id\":\"a303af91-8114-4cf4-96ce-20cec1a93864\",\"user_id\":\"a75d00df-9adb-4313-aee9-4043e6aee29d\",\"status\":\"confirmed\",\"total\":50,\"created_at\":\"2026-12-09T02:37:07.81648+00:00\"}] items=[{\"id\":169,\"menu_item_id\":4,\"name_snapshot\":\"ก๋วยเตี๋ยวเรือ\",\"unit_price_snapshot\":50,\"qty\":1,\"line_total\":50,\"option_set_key\":\"2,7\",\"order_item_options\":[{\"option_id\":2,\"option_group_id\":1,\"group_name_snapshot\":\"ชนิดเส้น\",\"option_name_snapshot\":\"เส้นใหญ่\"},{\"option_id\":7,\"option_group_id\":2,\"group_name_snapshot\":\"น้ำ/แห้ง\",\"option_name_snapshot\":\"น้ำ\"}]}] A new=0",
+   "ev": "",
+   "at": "2026-12-09 09:37:10"
+  }
+ ],
+ "console": [
+  "โหลดตัวเลือกเมนูไม่สำเร็จ: Failed to fetch"
+ ],
+ "dialogs": [],
+ "extReq": []
+}

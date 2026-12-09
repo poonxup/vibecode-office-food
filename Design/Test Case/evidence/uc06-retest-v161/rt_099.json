@@ -1,0 +1,79 @@
+{
+ "results": [
+  {
+   "tc": "UC06-099 (1280/none)",
+   "status": "Pass",
+   "expected": "1280px (ยังไม่เลือก ปุ่มยืนยัน disabled): Tab ×20 + Shift+Tab ×20 focus อยู่ใน dialog ทุกครั้ง (OUT=0) · ตัวเลือก/ปุ่มโฟกัสได้",
+   "actual": "initialFocus=\"INPUT:1\" outside=0/40 stops=INPUT:7,opt-cancel,INPUT:1 dialogStillOpen=true seq=T:INPUT:7 T:opt-cancel T:INPUT:1 T:INPUT:7 T:opt-cancel T:INPUT:1 T:INPUT:7 T:opt-cancel T:INPUT:1 T:INPUT:7 T:opt-cancel T:INPUT:1 T:INPUT:7 T:opt-cancel T:INPUT:1 T:INPUT:7 T:opt-cancel T:INPUT:1 T:INPUT:7 T:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-cancel S:INPUT:7 S:INPUT:1",
+   "ev": "rt_099_1280_none.png",
+   "at": "2026-12-09 09:26:17"
+  },
+  {
+   "tc": "UC06-099 (1280/chosen)",
+   "status": "Pass",
+   "expected": "1280px (เลือก เส้นเล็ก+น้ำ ปุ่มยืนยัน enabled): Tab ×20 + Shift+Tab ×20 focus อยู่ใน dialog ทุกครั้ง (OUT=0) · ตัวเลือก/ปุ่มโฟกัสได้",
+   "actual": "initialFocus=\"INPUT:1\" outside=0/40 stops=opt-cancel,opt-ok,INPUT:1,INPUT:7 dialogStillOpen=true seq=T:opt-cancel T:opt-ok T:INPUT:1 T:INPUT:7 T:opt-cancel T:opt-ok T:INPUT:1 T:INPUT:7 T:opt-cancel T:opt-ok T:INPUT:1 T:INPUT:7 T:opt-cancel T:opt-ok T:INPUT:1 T:INPUT:7 T:opt-cancel T:opt-ok T:INPUT:1 T:INPUT:7 S:INPUT:1 S:opt-ok S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-ok S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-ok S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-ok S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-ok S:opt-cancel S:INPUT:7",
+   "ev": "rt_099_1280_chosen.png",
+   "at": "2026-12-09 09:26:25"
+  },
+  {
+   "tc": "UC06-099 (1280/wrap)",
+   "status": "Pass",
+   "expected": "1280px: Tab จากปุ่มสุดท้ายวนไปจุดแรกใน dialog (ตัวเลือก) · Shift+Tab จากจุดแรกวนไปปุ่มสุดท้าย (ยืนยัน)",
+   "actual": "Tab from opt-ok → INPUT:1(inside=true) · Shift+Tab back → opt-ok(inside=true)",
+   "ev": "",
+   "at": "2026-12-09 09:26:34"
+  },
+  {
+   "tc": "UC06-099 (1280/keys)",
+   "status": "Pass",
+   "expected": "1280px: ลูกศรเข้าถึงตัวเลือกครบ 6 + 2 · Space เลือกได้ · ปุ่มยืนยัน enabled เมื่อครบ",
+   "actual": "reached={\"0\":[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\"],\"1\":[\"7\",\"8\"]} okDisabled=false",
+   "ev": "",
+   "at": "2026-12-09 09:26:42"
+  },
+  {
+   "tc": "UC06-099 (360/none)",
+   "status": "Pass",
+   "expected": "360px (ยังไม่เลือก ปุ่มยืนยัน disabled): Tab ×20 + Shift+Tab ×20 focus อยู่ใน dialog ทุกครั้ง (OUT=0) · ตัวเลือก/ปุ่มโฟกัสได้",
+   "actual": "initialFocus=\"INPUT:1\" outside=0/40 stops=INPUT:7,opt-cancel,INPUT:1 dialogStillOpen=true seq=T:INPUT:7 T:opt-cancel T:INPUT:1 T:INPUT:7 T:opt-cancel T:INPUT:1 T:INPUT:7 T:opt-cancel T:INPUT:1 T:INPUT:7 T:opt-cancel T:INPUT:1 T:INPUT:7 T:opt-cancel T:INPUT:1 T:INPUT:7 T:opt-cancel T:INPUT:1 T:INPUT:7 T:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-cancel S:INPUT:7 S:INPUT:1",
+   "ev": "rt_099_360_none.png",
+   "at": "2026-12-09 09:26:51"
+  },
+  {
+   "tc": "UC06-099 (360/chosen)",
+   "status": "Pass",
+   "expected": "360px (เลือก เส้นเล็ก+น้ำ ปุ่มยืนยัน enabled): Tab ×20 + Shift+Tab ×20 focus อยู่ใน dialog ทุกครั้ง (OUT=0) · ตัวเลือก/ปุ่มโฟกัสได้",
+   "actual": "initialFocus=\"INPUT:1\" outside=0/40 stops=opt-cancel,opt-ok,INPUT:1,INPUT:7 dialogStillOpen=true seq=T:opt-cancel T:opt-ok T:INPUT:1 T:INPUT:7 T:opt-cancel T:opt-ok T:INPUT:1 T:INPUT:7 T:opt-cancel T:opt-ok T:INPUT:1 T:INPUT:7 T:opt-cancel T:opt-ok T:INPUT:1 T:INPUT:7 T:opt-cancel T:opt-ok T:INPUT:1 T:INPUT:7 S:INPUT:1 S:opt-ok S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-ok S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-ok S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-ok S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-ok S:opt-cancel S:INPUT:7",
+   "ev": "rt_099_360_chosen.png",
+   "at": "2026-12-09 09:26:59"
+  },
+  {
+   "tc": "UC06-099 (360/wrap)",
+   "status": "Pass",
+   "expected": "360px: Tab จากปุ่มสุดท้ายวนไปจุดแรกใน dialog (ตัวเลือก) · Shift+Tab จากจุดแรกวนไปปุ่มสุดท้าย (ยืนยัน)",
+   "actual": "Tab from opt-ok → INPUT:1(inside=true) · Shift+Tab back → opt-ok(inside=true)",
+   "ev": "",
+   "at": "2026-12-09 09:27:06"
+  },
+  {
+   "tc": "UC06-099 (360/keys)",
+   "status": "Pass",
+   "expected": "360px: ลูกศรเข้าถึงตัวเลือกครบ 6 + 2 · Space เลือกได้ · ปุ่มยืนยัน enabled เมื่อครบ",
+   "actual": "reached={\"0\":[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\"],\"1\":[\"7\",\"8\"]} okDisabled=false",
+   "ev": "",
+   "at": "2026-12-09 09:27:15"
+  },
+  {
+   "tc": "UC06-099 (notice dialog)",
+   "status": "Pass",
+   "expected": "(เสริม) dialog แจ้งข้อความ (ล้มตอนกด): Tab/Shift+Tab ไม่ออกนอก dialog",
+   "actual": "outside=0/12 seq=opt-cancel opt-cancel opt-cancel opt-cancel opt-cancel opt-cancel opt-cancel opt-cancel opt-cancel opt-cancel opt-cancel opt-cancel",
+   "ev": "",
+   "at": "2026-12-09 09:27:21"
+  }
+ ],
+ "console": [],
+ "dialogs": [],
+ "extReq": []
+}

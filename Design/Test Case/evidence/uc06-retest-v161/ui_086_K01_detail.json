@@ -1,0 +1,25 @@
+{
+ "lines": [
+  {
+   "name": "ก๋วยเตี๋ยวเรือ",
+   "nameFull": "ก๋วยเตี๋ยวเรือเส้นเล็ก · น้ำ",
+   "opts": "เส้นเล็ก · น้ำ",
+   "optsCEC": 0,
+   "calc": "50.00 บาท × 2",
+   "total": "100.00 บาท",
+   "text": "ก๋วยเตี๋ยวเรือ เส้นเล็ก · น้ำ 50.00 บาท × 2 100.00 บาท"
+  },
+  {
+   "name": "ก๋วยเตี๋ยวเรือ",
+   "nameFull": "ก๋วยเตี๋ยวเรือบะหมี่กลม · แห้ง",
+   "opts": "บะหมี่กลม · แห้ง",
+   "optsCEC": 0,
+   "calc": "50.00 บาท × 1",
+   "total": "50.00 บาท",
+   "text": "ก๋วยเตี๋ยวเรือ บะหมี่กลม · แห้ง 50.00 บาท × 1 50.00 บาท"
+  }
+ ],
+ "grand": "150.00 บาท",
+ "ox": false,
+ "html": "\n    <h3>รายละเอียดคำสั่งซื้อ</h3>\n    <p class=\"detail-meta\">วันเวลา: <b>09/12/2026 09:35:47 น.</b></p>\n    <p class=\"detail-meta\">สถานะ: <b>ยืนยันแล้ว</b></p>\n    <ul class=\"detail-lines\">\n      \n      <li class=\"detail-line\" data-item-id=\"161\">\n        <span class=\"detail-name\">ก๋วยเตี๋ยวเรือ<span class=\"detail-opts\">เส้นเล็ก · น้ำ</span></span>\n        <span class=\"detail-calc\">50.00 บาท × <b>2</b></span>\n        <span class=\"detail-total\">100.00 บาท</span>\n      </li>\n      <li class=\"detail-line\" data-item-id=\"162\">\n        <span class=\"detail-name\">ก๋วยเตี๋ยวเรือ<span class=\"detail-opts\">บะหมี่กลม · แห้ง</span></span>\n        <span class=\"detail-calc\">50.00 บาท × <b>1</b></span>\n        <span class=\"detail-total\">50.00 บาท</span>\n      </li>\n    </ul>\n    <p class=\"detail-grand\"><span>ยอดรวมบิล</span><b>150.00 บาท</b></p>\n    <button type=\"button\" class=\"btn-secondary\" id=\"detail-back\">กลับไปรายการประวัติ</button>"
+}

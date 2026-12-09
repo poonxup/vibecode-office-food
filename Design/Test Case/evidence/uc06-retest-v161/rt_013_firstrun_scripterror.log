@@ -1,0 +1,13 @@
+UC06-013-abort Pass | version=Office Food Ordering v1.6.1 (UC06) · routed=2 (/rest/v1/menu_item_option_groups?select=menu_item_id%2Csort_order%2Coption_group) · cards=10 [1,2,3,4,5,6,7,8,9,10] menu-state="กำลังโหลดเมนู..." · {"c0":"ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท | 1 ชิ้น 55.00 บาท badge 1","vis":["opt-dialog: ก๋วยเตี๋ยวเรือ โหลดตัวเลือกของเมนูไม่สำเร็จ ยังไม่ได้เพิ่มลงตะกร้า กรุณาลองใหม่อีกครั้ง ปิด"],"noodle":0,"
+UC06-013-500 Pass | version=Office Food Ordering v1.6.1 (UC06) · routed=2 (/rest/v1/menu_item_option_groups?select=menu_item_id%2Csort_order%2Coption_group) · cards=10 [1,2,3,4,5,6,7,8,9,10] menu-state="กำลังโหลดเมนู..." · {"c0":"ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท | 1 ชิ้น 55.00 บาท badge 1","vis":["opt-dialog: ก๋วยเตี๋ยวเรือ โหลดตัวเลือกของเมนูไม่สำเร็จ ยังไม่ได้เพิ่มลงตะกร้า กรุณาลองใหม่อีกครั้ง ปิด"],"noodle":0,"
+UC06-013-click-abort Pass | routed=1 visible=["opt-dialog: ก๋วยเตี๋ยวเรือ โหลดตัวเลือกของเมนูไม่สำเร็จ ยังไม่ได้เพิ่มลงตะกร้า กรุณาลองใหม่อีกครั้ง ปิด"] noodle=0 after กะเพรา=ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท | 1 ชิ้น 55.00 บาท badge 1
+UC06-013-click-abort Fail | ERROR page.waitForSelector: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('#opt-dialog:not([open])') to be visible
+
+UC06-013-click-500 Pass | routed=1 visible=["opt-dialog: ก๋วยเตี๋ยวเรือ โหลดตัวเลือกของเมนูไม่สำเร็จ ยังไม่ได้เพิ่มลงตะกร้า กรุณาลองใหม่อีกครั้ง ปิด"] noodle=0 after กะเพรา=ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท | 1 ชิ้น 55.00 บาท badge 1
+UC06-013-click-500 Fail | ERROR page.waitForSelector: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator('#opt-dialog:not([open])') to be visible
+
+UC06-013-reload Pass | dialogOpen=true groups=[6,2]

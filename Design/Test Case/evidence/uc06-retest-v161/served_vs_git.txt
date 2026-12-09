@@ -1,0 +1,12 @@
+index.html served==728365a:Y ==ca1427b:Y
+styles.css served==728365a:Y ==ca1427b:Y
+js/app.js served==728365a:Y ==ca1427b:N
+js/auth.js served==728365a:Y ==ca1427b:Y
+js/cart.js served==728365a:Y ==ca1427b:Y
+js/config.js served==728365a:Y ==ca1427b:N
+js/header.js served==728365a:Y ==ca1427b:Y
+js/menu-images.js served==728365a:Y ==ca1427b:Y
+js/menu-options.js served==728365a:Y ==ca1427b:N
+js/orders.js served==728365a:Y ==ca1427b:Y
+js/report-view.js served==728365a:Y ==ca1427b:Y
+js/report.js served==728365a:Y ==ca1427b:Y

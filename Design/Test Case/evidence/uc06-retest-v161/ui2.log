@@ -1,0 +1,21 @@
+UC06-079 (หลังคืนค่า) Pass | anon=8 A=8
+UC06-086 Pass | ก๋วยเตี๋ยวเรือ เส้นเล็ก · น้ำ 50.00 บาท × 2 100.00 บาท | ก๋วยเตี๋ยวเรือ บะหมี่กลม · แห้ง 50.00 บาท × 1 50.00 บาท · grand=150.00 บาท · card="09/12/2026 09:35:47 น. 150.00 บาท ก๋วยเตี๋ยวเรือ × 2 @ 50.00 บาท เส้นเล็ก · น้ำ ก๋วยเตี๋ยวเรือ × 1 @ 50.00 บาท บะหมี่กลม · แห้ง ดูรายละเอียด ›"
+UC06-087 Pass | ข้าวกะเพราหมูสับไข่ดาว 55.00 บาท × 2 110.00 บาท | ก๋วยเตี๋ยวเรือ วุ้นเส้น · แห้ง 50.00 บาท × 3 150.00 บาท | น้ำเปล่า 1.00 บาท × 1 1.00 บาท · grand=261.00 บาท
+UC06-088 Fail | ERROR page.waitForSelector: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator('#history-detail:not([hidden]) .detail-line') to be visible
+
+UC06-089 Pass | A msg="ไม่พบคำสั่งซื้อนี้ กลับไปรายการประวัติ" leak=false detailHidden=true · B: ก๋วยเตี๋ยวเรือ เส้นใหญ่ · น้ำ 50.00 บาท × 1 50.00 บาท
+UC06-108 Pass | 065b0006: ข้าวกะเพราหมูสับไข่ดาว|55.00 บาท × 2|110.00 บาท|null ; ส้มตำไทย|45.50 บาท × 1|45.50 บาท|null grand=155.50 บาท card="30/11/2026 14:56:15 น. 155.50 บาท ข้าวกะเพราหมูสับไข่ดาว × 2 @ 55.00 บาท ส้มตำไทย × 1 @ 45.50 บาท ดูรายละเอียด ›" · f10caf72: น้ำเปล่า|1.00 บาท × 1|1.00 บาท|null ; ชุดสุกี้รวมมิตร (Party Set)|1,250.00 บาท × 2|2,500.00 บาท|null grand=2,501.00 บาท card="30/11/2026 14:56:18 น.
+UC06-093 Pass | ox=false opts=[{"sw":202,"cw":202,"to":"clip","ws":"normal"},{"sw":210,"cw":210,"to":"clip","ws":"normal"}] lines=เส้นเล็ก · น้ำ|บะหมี่กลม · แห้ง
+UC06-095 Pass | dlg={"l":19,"r":341,"t":128,"b":612,"w":322,"h":484} pageOx=false opts hit=8/8 cut=0 ok={"inVp":true,"hit":true} cancel={"inVp":true,"hit":true} centerOff=0.0 · added=ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · แห้ง] x1=50.00 บาท | 1 ชิ้น 50.00 บาท badge 1
+UC06-096 Pass | dlg={"l":420,"r":860,"t":154,"b":646,"w":440,"h":492} pageOx=false opts hit=8/8 cut=0 ok={"inVp":true,"hit":true} cancel={"inVp":true,"hit":true} centerOff=0.0 · added=ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · แห้ง] x1=50.00 บาท | 1 ชิ้น 50.00 บาท badge 1
+UC06-097a Pass | dlg={"l":19,"r":341,"t":12,"b":488,"w":322,"h":476} pageOx=false opts hit=8/8 cut=0 ok={"inVp":true,"hit":true} cancel={"inVp":true,"hit":true} centerOff=0.0 · added=ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · แห้ง] x1=50.00 บาท | 1 ชิ้น 50.00 บาท badge 1
+UC06-097b Pass | dlg={"l":150,"r":590,"t":12,"b":348,"w":440,"h":336} pageOx=false opts hit=8/8 cut=0 ok={"inVp":true,"hit":true} cancel={"inVp":true,"hit":true} centerOff=0.0 · added=ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · แห้ง] x1=50.00 บาท | 1 ชิ้น 50.00 บาท badge 1
+UC06-098 Pass | mouse={"inside":true,"tag":"INPUT","id":"","val":"1","cls":""} enter={"inside":true,"tag":"INPUT","id":"","val":"1","cls":""}
+UC06-099 Pass | outside=0 stops=INPUT:7,opt-cancel,INPUT:1 (ปุ่มยืนยัน disabled จึงไม่รับ focus จนกว่าเลือกครบ; radio ใช้ลูกศรภายในกลุ่ม) seq=7>opt-cancel>1>7>opt-cancel>1>7>opt-cancel
+UC06-100 Pass | steps={"inside":true,"tag":"INPUT","id":"","val":"4","cls":""} / {"inside":true,"tag":"INPUT","id":"","val":"8","cls":""} / {"inside":true,"tag":"BUTTON","id":"opt-ok","val":"","cls":"btn-confirm opt-ok"} open=false cart=ก๋วยเตี๋ยวเรือ [บะหมี่แบน · แห้ง] x1=50.00 บาท | 1 ชิ้น 50.00 บาท badge 1
+UC06-101 Pass | option: open=false empty=true focusAfter={"id":"","cls":"menu-card","data":"4"} ; ok: open=false empty=true focusAfter={"id":"","cls":"menu-card","data":"4"} ; cancel: open=false empty=true focusAfter={"id":"","cls":"menu-card","data":"4"}
+UC06-103 Pass | {"names":[0,0,0,0,0,0,0,0],"legends":[{"first":3,"kids":["opt-req: (เลือก 1)"]},{"first":3,"kids":["opt-req: (เลือก 1)"]}],"bad":0,"pwn":"undefined","title":0,"lineOpts":[0]}
+UC06-105 Info | {"tag":"DIALOG","role":"(native dialog → implicit role=dialog)","ariaModal":"(showModal → modal)","isModal":true,"labelledby":"opt-title-3","label":"ก๋วยเตี๋ยวเรือ","describedby":"opt-hint-3","fieldsets":2,"legends":["ชนิดเส้น (เลือก 1)","น้ำ/แห้ง (เลือก 1)"],"status":"polite"}
+UC06-109 Pass | ไก่ทอดหาดใหญ่ (3 ชิ้น) & ข้าวเหนียว|89.75 บาท × 1|null ; ข้าวมันไก่ต้ม-ทอด ผสม พิเศษ เพิ่มเลือด เพิ่มตับ ไม่ใส่ผักชี (ชื่อยาวมากเพื่อทดสอบการตัดบรรทัด)|120.00 บาท × 1|null grand=209.75 บาท

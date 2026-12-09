@@ -1,0 +1,23 @@
+{
+ "results": [
+  {
+   "tc": "UC06-123",
+   "status": "Pass",
+   "expected": "DB จริง (น้ำ/แห้ง ปิดทั้ง 2): dialog แสดง \"ขออภัย เมนูนี้ไม่พร้อมจำหน่ายชั่วคราว กรุณาเลือกเมนูอื่น\" (ระดับเมนู 201 ยอมรับ) · ไม่มีปุ่มยืนยัน/ใช้ไม่ได้ · ไม่มีบรรทัดก๋วยเตี๋ยว · กะเพรายังเพิ่มได้",
+   "actual": "anon options=1,2,3,4,5,6 (6) · dialogs=[{\"id\":\"opt-dialog\",\"cls\":\"opt-dialog opt-notice\",\"text\":\"ก๋วยเตี๋ยวเรือ ขออภัย เมนูนี้ไม่พร้อมจำหน่ายชั่วคราว กรุณาเลือกเมนูอื่น ปิด\",\"buttons\":[\"ปิด\"],\"radios\":0}] · exactMsg=true confirmEnabled=false · noodleLines=0 · after กะเพรา=ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท | 1 ชิ้น 55.00 บาท badge 1",
+   "ev": "win_123_dialog_soup_unavailable.png,win_123.json,window_log.json",
+   "at": "2026-12-09 09:52:14"
+  },
+  {
+   "tc": "UC06-124",
+   "status": "Pass",
+   "expected": "DB จริง: [N1,S1] และ [N1,S2] ปฏิเสธ (R,G) · ไม่มีบิลใหม่ · กะเพราสั่งได้ผ่าน RPC",
+   "actual": "[1,7]: HTTP 400 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS · [1,8]: HTTP 400 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS · rowsSame=true · กะเพรา: สำเร็จ 2c2cb902-c7cd-467c-8b4c-e246655d386b",
+   "ev": "window_log.json",
+   "at": "2026-12-09 09:52:19"
+  }
+ ],
+ "console": [],
+ "dialogs": [],
+ "extReq": []
+}

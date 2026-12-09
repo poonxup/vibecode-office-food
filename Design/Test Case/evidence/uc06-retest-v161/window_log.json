@@ -1,0 +1,43 @@
+{
+ "window": "น้ำ/แห้ง (option ids 7, 8) deactivation window for UC06-123/124 (201 request 09:22 ICT); วุ้นเส้น not included",
+ "steps": [
+  {
+   "step": "1 pre-check Master md5 (read-only)",
+   "at_ict": "2026-12-09 09:51:48.643",
+   "note": "master_md5 c7a13594e2ca9724b64f69117881aaf6 = pre-snapshot 09:23:17.900 and Run 1; options 1–8 active"
+  },
+  {
+   "step": "2 deactivate น้ำ/แห้ง (ids 7, 8) — T0",
+   "at_ict": "2026-12-09 09:52:04.869",
+   "sql": "UPDATE public.menu_options SET is_active=false WHERE id IN (7,8) AND is_active=true",
+   "affected": 2
+  },
+  {
+   "step": "3 UC06-123 (dialog) + UC06-124 (RPC)",
+   "done_after_s": 14.3
+  },
+  {
+   "step": "4 restore ids 7, 8",
+   "at_ict": "2026-12-09 09:52:25.777",
+   "sql": "UPDATE public.menu_options SET is_active=true WHERE id IN (7,8) AND is_active=false",
+   "affected": 2
+  },
+  {
+   "step": "5 verify vs pre-snapshot",
+   "at_ict": "2026-12-09 09:52:33.103",
+   "master_md5": "c7a13594e2ca9724b64f69117881aaf6",
+   "match": true,
+   "options_active": "1–8 all true",
+   "other_users_orders_during_window": 0
+  }
+ ],
+ "durations": {
+  "น้ำแห้ง_off_s": 20.9,
+  "total_window_s": 20.9,
+  "limit_s": 600,
+  "abort_guard_s": 480
+ },
+ "aborted": false,
+ "blocked_tcs": [],
+ "dry_run": "none"
+}

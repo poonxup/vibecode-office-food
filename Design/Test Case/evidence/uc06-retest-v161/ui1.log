@@ -1,0 +1,37 @@
+UC06-010 Pass | ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท | 1 ชิ้น 50.00 บาท badge 1 · guard="กรุณาเข้าสู่ระบบก่อนยืนยันคำสั่งซื้อ" · place_order requests=0
+UC06-029 Pass | card ids=1,2,3,4,5,6,7,8,9,10
+UC06-008 Pass | open=true groups=ชนิดเส้น (เลือก 1) | น้ำ/แห้ง (เลือก 1) cart= | 0 ชิ้น 0.00 บาท badge 0
+UC06-009 Pass | DOM=[["เส้นเล็ก","เส้นใหญ่","บะหมี่กลม","บะหมี่แบน","วุ้นเส้น","เส้นหมี่"],["น้ำ","แห้ง"]] REST=[["เส้นเล็ก","เส้นใหญ่","บะหมี่กลม","บะหมี่แบน","วุ้นเส้น","เส้นหมี่"],["น้ำ","แห้ง"]]
+UC06-014 Pass | checked=false okDisabled=true afterClick cart= | 0 ชิ้น 0.00 บาท badge 0 open=true status="ยังเลือกไม่ครบ กรุณาเลือกให้ครบทุกข้อ"
+UC06-015 Pass | okDisabled=true open=true cart= | 0 ชิ้น 0.00 บาท badge 0 status="ยังเลือกไม่ครบ กรุณาเลือกให้ครบทุกข้อ"
+UC06-016 Pass | okDisabled=true open=true cart= | 0 ชิ้น 0.00 บาท badge 0
+UC06-018 Pass | 1:[1][]okX 2:[2][]okX 3:[3][]okX 4:[4][]okX 5:[5][]okX 6:[6][]okX 1:[1][]okX 7:[1][7]ok✓ 8:[1][8]ok✓ 7:[1][7]ok✓
+UC06-017 Pass | okDisabled=false status="เลือกครบแล้ว กด "เพิ่มลงตะกร้า" ได้เลย" open=false cart=ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท | 1 ชิ้น 50.00 บาท badge 1
+UC06-019 Pass | after add: none=true dis=true; after cancel: none=true dis=true
+UC06-020 Pass | open=false cart= | 0 ชิ้น 0.00 บาท badge 0
+UC06-021 Pass | open=false cart= | 0 ชิ้น 0.00 บาท badge 0
+UC06-022 Pass | open=false cart= | 0 ชิ้น 0.00 บาท badge 0
+UC06-023 Pass | cancel: open=false empty=true reopenN1=false; esc: open=false empty=true reopenN1=false; outside: open=false empty=true reopenN1=false
+UC06-024 Pass | cancel: ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท | 2 ชิ้น 105.00 บาท badge 2 || esc: ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท | 2 ชิ้น 105.00 บาท badge 2 || outside: ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท | 2 ชิ้น 105.00 บาท badge 2
+UC06-025 Pass | ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · แห้ง] x1=50.00 บาท | 1 ชิ้น 50.00 บาท badge 1
+UC06-026 Pass | id1:55.00 บาท dlg=0 id2:65.00 บาท dlg=0 id3:70.00 บาท dlg=0 id5:45.50 บาท dlg=0 id6:89.75 บาท dlg=0 id7:120.00 บาท dlg=0 id8:1.00 บาท dlg=0 id9:35.00 บาท dlg=0 id10:1,250.00 บาท dlg=0
+UC06-027 Pass | ข้าวกะเพราหมูสับไข่ดาว x3=165.00 บาท | 3 ชิ้น 165.00 บาท badge 3 dlg=0
+UC06-028 Pass | "ข้าวกะเพราหมูสับไข่ดาว\n55.00 บาท x 3\n165.00 บาท" ; "น้ำเปล่า\n1.00 บาท x 1\n1.00 บาท"
+UC06-030 Pass | ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [บะหมี่กลม · แห้ง] x1=50.00 บาท | 2 ชิ้น 100.00 บาท badge 2
+UC06-031 Pass | ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x2=100.00 บาท; ก๋วยเตี๋ยวเรือ [บะหมี่กลม · แห้ง] x1=50.00 บาท | 3 ชิ้น 150.00 บาท badge 3
+UC06-032 Pass | ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นเล็ก · แห้ง] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · น้ำ] x1=50.00 บาท | 3 ชิ้น 150.00 บาท badge 3
+UC06-033 Fail | ERROR page.waitForSelector: Timeout 8000ms exceeded.
+Call log:
+  - waiting for locator('#opt-dialog[open]') to be visible
+
+UC06-034 Pass | ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x2=100.00 บาท; ก๋วยเตี๋ยวเรือ [วุ้นเส้น · แห้ง] x3=150.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นหมี่ · น้ำ] x1=50.00 บาท | 6 ชิ้น 300.00 บาท badge 6
+UC06-035 Pass | before=ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · แห้ง] x1=50.00 บาท; ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท | 3 ชิ้น 155.00 บาท badge 3 after= | 0 ชิ้น 0.00 บาท badge 0 newOrders=0
+UC06-036 Pass | ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · น้ำ] x2=100.00 บาท; ข้าวกะเพราหมูสับไข่ดาว x3=165.00 บาท | 5 ชิ้น 265.00 บาท badge 5
+UC06-125 Info | ปุ่มในบรรทัดตะกร้า=[] (ไม่มีปุ่มลบและไม่มีปุ่มลดจำนวน → ลดเป็น 0 ไม่ได้; ล้างได้ด้วยรีเฟรชเท่านั้น) · ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x2=100.00 บาท; ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท | 3 ชิ้น 155.00 บาท badge 3 → Info อ้าง BL-UC06-CARTLINE
+UC06-037 Pass | success="บันทึกคำสั่งซื้อสำเร็จ ขอบคุณที่สั่งซื้อ" cart= | 0 ชิ้น 0.00 บาท badge 0 order=[{"id":"a4d819f2-a49c-430c-86cf-674aa44020b4","user_id":"a8d807b4-7b9b-4b44-ad93-dbd2dfc716fd","status":"confirmed","total":150,"created_at":"2026-12-09T02:35:47.302982+00:00"}] items=[{"id":161,"menu_item_id":4,"name_snapshot":"ก๋วยเตี๋ยวเรือ","unit_price_snapshot":50,"qty":2,"line_total":100,"option_set_key"
+UC06-038 Pass | order=[{"id":"00a9f772-ee38-4d05-8ef3-0ce3c8829b53","user_id":"a8d807b4-7b9b-4b44-ad93-dbd2dfc716fd","status":"confirmed","total":261,"created_at":"2026-12-09T02:36:11.022504+00:00"}] items=[{"id":163,"menu_item_id":1,"name_snapshot":"ข้าวกะเพราหมูสับไข่ดาว","unit_price_snapshot":55,"qty":2,"line_total":110,"option_set_key":"","order_item_options":[]},{"id":164,"menu_item_id":4,"name_snapshot":"ก๋
+UC06-042 Pass | newOrders=1 items=[[4,1,"1,7"]] cart= | 0 ชิ้น 0.00 บาท badge 0
+RG04-UC03-04 Pass | newOrders=1 [35]
+RG04-UC03-02ui Pass | disabled=true
+K09-setup Pass | {"n":[{"id":"976552f9-3ddf-418e-8fea-4ef0514aabe6","user_id":"a8d807b4-7b9b-4b44-ad93-dbd2dfc716fd","status":"confirmed","total":50,"created_at":"2026-12-09T02:36:51.709614+00:00"}],"it":[{"id":168,"menu_item_id":4,"name_snapshot":"ก๋วยเตี๋ยวเรือ","unit_price_snapshot":50,"qty":1,"line_total":50,"option_set_key":"5,7","order_item_options":[{"option_id":5,"option_group_id":1,"group_name_snapshot":"
+UC06-041 Pass | order=[{"id":"a303af91-8114-4cf4-96ce-20cec1a93864","user_id":"a75d00df-9adb-4313-aee9-4043e6aee29d","status":"confirmed","total":50,"created_at":"2026-12-09T02:37:07.81648+00:00"}] items=[{"id":169,"menu_item_id":4,"name_snapshot":"ก๋วยเตี๋ยวเรือ","unit_price_snapshot":50,"qty":1,"line_total":50,"option_set_key":"2,7","order_item_options":[{"option_id":2,"option_group_id":1,"group_name_snapshot":

@@ -1,0 +1,64 @@
+{
+ "to": "2026-11-30",
+ "from": "2026-11-30",
+ "by_menu": [
+  {
+   "name": "ข้าวกะเพราหมูสับไข่ดาว",
+   "total_qty": 2,
+   "menu_item_id": 1,
+   "total_amount": 110
+  },
+  {
+   "name": "ชุดสุกี้รวมมิตร (Party Set)",
+   "total_qty": 2,
+   "menu_item_id": 10,
+   "total_amount": 2500
+  },
+  {
+   "name": "ส้มตำไทย",
+   "total_qty": 1,
+   "menu_item_id": 5,
+   "total_amount": 45.5
+  },
+  {
+   "name": "ไก่ทอดหาดใหญ่ (3 ชิ้น) & ข้าวเหนียว",
+   "total_qty": 1,
+   "menu_item_id": 6,
+   "total_amount": 89.75
+  },
+  {
+   "name": "ข้าวมันไก่ต้ม-ทอด ผสม พิเศษ เพิ่มเลือด เพิ่มตับ ไม่ใส่ผักชี (ชื่อยาวมากเพื่อทดสอบการตัดบรรทัด)",
+   "total_qty": 1,
+   "menu_item_id": 7,
+   "total_amount": 120
+  },
+  {
+   "name": "น้ำเปล่า",
+   "total_qty": 1,
+   "menu_item_id": 8,
+   "total_amount": 1
+  }
+ ],
+ "summary": {
+  "bill_count": 3,
+  "total_amount": 2866.25,
+  "customer_count": 2
+ },
+ "timezone": "Asia/Bangkok",
+ "by_customer": [
+  {
+   "email": "uc02.user.a@example.com",
+   "user_id": "a8d807b4-7b9b-4b44-ad93-dbd2dfc716fd",
+   "full_name": "Mock User A",
+   "bill_count": 2,
+   "total_amount": 2656.5
+  },
+  {
+   "email": "uc02.user.b@example.com",
+   "user_id": "a75d00df-9adb-4313-aee9-4043e6aee29d",
+   "full_name": "Mock User B",
+   "bill_count": 1,
+   "total_amount": 209.75
+  }
+ ]
+}

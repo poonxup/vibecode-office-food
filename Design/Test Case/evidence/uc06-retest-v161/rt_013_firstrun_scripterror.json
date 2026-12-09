@@ -1,0 +1,63 @@
+{
+ "results": [
+  {
+   "tc": "UC06-013-abort",
+   "status": "Pass",
+   "expected": "โหลดตัวเลือก Master ไม่ได้ตั้งแต่เปิดหน้า (abort): เมนูแสดงครบ 10 การ์ด · กะเพรา/เมนูอื่นเพิ่มได้ · กดก๋วยเตี๋ยวเรือ → ไม่มีบรรทัดก๋วยเตี๋ยว + ข้อความไทยไม่ดิบ",
+   "actual": "version=Office Food Ordering v1.6.1 (UC06) · routed=2 (/rest/v1/menu_item_option_groups?select=menu_item_id%2Csort_order%2Coption_group) · cards=10 [1,2,3,4,5,6,7,8,9,10] menu-state=\"กำลังโหลดเมนู...\" · {\"c0\":\"ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท | 1 ชิ้น 55.00 บาท badge 1\",\"vis\":[\"opt-dialog: ก๋วยเตี๋ยวเรือ โหลดตัวเลือกของเมนูไม่สำเร็จ ยังไม่ได้เพิ่มลงตะกร้า กรุณาลองใหม่อีกครั้ง ปิด\"],\"noodle\":0,\"c2\":\"ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท; ข้าวผัดกุ้ง x1=65.00 บาท | 2 ชิ้น 120.00 บาท badge 2\",\"k2\":true} · console=[\"Failed to load resource: net::ERR_FAILED\",\"โหลดตัวเลือกเมนูล่วงหน้าไม่สำเร็จ: Failed to fetch\",\"Failed to load resource: net::ERR_FAILED\",\"โหลดตัวเลือกเมนูไม่สำเร็จ: Failed to fetch\"]",
+   "ev": "rt_013_abort_page.png,rt_013_abort_tap.png",
+   "at": "2026-12-09 09:25:01"
+  },
+  {
+   "tc": "UC06-013-500",
+   "status": "Pass",
+   "expected": "โหลดตัวเลือก Master ไม่ได้ตั้งแต่เปิดหน้า (500): เมนูแสดงครบ 10 การ์ด · กะเพรา/เมนูอื่นเพิ่มได้ · กดก๋วยเตี๋ยวเรือ → ไม่มีบรรทัดก๋วยเตี๋ยว + ข้อความไทยไม่ดิบ",
+   "actual": "version=Office Food Ordering v1.6.1 (UC06) · routed=2 (/rest/v1/menu_item_option_groups?select=menu_item_id%2Csort_order%2Coption_group) · cards=10 [1,2,3,4,5,6,7,8,9,10] menu-state=\"กำลังโหลดเมนู...\" · {\"c0\":\"ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท | 1 ชิ้น 55.00 บาท badge 1\",\"vis\":[\"opt-dialog: ก๋วยเตี๋ยวเรือ โหลดตัวเลือกของเมนูไม่สำเร็จ ยังไม่ได้เพิ่มลงตะกร้า กรุณาลองใหม่อีกครั้ง ปิด\"],\"noodle\":0,\"c2\":\"ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท; ข้าวผัดกุ้ง x1=65.00 บาท | 2 ชิ้น 120.00 บาท badge 2\",\"k2\":true} · console=[\"Failed to load resource: the server responded with a status of 500 (Internal Server Error)\",\"โหลดตัวเลือกเมนูล่วงหน้าไม่สำเร็จ: HTTP 500\",\"Failed to load resource: the server responded with a status of 500 (Internal Server Error)\",\"โหลดตัวเลือกเมนูไม่สำเร็จ: HTTP 500\"]",
+   "ev": "rt_013_500_page.png,rt_013_500_tap.png",
+   "at": "2026-12-09 09:25:11"
+  },
+  {
+   "tc": "UC06-013-click-abort",
+   "status": "Pass",
+   "expected": "โหลดหน้าปกติแล้วตัวเลือกล้มตอนกด (abort): ไม่เพิ่มก๋วยเตี๋ยว · ข้อความไทยไม่ดิบ · กะเพรายังเพิ่มได้",
+   "actual": "routed=1 visible=[\"opt-dialog: ก๋วยเตี๋ยวเรือ โหลดตัวเลือกของเมนูไม่สำเร็จ ยังไม่ได้เพิ่มลงตะกร้า กรุณาลองใหม่อีกครั้ง ปิด\"] noodle=0 after กะเพรา=ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท | 1 ชิ้น 55.00 บาท badge 1",
+   "ev": "rt_013_click_abort.png",
+   "at": "2026-12-09 09:25:20"
+  },
+  {
+   "tc": "UC06-013-click-abort",
+   "status": "Fail",
+   "expected": "(ดู TC)",
+   "actual": "ERROR page.waitForSelector: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('#opt-dialog:not([open])') to be visible\n",
+   "ev": "",
+   "at": "2026-12-09 09:25:27"
+  },
+  {
+   "tc": "UC06-013-click-500",
+   "status": "Pass",
+   "expected": "โหลดหน้าปกติแล้วตัวเลือกล้มตอนกด (500): ไม่เพิ่มก๋วยเตี๋ยว · ข้อความไทยไม่ดิบ · กะเพรายังเพิ่มได้",
+   "actual": "routed=1 visible=[\"opt-dialog: ก๋วยเตี๋ยวเรือ โหลดตัวเลือกของเมนูไม่สำเร็จ ยังไม่ได้เพิ่มลงตะกร้า กรุณาลองใหม่อีกครั้ง ปิด\"] noodle=0 after กะเพรา=ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท | 1 ชิ้น 55.00 บาท badge 1",
+   "ev": "rt_013_click_500.png",
+   "at": "2026-12-09 09:25:37"
+  },
+  {
+   "tc": "UC06-013-click-500",
+   "status": "Fail",
+   "expected": "(ดู TC)",
+   "actual": "ERROR page.waitForSelector: Timeout 5000ms exceeded.\nCall log:\n  - waiting for locator('#opt-dialog:not([open])') to be visible\n",
+   "ev": "",
+   "at": "2026-12-09 09:25:43"
+  },
+  {
+   "tc": "UC06-013-reload",
+   "status": "Pass",
+   "expected": "ล้มตอนเปิดหน้า → ปลด route → รีเฟรช: dialog แสดง 2 กลุ่ม (6 + 2 ตัวเลือก)",
+   "actual": "dialogOpen=true groups=[6,2]",
+   "ev": "",
+   "at": "2026-12-09 09:25:56"
+  }
+ ],
+ "console": [],
+ "dialogs": [],
+ "extReq": []
+}

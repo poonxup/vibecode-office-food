@@ -1,0 +1,293 @@
+{
+ "r": {
+  "status": 200,
+  "text": "\"b3c6ecd5-7f6a-4c11-b1d0-fe7ef42af5f9\"",
+  "json": "b3c6ecd5-7f6a-4c11-b1d0-fe7ef42af5f9"
+ },
+ "id": "b3c6ecd5-7f6a-4c11-b1d0-fe7ef42af5f9",
+ "it": [
+  {
+   "id": 170,
+   "menu_item_id": 4,
+   "name_snapshot": "ก๋วยเตี๋ยวเรือ",
+   "unit_price_snapshot": 50,
+   "qty": 1,
+   "line_total": 50,
+   "option_set_key": "1,7",
+   "order_item_options": [
+    {
+     "option_id": 1,
+     "option_group_id": 1,
+     "group_name_snapshot": "ชนิดเส้น",
+     "option_name_snapshot": "เส้นเล็ก"
+    },
+    {
+     "option_id": 7,
+     "option_group_id": 2,
+     "group_name_snapshot": "น้ำ/แห้ง",
+     "option_name_snapshot": "น้ำ"
+    }
+   ]
+  },
+  {
+   "id": 171,
+   "menu_item_id": 4,
+   "name_snapshot": "ก๋วยเตี๋ยวเรือ",
+   "unit_price_snapshot": 50,
+   "qty": 1,
+   "line_total": 50,
+   "option_set_key": "1,8",
+   "order_item_options": [
+    {
+     "option_id": 1,
+     "option_group_id": 1,
+     "group_name_snapshot": "ชนิดเส้น",
+     "option_name_snapshot": "เส้นเล็ก"
+    },
+    {
+     "option_id": 8,
+     "option_group_id": 2,
+     "group_name_snapshot": "น้ำ/แห้ง",
+     "option_name_snapshot": "แห้ง"
+    }
+   ]
+  },
+  {
+   "id": 172,
+   "menu_item_id": 4,
+   "name_snapshot": "ก๋วยเตี๋ยวเรือ",
+   "unit_price_snapshot": 50,
+   "qty": 1,
+   "line_total": 50,
+   "option_set_key": "2,7",
+   "order_item_options": [
+    {
+     "option_id": 2,
+     "option_group_id": 1,
+     "group_name_snapshot": "ชนิดเส้น",
+     "option_name_snapshot": "เส้นใหญ่"
+    },
+    {
+     "option_id": 7,
+     "option_group_id": 2,
+     "group_name_snapshot": "น้ำ/แห้ง",
+     "option_name_snapshot": "น้ำ"
+    }
+   ]
+  },
+  {
+   "id": 173,
+   "menu_item_id": 4,
+   "name_snapshot": "ก๋วยเตี๋ยวเรือ",
+   "unit_price_snapshot": 50,
+   "qty": 1,
+   "line_total": 50,
+   "option_set_key": "2,8",
+   "order_item_options": [
+    {
+     "option_id": 2,
+     "option_group_id": 1,
+     "group_name_snapshot": "ชนิดเส้น",
+     "option_name_snapshot": "เส้นใหญ่"
+    },
+    {
+     "option_id": 8,
+     "option_group_id": 2,
+     "group_name_snapshot": "น้ำ/แห้ง",
+     "option_name_snapshot": "แห้ง"
+    }
+   ]
+  },
+  {
+   "id": 174,
+   "menu_item_id": 4,
+   "name_snapshot": "ก๋วยเตี๋ยวเรือ",
+   "unit_price_snapshot": 50,
+   "qty": 1,
+   "line_total": 50,
+   "option_set_key": "3,7",
+   "order_item_options": [
+    {
+     "option_id": 3,
+     "option_group_id": 1,
+     "group_name_snapshot": "ชนิดเส้น",
+     "option_name_snapshot": "บะหมี่กลม"
+    },
+    {
+     "option_id": 7,
+     "option_group_id": 2,
+     "group_name_snapshot": "น้ำ/แห้ง",
+     "option_name_snapshot": "น้ำ"
+    }
+   ]
+  },
+  {
+   "id": 175,
+   "menu_item_id": 4,
+   "name_snapshot": "ก๋วยเตี๋ยวเรือ",
+   "unit_price_snapshot": 50,
+   "qty": 1,
+   "line_total": 50,
+   "option_set_key": "3,8",
+   "order_item_options": [
+    {
+     "option_id": 3,
+     "option_group_id": 1,
+     "group_name_snapshot": "ชนิดเส้น",
+     "option_name_snapshot": "บะหมี่กลม"
+    },
+    {
+     "option_id": 8,
+     "option_group_id": 2,
+     "group_name_snapshot": "น้ำ/แห้ง",
+     "option_name_snapshot": "แห้ง"
+    }
+   ]
+  },
+  {
+   "id": 176,
+   "menu_item_id": 4,
+   "name_snapshot": "ก๋วยเตี๋ยวเรือ",
+   "unit_price_snapshot": 50,
+   "qty": 1,
+   "line_total": 50,
+   "option_set_key": "4,7",
+   "order_item_options": [
+    {
+     "option_id": 4,
+     "option_group_id": 1,
+     "group_name_snapshot": "ชนิดเส้น",
+     "option_name_snapshot": "บะหมี่แบน"
+    },
+    {
+     "option_id": 7,
+     "option_group_id": 2,
+     "group_name_snapshot": "น้ำ/แห้ง",
+     "option_name_snapshot": "น้ำ"
+    }
+   ]
+  },
+  {
+   "id": 177,
+   "menu_item_id": 4,
+   "name_snapshot": "ก๋วยเตี๋ยวเรือ",
+   "unit_price_snapshot": 50,
+   "qty": 1,
+   "line_total": 50,
+   "option_set_key": "4,8",
+   "order_item_options": [
+    {
+     "option_id": 4,
+     "option_group_id": 1,
+     "group_name_snapshot": "ชนิดเส้น",
+     "option_name_snapshot": "บะหมี่แบน"
+    },
+    {
+     "option_id": 8,
+     "option_group_id": 2,
+     "group_name_snapshot": "น้ำ/แห้ง",
+     "option_name_snapshot": "แห้ง"
+    }
+   ]
+  },
+  {
+   "id": 178,
+   "menu_item_id": 4,
+   "name_snapshot": "ก๋วยเตี๋ยวเรือ",
+   "unit_price_snapshot": 50,
+   "qty": 1,
+   "line_total": 50,
+   "option_set_key": "5,7",
+   "order_item_options": [
+    {
+     "option_id": 5,
+     "option_group_id": 1,
+     "group_name_snapshot": "ชนิดเส้น",
+     "option_name_snapshot": "วุ้นเส้น"
+    },
+    {
+     "option_id": 7,
+     "option_group_id": 2,
+     "group_name_snapshot": "น้ำ/แห้ง",
+     "option_name_snapshot": "น้ำ"
+    }
+   ]
+  },
+  {
+   "id": 179,
+   "menu_item_id": 4,
+   "name_snapshot": "ก๋วยเตี๋ยวเรือ",
+   "unit_price_snapshot": 50,
+   "qty": 1,
+   "line_total": 50,
+   "option_set_key": "5,8",
+   "order_item_options": [
+    {
+     "option_id": 5,
+     "option_group_id": 1,
+     "group_name_snapshot": "ชนิดเส้น",
+     "option_name_snapshot": "วุ้นเส้น"
+    },
+    {
+     "option_id": 8,
+     "option_group_id": 2,
+     "group_name_snapshot": "น้ำ/แห้ง",
+     "option_name_snapshot": "แห้ง"
+    }
+   ]
+  },
+  {
+   "id": 180,
+   "menu_item_id": 4,
+   "name_snapshot": "ก๋วยเตี๋ยวเรือ",
+   "unit_price_snapshot": 50,
+   "qty": 1,
+   "line_total": 50,
+   "option_set_key": "6,7",
+   "order_item_options": [
+    {
+     "option_id": 6,
+     "option_group_id": 1,
+     "group_name_snapshot": "ชนิดเส้น",
+     "option_name_snapshot": "เส้นหมี่"
+    },
+    {
+     "option_id": 7,
+     "option_group_id": 2,
+     "group_name_snapshot": "น้ำ/แห้ง",
+     "option_name_snapshot": "น้ำ"
+    }
+   ]
+  },
+  {
+   "id": 181,
+   "menu_item_id": 4,
+   "name_snapshot": "ก๋วยเตี๋ยวเรือ",
+   "unit_price_snapshot": 50,
+   "qty": 1,
+   "line_total": 50,
+   "option_set_key": "6,8",
+   "order_item_options": [
+    {
+     "option_id": 6,
+     "option_group_id": 1,
+     "group_name_snapshot": "ชนิดเส้น",
+     "option_name_snapshot": "เส้นหมี่"
+    },
+    {
+     "option_id": 8,
+     "option_group_id": 2,
+     "group_name_snapshot": "น้ำ/แห้ง",
+     "option_name_snapshot": "แห้ง"
+    }
+   ]
+  }
+ ],
+ "o": {
+  "id": "b3c6ecd5-7f6a-4c11-b1d0-fe7ef42af5f9",
+  "user_id": "a8d807b4-7b9b-4b44-ad93-dbd2dfc716fd",
+  "created_at": "2026-12-09T02:38:42.971085+00:00",
+  "total": 600,
+  "status": "confirmed"
+ }
+}

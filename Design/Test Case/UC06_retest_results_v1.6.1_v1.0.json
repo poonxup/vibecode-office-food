@@ -1,0 +1,2276 @@
+{
+ "title": "UC06 Retest Results — v1.6.1 v1.0 (BUG-UC06-01 / BUG-UC06-02 + regression)",
+ "web": "https://vibecode-office-food.vercel.app — Office Food Ordering v1.6.1 (UC06) · commit 728365ab6d1d6a85e0733325b5758575dc7ad5ef · Vercel dpl_6L1gLDVThxhCwAVuRgt1XqyQgy6a (READY, production, สร้าง 2026-12-09 09:20:15 ICT) · CSP เดิม",
+ "db": "Supabase yhcjsgbffgabsmsybnle · ไม่มี migration ใหม่ (ล่าสุด uc06_option_set_key 20261209012324) · schema/policy/grant/function เหมือน UC06 Run 1",
+ "test_cases": "UC06_test_cases_v1.3.md + US-101_test_cases_v1.3.md + UC06_retest_plan_v1.6.1_v1.0.md + คำสั่ง 201 09:22 ICT (123/124 ด้วย DB จริง น้ำ/แห้ง)",
+ "mock_data": "Design/data/UC06_mock_metadata_v1.1.md",
+ "tested_at": "2026-12-09 09:22–09:54 ICT (UTC+7)",
+ "tester": "203 Independent Tester",
+ "evidence_dir": "evidence/uc06-retest-v161/",
+ "versions": [
+  [
+   "V-1",
+   "202 handoff 09:21 ICT",
+   "Pass",
+   "commit 728365a, deploy dpl_6L1gLDVThxhCwAVuRgt1XqyQgy6a; origin/main = 728365ab (git ls-remote 09:22)"
+  ],
+  [
+   "V-2",
+   "หน้าเว็บแสดงเวอร์ชัน",
+   "Pass",
+   "footer \"Office Food Ordering v1.6.1 (UC06)\" (us101.log VERSION, rt_013.log) · config.js APP_VERSION \"1.6.1\" APP_STORY \"UC06\""
+  ],
+  [
+   "V-3",
+   "Vercel get_deployment",
+   "Pass",
+   "READY · target=production · githubCommitSha 728365ab… · alias vibecode-office-food.vercel.app · createdAt 09:20:15, ready 09:20:22 ICT"
+  ],
+  [
+   "V-4",
+   "ไฟล์ที่ serve = git 728365a",
+   "Pass",
+   "12 ไฟล์ md5 ตรง (served_vs_git.txt) · เทียบ ca1427b ต่างเฉพาะ js/app.js, js/menu-options.js, js/config.js (+CHANGELOG ไม่ถูก serve) ตรงตามที่ 202 แจ้ง"
+  ],
+  [
+   "V-5",
+   "CSP header",
+   "Pass",
+   "เหมือน v1.6.0/v1.5.0 ทุกตัวอักษร (hdr.txt)"
+  ],
+  [
+   "V-6",
+   "DB / migrations",
+   "Pass",
+   "list_migrations 13 รายการ ล่าสุด 20261209012324 uc06_option_set_key (ไม่มีใหม่) · snapshot ก่อนรอบเทียบ Run 1: policies/grants/functions/FK/index/columns เหมือน"
+  ],
+  [
+   "V-7",
+   "Baseline ก่อนรอบ (หลัง 204 คืนค่า)",
+   "Pass",
+   "snapshot 09:23:17.900 เหมือน UC06 Run 1 หลัง cleanup ทุก key: users/profiles 4/4, orders/items 6/12 key '', order_item_options 0, app_admins 2, menu 12/10/1,781.25, master_md5 c7a13594…, 8 ตัวเลือก active, 2 ลิงก์ (snapshot_before.json)"
+  ]
+ ],
+ "notes": [
+  "ค่าคาดหวังเขียนโดย 203 จาก TC v1.3 / US-101 v1.3 / SQL อ่านอย่างเดียวของ 203 เอง — ผลการอ่านโค้ด/สรุปของ 202 ใช้เป็นข้อมูลเท่านั้น ไม่ใช้เป็นหลักฐาน",
+  "บิลทดสอบสร้างผ่าน UI หรือ RPC place_order ในฐานะ A/B เท่านั้น · คำสั่งเขียน DB ของ 203: INSERT mock admin (09:29:19), UPDATE menu_options.is_active ids 7,8 (หน้าต่าง 09:52:04–09:52:25), DELETE ตาม id (09:54:00, 09:54:08) · ไม่มี DROP/TRUNCATE/ALTER · ไม่แตะข้อมูลเจ้าของ",
+  "UC06-123/124 ทดสอบด้วย DB จริง (น้ำ/แห้ง ids 7,8 ปิดตามคำสั่ง 201 09:22) · การจำลองฝั่ง client ของ 123 เป็นหลักฐานเสริม (ข้อย่อย 123/sim) · วุ้นเส้นไม่อยู่ในหน้าต่างนี้ (หลักฐานหน้าต่าง Run 1 ของ 012/061/075/091 ยังใช้)",
+  "ชุดที่รันซ้ำ: เป้าหมาย retest (013, 099, TC-18b) + 098/100/101 + 123/124 + core happy path + RG-01…07 + TC อื่นของ UI/REST ที่รันในรอบเดียวกัน (กลุ่ม 5) · ไม่ได้รันซ้ำ: 006, 007, 011, 012, 040, 061, 074, 075, 080, 083, 084, 091, 092, 102, 110, 121, 122 และข้อหน้าต่างวุ้นเส้น และข้ออ่านอย่างเดียวบางข้อ (ผล Run 1 v1.1 ยังใช้)",
+  "Info/N/A นับแยก ไม่รวมใน Pass/Fail · Blocked 0"
+ ],
+ "regression_sets": [
+  {
+   "id": "RG-01",
+   "scope": "US-101 run4 (UC06-115) รวม TC-18b",
+   "result": "21/21 Pass",
+   "tc": "UC06-115"
+  },
+  {
+   "id": "RG-02",
+   "scope": "UC02 login/logout/guard/IDOR (UC06-116)",
+   "result": "10/10 Pass",
+   "tc": "UC06-116"
+  },
+  {
+   "id": "RG-03",
+   "scope": "UC03 ประวัติ/รายละเอียด/IDOR (UC06-117)",
+   "result": "4/4 Pass",
+   "tc": "UC06-117"
+  },
+  {
+   "id": "RG-04",
+   "scope": "สัญญา place_order เดิม UC03-01..06,14..17",
+   "result": "11/11 Pass",
+   "tc": "UC06-117"
+  },
+  {
+   "id": "RG-05",
+   "scope": "UC04 header (UC06-118)",
+   "result": "2/2 Pass",
+   "tc": "UC06-118"
+  },
+  {
+   "id": "RG-06",
+   "scope": "UC05 รายงาน 21 ข้อ + UC06-111–114",
+   "result": "21/21 Pass (UC05-49/50 และ 111 ประเมินใหม่จากหลักฐาน — OBS-RT-03) + 111–114 Pass",
+   "tc": "UC06-111..114,119"
+  },
+  {
+   "id": "RG-07",
+   "scope": "DB contract / baseline (UC06-106,107,120,126,127)",
+   "result": "5/5 Pass",
+   "tc": "UC06-106,107,120,126,127"
+  }
+ ],
+ "window": {
+  "window": "น้ำ/แห้ง (option ids 7, 8) deactivation window for UC06-123/124 (201 request 09:22 ICT); วุ้นเส้น not included",
+  "steps": [
+   {
+    "step": "1 pre-check Master md5 (read-only)",
+    "at_ict": "2026-12-09 09:51:48.643",
+    "note": "master_md5 c7a13594e2ca9724b64f69117881aaf6 = pre-snapshot 09:23:17.900 and Run 1; options 1–8 active"
+   },
+   {
+    "step": "2 deactivate น้ำ/แห้ง (ids 7, 8) — T0",
+    "at_ict": "2026-12-09 09:52:04.869",
+    "sql": "UPDATE public.menu_options SET is_active=false WHERE id IN (7,8) AND is_active=true",
+    "affected": 2
+   },
+   {
+    "step": "3 UC06-123 (dialog) + UC06-124 (RPC)",
+    "done_after_s": 14.3
+   },
+   {
+    "step": "4 restore ids 7, 8",
+    "at_ict": "2026-12-09 09:52:25.777",
+    "sql": "UPDATE public.menu_options SET is_active=true WHERE id IN (7,8) AND is_active=false",
+    "affected": 2
+   },
+   {
+    "step": "5 verify vs pre-snapshot",
+    "at_ict": "2026-12-09 09:52:33.103",
+    "master_md5": "c7a13594e2ca9724b64f69117881aaf6",
+    "match": true,
+    "options_active": "1–8 all true",
+    "other_users_orders_during_window": 0
+   }
+  ],
+  "durations": {
+   "น้ำแห้ง_off_s": 20.9,
+   "total_window_s": 20.9,
+   "limit_s": 600,
+   "abort_guard_s": 480
+  },
+  "aborted": false,
+  "blocked_tcs": [],
+  "dry_run": "none"
+ },
+ "baseline": [
+  [
+   "เวลา snapshot",
+   "2026-12-09 09:23:17.900",
+   "2026-12-09 09:54:10.000"
+  ],
+  [
+   "users",
+   "4",
+   "4 ✓"
+  ],
+  [
+   "profiles",
+   "4",
+   "4 ✓"
+  ],
+  [
+   "orders",
+   "6",
+   "6 ✓"
+  ],
+  [
+   "order_items",
+   "12",
+   "12 ✓"
+  ],
+  [
+   "order_item_options",
+   "0",
+   "0 ✓"
+  ],
+  [
+   "app_admins",
+   "2",
+   "2 ✓"
+  ],
+  [
+   "menu",
+   "\"12/10/1781.25\"",
+   "\"12/10/1781.25\" ✓"
+  ],
+  [
+   "master_md5",
+   "\"c7a13594e2ca9724b64f69117881aaf6\"",
+   "\"c7a13594e2ca9724b64f69117881aaf6\" ✓"
+  ],
+  [
+   "menu_md5",
+   "\"81d17b8be2eade2ada3bca09addd87a0\"",
+   "\"81d17b8be2eade2ada3bca09addd87a0\" ✓"
+  ],
+  [
+   "app_admins_md5",
+   "\"222d7ef049d10e35e57e11602c6e313f\"",
+   "\"222d7ef049d10e35e57e11602c6e313f\" ✓"
+  ],
+  [
+   "owner_users_md5",
+   "\"e32811106a1b91db28957b55c5d3ff2d\"",
+   "\"e32811106a1b91db28957b55c5d3ff2d\" ✓"
+  ],
+  [
+   "owner_profiles_md5",
+   "\"bdc714cc29916d38f6f9d3836ac3fb83\"",
+   "\"bdc714cc29916d38f6f9d3836ac3fb83\" ✓"
+  ],
+  [
+   "baseline_items_n",
+   "12",
+   "12 ✓"
+  ],
+  [
+   "baseline_keys",
+   "[\"\"]",
+   "[\"\"] ✓"
+  ],
+  [
+   "บิล 065b0006 orders/items md5",
+   "75075e8cfb0344d71259fd080d41ab62 / ea34f5a07151e4e996852775d1969268",
+   "75075e8cfb0344d71259fd080d41ab62 / ea34f5a07151e4e996852775d1969268 ✓"
+  ],
+  [
+   "บิล 13a5ed67 orders/items md5",
+   "8ece761bcbef5f4c621d38f26cc8b40d / cfeb86d9404d9468d7d7735fb4745548",
+   "8ece761bcbef5f4c621d38f26cc8b40d / cfeb86d9404d9468d7d7735fb4745548 ✓"
+  ],
+  [
+   "บิล 5a5f5881 orders/items md5",
+   "9c6807db499a853cf2375a24cd7a5cac / eb5e64eae46b44bdcacd974f749168e1",
+   "9c6807db499a853cf2375a24cd7a5cac / eb5e64eae46b44bdcacd974f749168e1 ✓"
+  ],
+  [
+   "บิล ca1e0f4e orders/items md5",
+   "f53152ee86db94cb0b4cb08377e0e481 / 8f4deee83b8f590e598adc5ce8d25319",
+   "f53152ee86db94cb0b4cb08377e0e481 / 8f4deee83b8f590e598adc5ce8d25319 ✓"
+  ],
+  [
+   "บิล caa7445c orders/items md5",
+   "59985f50d554ddfcad7e56af14571f7b / 4e316dacbd64548b0c52236e7e773561",
+   "59985f50d554ddfcad7e56af14571f7b / 4e316dacbd64548b0c52236e7e773561 ✓"
+  ],
+  [
+   "บิล f10caf72 orders/items md5",
+   "fd4e06239c6182ff94a256b3ec5567c2 / 125da63d3d45b149ed7fc8d81445ab44",
+   "fd4e06239c6182ff94a256b3ec5567c2 / 125da63d3d45b149ed7fc8d81445ab44 ✓"
+  ],
+  [
+   "policies (ทั้งก้อน)",
+   "—",
+   "เหมือนก่อนรอบ ✓"
+  ],
+  [
+   "grants (ทั้งก้อน)",
+   "—",
+   "เหมือนก่อนรอบ ✓"
+  ],
+  [
+   "functions (ทั้งก้อน)",
+   "—",
+   "เหมือนก่อนรอบ ✓"
+  ],
+  [
+   "rls (ทั้งก้อน)",
+   "—",
+   "เหมือนก่อนรอบ ✓"
+  ],
+  [
+   "fk_all (ทั้งก้อน)",
+   "—",
+   "เหมือนก่อนรอบ ✓"
+  ],
+  [
+   "oi_columns (ทั้งก้อน)",
+   "—",
+   "เหมือนก่อนรอบ ✓"
+  ],
+  [
+   "oi_indexes (ทั้งก้อน)",
+   "—",
+   "เหมือนก่อนรอบ ✓"
+  ],
+  [
+   "oi_constraints (ทั้งก้อน)",
+   "—",
+   "เหมือนก่อนรอบ ✓"
+  ],
+  [
+   "options (ทั้งก้อน)",
+   "—",
+   "เหมือนก่อนรอบ ✓"
+  ],
+  [
+   "links (ทั้งก้อน)",
+   "—",
+   "เหมือนก่อนรอบ ✓"
+  ],
+  [
+   "groups (ทั้งก้อน)",
+   "—",
+   "เหมือนก่อนรอบ ✓"
+  ],
+  [
+   "ก่อนรอบเทียบ UC06 Run 1 หลัง cleanup (09:10:08)",
+   "เหมือนทุก key ✓",
+   "—"
+  ]
+ ],
+ "bugs": [
+  {
+   "id": "BUG-UC06-01",
+   "severity": "Medium",
+   "status": "Closed — Fixed in v1.6.1 (retest รอบที่ 1 ผ่าน)",
+   "round": "retest round 1",
+   "tc": "UC06-013 (+ US-101 TC-18b)",
+   "result": "ตัวเลือก Master ล้ม (abort/500) ตั้งแต่เปิดหน้า: เมนู 10 การ์ดแสดงครบ กะเพราเพิ่มได้ · กดก๋วยเตี๋ยวเรือ → \"โหลดตัวเลือกของเมนูไม่สำเร็จ ยังไม่ได้เพิ่มลงตะกร้า กรุณาลองใหม่อีกครั้ง\" ไม่เพิ่มบรรทัด · ล้มตอนกด/ปลด route/รีเฟรช ทำงานถูกต้อง · TC-18b (โหลดเมนูล้ม) Pass",
+   "evidence": "rt_013.log, rt_013_*_page.png, rt_013_*_tap.png, us101.log"
+  },
+  {
+   "id": "BUG-UC06-02",
+   "severity": "Low",
+   "status": "Closed — Fixed in v1.6.1 (retest รอบที่ 1 ผ่าน)",
+   "round": "retest round 1",
+   "tc": "UC06-099",
+   "result": "Tab ×20 / Shift+Tab ×20 ที่ 1280 และ 360 ทั้งสถานะยังไม่เลือก/เลือกครบ: focus อยู่ใน dialog ทุก 40/40 จังหวะ, วนครบรอบ, ลูกศร/Space เข้าถึงตัวเลือกครบ, dialog ข้อความก็ไม่หลุด (radio กลุ่มละ 1 จุด, ปุ่ม disabled ถูกข้าม ตาม 202)",
+   "evidence": "rt_099.log, rt_099_*.png"
+  },
+  {
+   "id": "BUG-UC06-03",
+   "severity": "Low",
+   "status": "Closed — Not a bug (requirement clarified) — 201 09:16 ICT; UC06-106 = Pass ใน TC v1.3",
+   "round": "—",
+   "tc": "UC06-106",
+   "result": "option_set_key NOT NULL DEFAULT '' ยอมรับ · รอบนี้ 106 Pass ตาม v1.3",
+   "evidence": "snapshot_before.json"
+  }
+ ],
+ "observations": [
+  {
+   "id": "OBS-RT-01",
+   "severity": "Info",
+   "tc": "UC06-033",
+   "text": "ui1 รันแรกของ 033 ล้ม (dialog ไม่เปิดใน 8 วินาที) ขณะมีเบราว์เซอร์รันพร้อมกัน 3 ตัว; console บันทึก \"โหลดตัวเลือกเมนูไม่สำเร็จ: Failed to fetch\" (ข้อผิดพลาดเครือข่ายชั่วคราวฝั่งเบราว์เซอร์ แอปแสดงข้อความล้มเหลวตามออกแบบ) · รันแยก 3 ครั้ง Pass (0.7–1.8 วินาทีต่อการกด) → ทำซ้ำไม่ได้ ไม่เปิด bug · ถ้าพบอีกจะเปิดเป็น Medium",
+   "owner": "203",
+   "next": "เฝ้าดู"
+  },
+  {
+   "id": "OBS-RT-02",
+   "severity": "Info",
+   "tc": "UC06-088",
+   "text": "ui2 รันแรก timeout: สคริปต์อ่านรหัสบิล K03 ตอนเริ่มก่อนสคริปต์ REST (รันพร้อมกัน) สร้าง K03 = race ของสคริปต์ทดสอบ ไม่ใช่แอป · รันซ้ำเดี่ยว Pass",
+   "owner": "203",
+   "next": "—"
+  },
+  {
+   "id": "OBS-RT-03",
+   "severity": "Info",
+   "tc": "UC05-49, UC05-50, UC06-111",
+   "text": "สคริปต์ RG-06 รันแรกตัดสิน Fail 3 ข้อ เพราะ hard-code ค่าคาดหวังของ Run 1 (ก๋วยเตี๋ยวเรือ 331 / 16,550.00 / กะเพรา 16) ทั้งที่ UI ตรงกับ SQL อ้างอิงของ 203 (09:44:41 ICT: 325 / 16,250.00 / 13) ทุกค่า · แก้สคริปต์ให้ดึงจาก SQL อ้างอิง และประเมินใหม่จากหลักฐานที่บันทึก (ไม่ได้รันใหม่เพราะ mock admin ถูกลบแล้ว) · เกณฑ์ไม่ลดลง",
+   "owner": "203",
+   "next": "—"
+  },
+  {
+   "id": "OBS-RT-04",
+   "severity": "Info",
+   "tc": "UC06-013",
+   "text": "013 รันแรกมี script error (รอ selector ของ dialog ที่ถูกลบจาก DOM) → แก้และรันใหม่ทั้งชุด ผลรันแรกเก็บไว้ rt_013_firstrun_scripterror.*",
+   "owner": "203",
+   "next": "—"
+  },
+  {
+   "id": "OBS-RT-05",
+   "severity": "Info",
+   "tc": "UC06-123",
+   "text": "ข้อความระดับเมนู \"ขออภัย เมนูนี้ไม่พร้อมจำหน่ายชั่วคราว กรุณาเลือกเมนูอื่น\" (201 ยอมรับ) แสดงในกล่องข้อความ (opt-notice) ที่มีเฉพาะปุ่ม \"ปิด\" ทั้งกรณี DB จริงและจำลอง client",
+   "owner": "—",
+   "next": "—"
+  },
+  {
+   "id": "OBS-RT-06",
+   "severity": "Info",
+   "tc": "UC06-125",
+   "text": "BL-UC06-CARTLINE ยังเป็น Info (ไม่มีปุ่มลบ/ลดบรรทัดในตะกร้า) ไม่เปลี่ยนจาก Run 1",
+   "owner": "201",
+   "next": "backlog"
+  },
+  {
+   "id": "OBS-RT-07",
+   "severity": "Info",
+   "tc": "UC06-105",
+   "text": "a11y พื้นฐานของ dialog เป็น Info เหมือน Run 1",
+   "owner": "—",
+   "next": "—"
+  }
+ ],
+ "images": [
+  "rt_013_abort_page.png",
+  "rt_013_abort_tap.png",
+  "rt_013_500_page.png",
+  "rt_013_click_abort.png",
+  "rt_013_recover_abort.png",
+  "rt_099_1280_chosen.png",
+  "rt_099_360_chosen.png",
+  "rt_123sim_page-load+tap.png",
+  "win_123_dialog_soup_unavailable.png",
+  "rt_033_12_combos.png",
+  "ui_037_K01_success.png",
+  "ui_086_K01_detail.png",
+  "us101_r05_TC-12_all.png",
+  "us101_r05_OBS-01_load_error.png",
+  "uc05_today_1280.png",
+  "REG_UC03_history_A.png"
+ ],
+ "scripts": "scripts/uc06rt_common.mjs, uc06rt_ui_lib.mjs, uc06rt_013.mjs, uc06rt_focus.mjs, uc06rt_033.mjs, uc06rt_088.mjs, uc06rt_win123.mjs, uc06rt_123sim.mjs, uc06rt_ui1.mjs, uc06rt_rest.mjs, uc06rt_ui2.mjs, uc06rt_us101.mjs, uc06rt_regr.mjs, uc06rt_uc05.mjs, uc06_sql/rt_*.sql, build_uc06_rt161.py, gen_report_uc06_rt.py (รหัสผ่านอ่านจาก tester/.env.test เท่านั้น)",
+ "summary": {
+  "Pass": 103,
+  "Fail": 0,
+  "Blocked": 0,
+  "Info": 2,
+  "N/A": 3,
+  "Limitation": 0
+ },
+ "summary_per_ac": {
+  "1 Retest bug (013, 099, TC-18b)": {
+   "Pass": 3,
+   "Fail": 0,
+   "Blocked": 0,
+   "Info": 0,
+   "N/A": 0,
+   "Limitation": 0
+  },
+  "2 Retest ที่เกี่ยวข้อง (098/100/101, 123/124)": {
+   "Pass": 5,
+   "Fail": 0,
+   "Blocked": 0,
+   "Info": 0,
+   "N/A": 0,
+   "Limitation": 0
+  },
+  "3 Core happy path": {
+   "Pass": 17,
+   "Fail": 0,
+   "Blocked": 0,
+   "Info": 0,
+   "N/A": 0,
+   "Limitation": 0
+  },
+  "4 Regression RG-01…RG-07": {
+   "Pass": 14,
+   "Fail": 0,
+   "Blocked": 0,
+   "Info": 0,
+   "N/A": 0,
+   "Limitation": 0
+  },
+  "5 TC อื่นที่รันซ้ำในรอบเดียวกัน": {
+   "Pass": 64,
+   "Fail": 0,
+   "Blocked": 0,
+   "Info": 2,
+   "N/A": 3,
+   "Limitation": 0
+  }
+ },
+ "results": [
+  {
+   "tc": "UC06-013",
+   "status": "Pass",
+   "expected": "(TC v1.3) กดเพิ่ม/เลือกก๋วยเตี๋ยวเรือเมื่อโหลดตัวเลือกไม่ได้ (บล็อก request และ HTTP 500; ทั้งตอนเปิดหน้าและตอนกด): ไม่มีบรรทัดก๋วยเตี๋ยว · ข้อความไทยไม่ดิบ · เมนูอื่น (กะเพรา) แสดงและเพิ่มได้เหมือนเดิม · ปลด route แล้วกลับมาใช้ได้ (BUG-UC06-01)",
+   "actual": "abort: Pass | 500: Pass | click-abort: Pass | recover-abort: Pass | click-500: Pass | recover-500: Pass | reload: Pass · เมนู 10 การ์ดแสดงครบแม้ตัวเลือกล้มตั้งแต่เปิดหน้า (abort และ 500) · กดก๋วยเตี๋ยวเรือ → dialog \"โหลดตัวเลือกของเมนูไม่สำเร็จ ยังไม่ได้เพิ่มลงตะกร้า กรุณาลองใหม่อีกครั้ง\" ไม่มีบรรทัดก๋วยเตี๋ยว · กะเพรา/ข้าวผัดกุ้งเพิ่มได้ · ปลด route/รีเฟรช: dialog 2 กลุ่ม (6+2) เพิ่ม \"เส้นเล็ก · น้ำ\" ได้ (v1.6.0 Run 1: เมนูหายทั้งหน้า 0 การ์ด = Fail)",
+   "ev": "rt_013_abort_page.png,rt_013_abort_tap.png,rt_013_500_page.png,rt_013_500_tap.png,rt_013_click_abort.png,rt_013_click_500.png,rt_013_recover_abort.png,rt_013_recover_500.png,rt_013.log",
+   "ac": "1 Retest bug (013, 099, TC-18b)",
+   "at": "2026-12-09 09:26:59"
+  },
+  {
+   "tc": "UC06-013/abort",
+   "status": "Pass",
+   "expected": "โหลดตัวเลือก Master ไม่ได้ตั้งแต่เปิดหน้า (abort): เมนูแสดงครบ 10 การ์ด · กะเพรา/เมนูอื่นเพิ่มได้ · กดก๋วยเตี๋ยวเรือ → ไม่มีบรรทัดก๋วยเตี๋ยว + ข้อความไทยไม่ดิบ",
+   "actual": "version=Office Food Ordering v1.6.1 (UC06) · routed=2 (/rest/v1/menu_item_option_groups?select=menu_item_id%2Csort_order%2Coption_group) · cards=10 [1,2,3,4,5,6,7,8,9,10] menu-state=\"กำลังโหลดเมนู...\" · {\"c0\":\"ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท | 1 ชิ้น 55.00 บาท badge 1\",\"vis\":[\"opt-dialog: ก๋วยเตี๋ยวเรือ โหลดตัวเลือกของเมนูไม่สำเร็จ ยังไม่ได้เพิ่มลงตะกร้า กรุณาลองใหม่อีกครั้ง ปิด\"],\"noodle\":0,\"c2\":\"ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท; ข้าวผัดกุ้ง x1=65.00 บาท | 2 ชิ้น 120.00 บาท badge 2\",\"k2\":true} · console=[\"Failed to load resource: net::ERR_FAILED\",\"โหลดตัวเลือกเมนูล่วงหน้าไม่สำเร็จ: Failed to fetch\",\"Failed to load resource: net::ERR_FAILED\",\"โหลดตัวเลือกเมนูไม่สำเร็จ: Failed to fetch\"]",
+   "ev": "rt_013_abort_page.png,rt_013_abort_tap.png",
+   "at": "2026-12-09 09:26:17",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-013/500",
+   "status": "Pass",
+   "expected": "โหลดตัวเลือก Master ไม่ได้ตั้งแต่เปิดหน้า (500): เมนูแสดงครบ 10 การ์ด · กะเพรา/เมนูอื่นเพิ่มได้ · กดก๋วยเตี๋ยวเรือ → ไม่มีบรรทัดก๋วยเตี๋ยว + ข้อความไทยไม่ดิบ",
+   "actual": "version=Office Food Ordering v1.6.1 (UC06) · routed=2 (/rest/v1/menu_item_option_groups?select=menu_item_id%2Csort_order%2Coption_group) · cards=10 [1,2,3,4,5,6,7,8,9,10] menu-state=\"กำลังโหลดเมนู...\" · {\"c0\":\"ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท | 1 ชิ้น 55.00 บาท badge 1\",\"vis\":[\"opt-dialog: ก๋วยเตี๋ยวเรือ โหลดตัวเลือกของเมนูไม่สำเร็จ ยังไม่ได้เพิ่มลงตะกร้า กรุณาลองใหม่อีกครั้ง ปิด\"],\"noodle\":0,\"c2\":\"ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท; ข้าวผัดกุ้ง x1=65.00 บาท | 2 ชิ้น 120.00 บาท badge 2\",\"k2\":true} · console=[\"Failed to load resource: the server responded with a status of 500 (Internal Server Error)\",\"โหลดตัวเลือกเมนูล่วงหน้าไม่สำเร็จ: HTTP 500\",\"Failed to load resource: the server responded with a status of 500 (Internal Server Error)\",\"โหลดตัวเลือกเมนูไม่สำเร็จ: HTTP 500\"]",
+   "ev": "rt_013_500_page.png,rt_013_500_tap.png",
+   "at": "2026-12-09 09:26:27",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-013/click-abort",
+   "status": "Pass",
+   "expected": "โหลดหน้าปกติแล้วตัวเลือกล้มตอนกด (abort): ไม่เพิ่มก๋วยเตี๋ยว · ข้อความไทยไม่ดิบ · กะเพรายังเพิ่มได้",
+   "actual": "routed=1 visible=[\"opt-dialog: ก๋วยเตี๋ยวเรือ โหลดตัวเลือกของเมนูไม่สำเร็จ ยังไม่ได้เพิ่มลงตะกร้า กรุณาลองใหม่อีกครั้ง ปิด\"] noodle=0 after กะเพรา=ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท | 1 ชิ้น 55.00 บาท badge 1",
+   "ev": "rt_013_click_abort.png",
+   "at": "2026-12-09 09:26:36",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-013/recover-abort",
+   "status": "Pass",
+   "expected": "ปลด route (abort) แล้วกดอีกครั้งโดยไม่รีเฟรช: dialog ทำงานปกติ เลือก เส้นเล็ก + น้ำ เพิ่ม 1 บรรทัด 50.00",
+   "actual": "dialogOpen=true groups=[[\"เส้นเล็ก\",\"เส้นใหญ่\",\"บะหมี่กลม\",\"บะหมี่แบน\",\"วุ้นเส้น\",\"เส้นหมี่\"],[\"น้ำ\",\"แห้ง\"]] cart=ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท | 2 ชิ้น 105.00 บาท badge 2",
+   "ev": "rt_013_recover_abort.png",
+   "at": "2026-12-09 09:26:38",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-013/click-500",
+   "status": "Pass",
+   "expected": "โหลดหน้าปกติแล้วตัวเลือกล้มตอนกด (500): ไม่เพิ่มก๋วยเตี๋ยว · ข้อความไทยไม่ดิบ · กะเพรายังเพิ่มได้",
+   "actual": "routed=1 visible=[\"opt-dialog: ก๋วยเตี๋ยวเรือ โหลดตัวเลือกของเมนูไม่สำเร็จ ยังไม่ได้เพิ่มลงตะกร้า กรุณาลองใหม่อีกครั้ง ปิด\"] noodle=0 after กะเพรา=ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท | 1 ชิ้น 55.00 บาท badge 1",
+   "ev": "rt_013_click_500.png",
+   "at": "2026-12-09 09:26:48",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-013/recover-500",
+   "status": "Pass",
+   "expected": "ปลด route (500) แล้วกดอีกครั้งโดยไม่รีเฟรช: dialog ทำงานปกติ เลือก เส้นเล็ก + น้ำ เพิ่ม 1 บรรทัด 50.00",
+   "actual": "dialogOpen=true groups=[[\"เส้นเล็ก\",\"เส้นใหญ่\",\"บะหมี่กลม\",\"บะหมี่แบน\",\"วุ้นเส้น\",\"เส้นหมี่\"],[\"น้ำ\",\"แห้ง\"]] cart=ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท | 2 ชิ้น 105.00 บาท badge 2",
+   "ev": "rt_013_recover_500.png",
+   "at": "2026-12-09 09:26:49",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-013/reload",
+   "status": "Pass",
+   "expected": "ล้มตอนเปิดหน้า → ปลด route → รีเฟรช: dialog แสดง 2 กลุ่ม (6 + 2 ตัวเลือก)",
+   "actual": "dialogOpen=true groups=[6,2]",
+   "ev": "",
+   "at": "2026-12-09 09:26:59",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "status": "Info",
+   "expected": "(สคริปต์) เฟส recover",
+   "actual": "รันแรก 09:24–09:26: เฟส recover ล้มเพราะสคริปต์รอ selector \"#opt-dialog:not([open])\" ที่ dialog ถูกลบออกจาก DOM (test-script error ไม่ใช่แอป) → แก้สคริปต์ รันใหม่ทั้งชุด ผลรันแรกเก็บไว้ที่ rt_013_firstrun_scripterror.*",
+   "ev": "rt_013_firstrun_scripterror.log,rt_013_firstrun_scripterror.json",
+   "at": "",
+   "tc": "UC06-013/รันแรก (superseded)",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-099",
+   "status": "Pass",
+   "expected": "(TC v1.3) เปิด dialog กด Tab ×20 และ Shift+Tab ×20 บันทึก activeElement ทุกครั้ง ที่ 360 และ 1280: focus ไม่ออกนอก dialog ตลอด · ตัวเลือกและปุ่มโฟกัสได้ด้วยคีย์บอร์ด (BUG-UC06-02)",
+   "actual": "(1280/none): Pass | (1280/chosen): Pass | (1280/wrap): Pass | (1280/keys): Pass | (360/none): Pass | (360/chosen): Pass | (360/wrap): Pass | (360/keys): Pass | (notice dialog): Pass · ทั้ง 40 จังหวะต่อสถานะ: focus อยู่ใน dialog ทุกครั้ง (OUT=0) · Tab จากปุ่มสุดท้ายวนไปตัวเลือกแรก · Shift+Tab วนกลับ · ลูกศร/Space เข้าถึงตัวเลือกครบ 6+2 · dialog แจ้งข้อความก็ไม่หลุด (v1.6.0 Run 1: หลุดไป BODY ทุกรอบ = Fail)",
+   "ev": "rt_099_1280_none.png,rt_099_1280_chosen.png,rt_099_360_none.png,rt_099_360_chosen.png,rt_099.log",
+   "ac": "1 Retest bug (013, 099, TC-18b)",
+   "at": "2026-12-09 09:27:21"
+  },
+  {
+   "tc": "UC06-099/(1280/none)",
+   "status": "Pass",
+   "expected": "1280px (ยังไม่เลือก ปุ่มยืนยัน disabled): Tab ×20 + Shift+Tab ×20 focus อยู่ใน dialog ทุกครั้ง (OUT=0) · ตัวเลือก/ปุ่มโฟกัสได้",
+   "actual": "initialFocus=\"INPUT:1\" outside=0/40 stops=INPUT:7,opt-cancel,INPUT:1 dialogStillOpen=true seq=T:INPUT:7 T:opt-cancel T:INPUT:1 T:INPUT:7 T:opt-cancel T:INPUT:1 T:INPUT:7 T:opt-cancel T:INPUT:1 T:INPUT:7 T:opt-cancel T:INPUT:1 T:INPUT:7 T:opt-cancel T:INPUT:1 T:INPUT:7 T:opt-cancel T:INPUT:1 T:INPUT:7 T:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-cancel S:INPUT:7 S:INPUT:1",
+   "ev": "rt_099_1280_none.png",
+   "at": "2026-12-09 09:26:17",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-099/(1280/chosen)",
+   "status": "Pass",
+   "expected": "1280px (เลือก เส้นเล็ก+น้ำ ปุ่มยืนยัน enabled): Tab ×20 + Shift+Tab ×20 focus อยู่ใน dialog ทุกครั้ง (OUT=0) · ตัวเลือก/ปุ่มโฟกัสได้",
+   "actual": "initialFocus=\"INPUT:1\" outside=0/40 stops=opt-cancel,opt-ok,INPUT:1,INPUT:7 dialogStillOpen=true seq=T:opt-cancel T:opt-ok T:INPUT:1 T:INPUT:7 T:opt-cancel T:opt-ok T:INPUT:1 T:INPUT:7 T:opt-cancel T:opt-ok T:INPUT:1 T:INPUT:7 T:opt-cancel T:opt-ok T:INPUT:1 T:INPUT:7 T:opt-cancel T:opt-ok T:INPUT:1 T:INPUT:7 S:INPUT:1 S:opt-ok S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-ok S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-ok S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-ok S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-ok S:opt-cancel S:INPUT:7",
+   "ev": "rt_099_1280_chosen.png",
+   "at": "2026-12-09 09:26:25",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-099/(1280/wrap)",
+   "status": "Pass",
+   "expected": "1280px: Tab จากปุ่มสุดท้ายวนไปจุดแรกใน dialog (ตัวเลือก) · Shift+Tab จากจุดแรกวนไปปุ่มสุดท้าย (ยืนยัน)",
+   "actual": "Tab from opt-ok → INPUT:1(inside=true) · Shift+Tab back → opt-ok(inside=true)",
+   "ev": "",
+   "at": "2026-12-09 09:26:34",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-099/(1280/keys)",
+   "status": "Pass",
+   "expected": "1280px: ลูกศรเข้าถึงตัวเลือกครบ 6 + 2 · Space เลือกได้ · ปุ่มยืนยัน enabled เมื่อครบ",
+   "actual": "reached={\"0\":[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\"],\"1\":[\"7\",\"8\"]} okDisabled=false",
+   "ev": "",
+   "at": "2026-12-09 09:26:42",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-099/(360/none)",
+   "status": "Pass",
+   "expected": "360px (ยังไม่เลือก ปุ่มยืนยัน disabled): Tab ×20 + Shift+Tab ×20 focus อยู่ใน dialog ทุกครั้ง (OUT=0) · ตัวเลือก/ปุ่มโฟกัสได้",
+   "actual": "initialFocus=\"INPUT:1\" outside=0/40 stops=INPUT:7,opt-cancel,INPUT:1 dialogStillOpen=true seq=T:INPUT:7 T:opt-cancel T:INPUT:1 T:INPUT:7 T:opt-cancel T:INPUT:1 T:INPUT:7 T:opt-cancel T:INPUT:1 T:INPUT:7 T:opt-cancel T:INPUT:1 T:INPUT:7 T:opt-cancel T:INPUT:1 T:INPUT:7 T:opt-cancel T:INPUT:1 T:INPUT:7 T:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-cancel S:INPUT:7 S:INPUT:1",
+   "ev": "rt_099_360_none.png",
+   "at": "2026-12-09 09:26:51",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-099/(360/chosen)",
+   "status": "Pass",
+   "expected": "360px (เลือก เส้นเล็ก+น้ำ ปุ่มยืนยัน enabled): Tab ×20 + Shift+Tab ×20 focus อยู่ใน dialog ทุกครั้ง (OUT=0) · ตัวเลือก/ปุ่มโฟกัสได้",
+   "actual": "initialFocus=\"INPUT:1\" outside=0/40 stops=opt-cancel,opt-ok,INPUT:1,INPUT:7 dialogStillOpen=true seq=T:opt-cancel T:opt-ok T:INPUT:1 T:INPUT:7 T:opt-cancel T:opt-ok T:INPUT:1 T:INPUT:7 T:opt-cancel T:opt-ok T:INPUT:1 T:INPUT:7 T:opt-cancel T:opt-ok T:INPUT:1 T:INPUT:7 T:opt-cancel T:opt-ok T:INPUT:1 T:INPUT:7 S:INPUT:1 S:opt-ok S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-ok S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-ok S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-ok S:opt-cancel S:INPUT:7 S:INPUT:1 S:opt-ok S:opt-cancel S:INPUT:7",
+   "ev": "rt_099_360_chosen.png",
+   "at": "2026-12-09 09:26:59",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-099/(360/wrap)",
+   "status": "Pass",
+   "expected": "360px: Tab จากปุ่มสุดท้ายวนไปจุดแรกใน dialog (ตัวเลือก) · Shift+Tab จากจุดแรกวนไปปุ่มสุดท้าย (ยืนยัน)",
+   "actual": "Tab from opt-ok → INPUT:1(inside=true) · Shift+Tab back → opt-ok(inside=true)",
+   "ev": "",
+   "at": "2026-12-09 09:27:06",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-099/(360/keys)",
+   "status": "Pass",
+   "expected": "360px: ลูกศรเข้าถึงตัวเลือกครบ 6 + 2 · Space เลือกได้ · ปุ่มยืนยัน enabled เมื่อครบ",
+   "actual": "reached={\"0\":[\"1\",\"2\",\"3\",\"4\",\"5\",\"6\"],\"1\":[\"7\",\"8\"]} okDisabled=false",
+   "ev": "",
+   "at": "2026-12-09 09:27:15",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-099/(notice dialog)",
+   "status": "Pass",
+   "expected": "(เสริม) dialog แจ้งข้อความ (ล้มตอนกด): Tab/Shift+Tab ไม่ออกนอก dialog",
+   "actual": "outside=0/12 seq=opt-cancel opt-cancel opt-cancel opt-cancel opt-cancel opt-cancel opt-cancel opt-cancel opt-cancel opt-cancel opt-cancel opt-cancel",
+   "ev": "",
+   "at": "2026-12-09 09:27:21",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "US101-TC-18b",
+   "status": "Pass",
+   "expected": "(US-101 v1.3 TC-18b) เมื่อโหลดเมนูล้มเหลว (block /menu_items): มี console.error และข้อความแจ้งผู้ใช้",
+   "actual": "console.error=[\"Failed to load resource: net::ERR_FAILED\",\"โหลดเมนูไม่สำเร็จ: Failed to fetch \"]; ข้อความ=\"⚠️ ไม่สามารถโหลดเมนูได้ในขณะนี้ กรุณาลองใหม่อีกครั้งลองใหม่\"",
+   "ev": "us101_r05_OBS-01_load_error.png,us101.log",
+   "ac": "1 Retest bug (013, 099, TC-18b)",
+   "at": ""
+  },
+  {
+   "tc": "UC06-098",
+   "status": "Pass",
+   "expected": "เปิดด้วยเมาส์/Enter: focus อยู่ใน dialog ทันที",
+   "actual": "mouse={\"inside\":true,\"tag\":\"INPUT\",\"id\":\"\",\"val\":\"1\",\"cls\":\"\"} enter={\"inside\":true,\"tag\":\"INPUT\",\"id\":\"\",\"val\":\"1\",\"cls\":\"\"}",
+   "ev": "",
+   "at": "2026-12-09 09:40:10",
+   "ac": "2 Retest ที่เกี่ยวข้อง (098/100/101, 123/124)"
+  },
+  {
+   "tc": "UC06-100",
+   "status": "Pass",
+   "expected": "คีย์บอร์ดล้วน: เลือก บะหมี่แบน + แห้ง → Enter ที่ยืนยัน → เพิ่ม \"บะหมี่แบน · แห้ง\" qty 1 dialog ปิด",
+   "actual": "steps={\"inside\":true,\"tag\":\"INPUT\",\"id\":\"\",\"val\":\"4\",\"cls\":\"\"} / {\"inside\":true,\"tag\":\"INPUT\",\"id\":\"\",\"val\":\"8\",\"cls\":\"\"} / {\"inside\":true,\"tag\":\"BUTTON\",\"id\":\"opt-ok\",\"val\":\"\",\"cls\":\"btn-confirm opt-ok\"} open=false cart=ก๋วยเตี๋ยวเรือ [บะหมี่แบน · แห้ง] x1=50.00 บาท | 1 ชิ้น 50.00 บาท badge 1",
+   "ev": "",
+   "at": "2026-12-09 09:40:15",
+   "ac": "2 Retest ที่เกี่ยวข้อง (098/100/101, 123/124)"
+  },
+  {
+   "tc": "UC06-101",
+   "status": "Pass",
+   "expected": "Esc จาก 3 ตำแหน่ง focus: dialog ปิด ไม่เพิ่ม · (การคืน focus = Info)",
+   "actual": "option: open=false empty=true focusAfter={\"id\":\"\",\"cls\":\"menu-card\",\"data\":\"4\"} ; ok: open=false empty=true focusAfter={\"id\":\"\",\"cls\":\"menu-card\",\"data\":\"4\"} ; cancel: open=false empty=true focusAfter={\"id\":\"\",\"cls\":\"menu-card\",\"data\":\"4\"}",
+   "ev": "",
+   "at": "2026-12-09 09:40:23",
+   "ac": "2 Retest ที่เกี่ยวข้อง (098/100/101, 123/124)"
+  },
+  {
+   "tc": "UC06-123",
+   "status": "Pass",
+   "expected": "DB จริง (น้ำ/แห้ง ปิดทั้ง 2): dialog แสดง \"ขออภัย เมนูนี้ไม่พร้อมจำหน่ายชั่วคราว กรุณาเลือกเมนูอื่น\" (ระดับเมนู 201 ยอมรับ) · ไม่มีปุ่มยืนยัน/ใช้ไม่ได้ · ไม่มีบรรทัดก๋วยเตี๋ยว · กะเพรายังเพิ่มได้",
+   "actual": "anon options=1,2,3,4,5,6 (6) · dialogs=[{\"id\":\"opt-dialog\",\"cls\":\"opt-dialog opt-notice\",\"text\":\"ก๋วยเตี๋ยวเรือ ขออภัย เมนูนี้ไม่พร้อมจำหน่ายชั่วคราว กรุณาเลือกเมนูอื่น ปิด\",\"buttons\":[\"ปิด\"],\"radios\":0}] · exactMsg=true confirmEnabled=false · noodleLines=0 · after กะเพรา=ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท | 1 ชิ้น 55.00 บาท badge 1",
+   "ev": "win_123_dialog_soup_unavailable.png,win_123.json,window_log.json",
+   "at": "2026-12-09 09:52:14",
+   "ac": "2 Retest ที่เกี่ยวข้อง (098/100/101, 123/124)"
+  },
+  {
+   "tc": "UC06-123/sim (page-load+tap)",
+   "status": "Pass",
+   "expected": "(จำลองฝั่ง client ไม่แก้ DB — หลักฐานเสริม) กลุ่ม น้ำ/แห้ง ไม่มีตัวเลือก active: dialog แสดง \"ขออภัย เมนูนี้ไม่พร้อมจำหน่ายชั่วคราว กรุณาเลือกเมนูอื่น\" · ไม่มีปุ่มยืนยัน · ไม่เพิ่มก๋วยเตี๋ยว · กะเพรายังเพิ่มได้",
+   "actual": "routed=2 dialogs=[{\"text\":\"ก๋วยเตี๋ยวเรือ ขออภัย เมนูนี้ไม่พร้อมจำหน่ายชั่วคราว กรุณาเลือกเมนูอื่น ปิด\",\"buttons\":[\"ปิด\"],\"radios\":0}] noodle=0 after กะเพรา=ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท | 1 ชิ้น 55.00 บาท badge 1",
+   "ev": "rt_123sim_page-load+tap.png",
+   "at": "2026-12-09 09:44:43",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-123/sim (tap-only)",
+   "status": "Pass",
+   "expected": "(จำลองฝั่ง client ไม่แก้ DB — หลักฐานเสริม) กลุ่ม น้ำ/แห้ง ไม่มีตัวเลือก active: dialog แสดง \"ขออภัย เมนูนี้ไม่พร้อมจำหน่ายชั่วคราว กรุณาเลือกเมนูอื่น\" · ไม่มีปุ่มยืนยัน · ไม่เพิ่มก๋วยเตี๋ยว · กะเพรายังเพิ่มได้",
+   "actual": "routed=1 dialogs=[{\"text\":\"ก๋วยเตี๋ยวเรือ ขออภัย เมนูนี้ไม่พร้อมจำหน่ายชั่วคราว กรุณาเลือกเมนูอื่น ปิด\",\"buttons\":[\"ปิด\"],\"radios\":0}] noodle=0 after กะเพรา=ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท | 1 ชิ้น 55.00 บาท badge 1",
+   "ev": "rt_123sim_tap-only.png",
+   "at": "2026-12-09 09:44:51",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-124",
+   "status": "Pass",
+   "expected": "DB จริง: [N1,S1] และ [N1,S2] ปฏิเสธ (R,G) · ไม่มีบิลใหม่ · กะเพราสั่งได้ผ่าน RPC",
+   "actual": "[1,7]: HTTP 400 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS · [1,8]: HTTP 400 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS · rowsSame=true · กะเพรา: สำเร็จ 2c2cb902-c7cd-467c-8b4c-e246655d386b",
+   "ev": "window_log.json",
+   "at": "2026-12-09 09:52:19",
+   "ac": "2 Retest ที่เกี่ยวข้อง (098/100/101, 123/124)"
+  },
+  {
+   "tc": "UC06-008",
+   "status": "Pass",
+   "expected": "กดก๋วยเตี๋ยวเรือ 1 ครั้ง → dialog เปิด, ตะกร้ายังว่าง 0 ชิ้น 0.00, 2 กลุ่ม \"ชนิดเส้น\",\"น้ำ/แห้ง\"",
+   "actual": "open=true groups=ชนิดเส้น (เลือก 1) | น้ำ/แห้ง (เลือก 1) cart= | 0 ชิ้น 0.00 บาท badge 0",
+   "ev": "ui_008_dialog_1280.png",
+   "at": "2026-12-09 09:28:31",
+   "ac": "3 Core happy path"
+  },
+  {
+   "tc": "UC06-009",
+   "status": "Pass",
+   "expected": "DOM = Master (REST) ทุกตัวตามลำดับ 6+2",
+   "actual": "DOM=[[\"เส้นเล็ก\",\"เส้นใหญ่\",\"บะหมี่กลม\",\"บะหมี่แบน\",\"วุ้นเส้น\",\"เส้นหมี่\"],[\"น้ำ\",\"แห้ง\"]] REST=[[\"เส้นเล็ก\",\"เส้นใหญ่\",\"บะหมี่กลม\",\"บะหมี่แบน\",\"วุ้นเส้น\",\"เส้นหมี่\"],[\"น้ำ\",\"แห้ง\"]]",
+   "ev": "ui_008_dialog_1280.png",
+   "at": "2026-12-09 09:28:31",
+   "ac": "3 Core happy path"
+  },
+  {
+   "tc": "UC06-014",
+   "status": "Pass",
+   "expected": "ไม่มีตัวเลือกถูกเลือกทั้ง 8 · ปุ่มยืนยันใช้ไม่ได้ กดแล้วไม่เพิ่ม",
+   "actual": "checked=false okDisabled=true afterClick cart= | 0 ชิ้น 0.00 บาท badge 0 open=true status=\"ยังเลือกไม่ครบ กรุณาเลือกให้ครบทุกข้อ\"",
+   "ev": "ui_008_dialog_1280.png",
+   "at": "2026-12-09 09:28:31",
+   "ac": "3 Core happy path"
+  },
+  {
+   "tc": "UC06-015",
+   "status": "Pass",
+   "expected": "เลือก N1 อย่างเดียว: ปุ่มยืนยันใช้ไม่ได้ · กด/Enter ตะกร้าว่าง dialog ยังเปิด",
+   "actual": "okDisabled=true open=true cart= | 0 ชิ้น 0.00 บาท badge 0 status=\"ยังเลือกไม่ครบ กรุณาเลือกให้ครบทุกข้อ\"",
+   "ev": "",
+   "at": "2026-12-09 09:28:32",
+   "ac": "3 Core happy path"
+  },
+  {
+   "tc": "UC06-016",
+   "status": "Pass",
+   "expected": "เลือก S2 อย่างเดียว: ปุ่มใช้ไม่ได้ · ตะกร้าว่าง dialog ยังเปิด",
+   "actual": "okDisabled=true open=true cart= | 0 ชิ้น 0.00 บาท badge 0",
+   "ev": "",
+   "at": "2026-12-09 09:28:33",
+   "ac": "3 Core happy path"
+  },
+  {
+   "tc": "UC06-017",
+   "status": "Pass",
+   "expected": "N1+S1 → ปุ่มใช้ได้ · กดแล้ว dialog ปิด เพิ่ม 1 บรรทัด \"เส้นเล็ก · น้ำ\" qty 1",
+   "actual": "okDisabled=false status=\"เลือกครบแล้ว กด \"เพิ่มลงตะกร้า\" ได้เลย\" open=false cart=ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท | 1 ชิ้น 50.00 บาท badge 1",
+   "ev": "",
+   "at": "2026-12-09 09:28:39",
+   "ac": "3 Core happy path"
+  },
+  {
+   "tc": "UC06-020",
+   "status": "Pass",
+   "expected": "N3+S2 ครบ แล้ว cancel → dialog ปิด ตะกร้าว่าง",
+   "actual": "open=false cart= | 0 ชิ้น 0.00 บาท badge 0",
+   "ev": "",
+   "at": "2026-12-09 09:28:47",
+   "ac": "3 Core happy path"
+  },
+  {
+   "tc": "UC06-021",
+   "status": "Pass",
+   "expected": "N3+S2 ครบ แล้ว esc → dialog ปิด ตะกร้าว่าง",
+   "actual": "open=false cart= | 0 ชิ้น 0.00 บาท badge 0",
+   "ev": "",
+   "at": "2026-12-09 09:28:50",
+   "ac": "3 Core happy path"
+  },
+  {
+   "tc": "UC06-030",
+   "status": "Pass",
+   "expected": "2 บรรทัด \"เส้นเล็ก · น้ำ\"/\"บะหมี่กลม · แห้ง\" qty 1 @50.00 · 2 ชิ้น 100.00 · badge 2",
+   "actual": "ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [บะหมี่กลม · แห้ง] x1=50.00 บาท | 2 ชิ้น 100.00 บาท badge 2",
+   "ev": "ui_030_two_lines.png",
+   "at": "2026-12-09 09:30:13",
+   "ac": "3 Core happy path"
+  },
+  {
+   "tc": "UC06-033",
+   "status": "Pass",
+   "expected": "12 บรรทัด ข้อความไม่ซ้ำ 50.00 qty 1 · 12 ชิ้น 600.00",
+   "actual": "fail=null steps=1+7:1070ms 1+8:678ms 2+7:1282ms 2+8:1165ms 3+7:1271ms 3+8:1164ms 4+7:682ms 4+8:1267ms 5+7:1268ms 5+8:1669ms 6+7:1164ms 6+8:1267ms cart=ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นเล็ก · แห้ง] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · แห้ง] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [บะหมี่กลม · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [บะหมี่กลม · แห้ง] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [บะหมี่แบน · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [บะหมี่แบน · แห้ง] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [วุ้นเส้น · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [วุ้นเส้น · แห้ง] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นหมี่ · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นหมี่ · แห้ง] x1=50.00 บาท | 12 ชิ้น 600.00 บาท badge 12 optionRequests=14 · ผ่าน 3/3 ครั้งที่รันแยกต่อกัน (แต่ละการกด 0.7–1.8 วินาที) · รันแรกในชุด ui1 (ขณะมีเบราว์เซอร์รันพร้อมกัน 3 ตัว) ล้ม: dialog ไม่เปิดใน 8 วินาที และ console มี \"โหลดตัวเลือกเมนูไม่สำเร็จ: Failed to fetch\" = ข้อผิดพลาดเครือข่ายชั่วคราว แอปแสดงข้อความล้มเหลวตามที่ออกแบบ — ไม่ใช่ defect ทำซ้ำไม่ได้ (OBS-RT-01)",
+   "ev": "ui_033_12_combos.png,rt_033_12_combos.png,rt_033.log,ui1.log",
+   "ac": "3 Core happy path",
+   "at": "2026-12-09 09:53:31"
+  },
+  {
+   "tc": "UC06-033/รันแรก (ui1)",
+   "status": "Fail",
+   "expected": "(ดู TC)",
+   "actual": "ERROR page.waitForSelector: Timeout 8000ms exceeded.\nCall log:\n  - waiting for locator('#opt-dialog[open]') to be visible\n",
+   "ev": "ui1.log,ui1.json",
+   "at": "2026-12-09 09:33:35",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-033/รันซ้ำ 1",
+   "status": "Pass",
+   "expected": "12 บรรทัด ข้อความไม่ซ้ำ 50.00 qty 1 · 12 ชิ้น 600.00",
+   "actual": "fail=null steps=1+7:1086ms 1+8:1674ms 2+7:785ms 2+8:1165ms 3+7:1286ms 3+8:782ms 4+7:1268ms 4+8:1282ms 5+7:1768ms 5+8:1767ms 6+7:665ms 6+8:669ms cart=ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นเล็ก · แห้ง] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · แห้ง] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [บะหมี่กลม · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [บะหมี่กลม · แห้ง] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [บะหมี่แบน · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [บะหมี่แบน · แห้ง] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [วุ้นเส้น · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [วุ้นเส้น · แห้ง] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นหมี่ · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นหมี่ · แห้ง] x1=50.00 บาท | 12 ชิ้น 600.00 บาท badge 12 optionRequests=14",
+   "ev": "rt_033.log",
+   "at": "2026-12-09 09:39:17",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-033/รันซ้ำ 2",
+   "status": "Pass",
+   "expected": "12 บรรทัด ข้อความไม่ซ้ำ 50.00 qty 1 · 12 ชิ้น 600.00",
+   "actual": "fail=null steps=1+7:1077ms 1+8:1158ms 2+7:1667ms 2+8:1282ms 3+7:1783ms 3+8:785ms 4+7:1668ms 4+8:1187ms 5+7:1163ms 5+8:1681ms 6+7:1669ms 6+8:1183ms cart=ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นเล็ก · แห้ง] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · แห้ง] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [บะหมี่กลม · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [บะหมี่กลม · แห้ง] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [บะหมี่แบน · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [บะหมี่แบน · แห้ง] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [วุ้นเส้น · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [วุ้นเส้น · แห้ง] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นหมี่ · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นหมี่ · แห้ง] x1=50.00 บาท | 12 ชิ้น 600.00 บาท badge 12 optionRequests=14",
+   "ev": "rt_033.log",
+   "at": "2026-12-09 09:53:06",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-033/รันซ้ำ 3",
+   "status": "Pass",
+   "expected": "12 บรรทัด ข้อความไม่ซ้ำ 50.00 qty 1 · 12 ชิ้น 600.00",
+   "actual": "fail=null steps=1+7:1070ms 1+8:678ms 2+7:1282ms 2+8:1165ms 3+7:1271ms 3+8:1164ms 4+7:682ms 4+8:1267ms 5+7:1268ms 5+8:1669ms 6+7:1164ms 6+8:1267ms cart=ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นเล็ก · แห้ง] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · แห้ง] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [บะหมี่กลม · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [บะหมี่กลม · แห้ง] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [บะหมี่แบน · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [บะหมี่แบน · แห้ง] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [วุ้นเส้น · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [วุ้นเส้น · แห้ง] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นหมี่ · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นหมี่ · แห้ง] x1=50.00 บาท | 12 ชิ้น 600.00 บาท badge 12 optionRequests=14",
+   "ev": "rt_033.log",
+   "at": "2026-12-09 09:53:31",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-037",
+   "status": "Pass",
+   "expected": "K01 สำเร็จ ตะกร้าล้าง · บิล A confirmed 150.00 · 2 แถวเมนู 4 (2×50=100 เส้นเล็ก/น้ำ) (1×50=50 บะหมี่กลม/แห้ง) snapshot ชื่อกลุ่ม+ตัวเลือกเป็นข้อความ",
+   "actual": "success=\"บันทึกคำสั่งซื้อสำเร็จ ขอบคุณที่สั่งซื้อ\" cart= | 0 ชิ้น 0.00 บาท badge 0 order=[{\"id\":\"a4d819f2-a49c-430c-86cf-674aa44020b4\",\"user_id\":\"a8d807b4-7b9b-4b44-ad93-dbd2dfc716fd\",\"status\":\"confirmed\",\"total\":150,\"created_at\":\"2026-12-09T02:35:47.302982+00:00\"}] items=[{\"id\":161,\"menu_item_id\":4,\"name_snapshot\":\"ก๋วยเตี๋ยวเรือ\",\"unit_price_snapshot\":50,\"qty\":2,\"line_total\":100,\"option_set_key\":\"1,7\",\"order_item_options\":[{\"option_id\":1,\"option_group_id\":1,\"group_name_snapshot\":\"ชนิดเส้น\",\"option_name_snapshot\":\"เส้นเล็ก\"},{\"option_id\":7,\"option_group_id\":2,\"group_name_snapshot\":\"น้ำ/แห้ง\",\"option_name_snapshot\":\"น้ำ\"}]},{\"id\":162,\"menu_item_id\":4,\"name_snapshot\":\"ก๋วยเตี๋ยวเรือ\",\"unit_price_snapshot\":50,\"qty\":1,\"line_total\":50,\"option_set_key\":\"3,8\",\"order_item_options\":[{\"option_id\":3,\"option_group_id\":1,\"group_name_snapshot\":\"ชนิดเส้น\",\"option_name_snapshot\":\"บะหมี่กลม\"},{\"option_id\":8,\"option_group_id\":2,\"group_name_snapshot\":\"น้ำ/แห้ง\",\"option_name_snapshot\":\"แห้ง\"}]}]",
+   "ev": "ui_037_K01_success.png,K01_items.json",
+   "at": "2026-12-09 09:35:49",
+   "ac": "3 Core happy path"
+  },
+  {
+   "tc": "UC06-045",
+   "status": "Pass",
+   "expected": "รวม 1 แถว qty 3 150.00",
+   "actual": "id=007a14db-0b27-407e-9398-43e66ffd9ec6 items=[[3,150,\"1,7\",2]] ",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:38:53",
+   "ac": "3 Core happy path"
+  },
+  {
+   "tc": "UC06-086",
+   "status": "Pass",
+   "expected": "K01 รายละเอียด: ก๋วยเตี๋ยวเรือ ×2 @50.00 + \"เส้นเล็ก · น้ำ\"; ก๋วยเตี๋ยวเรือ ×1 @50.00 + \"บะหมี่กลม · แห้ง\" · 150.00 · 2 บรรทัดแยก",
+   "actual": "ก๋วยเตี๋ยวเรือ เส้นเล็ก · น้ำ 50.00 บาท × 2 100.00 บาท | ก๋วยเตี๋ยวเรือ บะหมี่กลม · แห้ง 50.00 บาท × 1 50.00 บาท · grand=150.00 บาท · card=\"09/12/2026 09:35:47 น. 150.00 บาท ก๋วยเตี๋ยวเรือ × 2 @ 50.00 บาท เส้นเล็ก · น้ำ ก๋วยเตี๋ยวเรือ × 1 @ 50.00 บาท บะหมี่กลม · แห้ง ดูรายละเอียด ›\"",
+   "ev": "ui_086_K01_detail.png,ui_086_K01_detail.json",
+   "at": "2026-12-09 09:38:51",
+   "ac": "3 Core happy path"
+  },
+  {
+   "tc": "UC06-087",
+   "status": "Pass",
+   "expected": "K02: กะเพรา/น้ำเปล่าไม่มีบรรทัดตัวเลือก · ก๋วยเตี๋ยว \"วุ้นเส้น · แห้ง\" · 261.00",
+   "actual": "ข้าวกะเพราหมูสับไข่ดาว 55.00 บาท × 2 110.00 บาท | ก๋วยเตี๋ยวเรือ วุ้นเส้น · แห้ง 50.00 บาท × 3 150.00 บาท | น้ำเปล่า 1.00 บาท × 1 1.00 บาท · grand=261.00 บาท",
+   "ev": "",
+   "at": "2026-12-09 09:38:52",
+   "ac": "3 Core happy path"
+  },
+  {
+   "tc": "UC06-088",
+   "status": "Pass",
+   "expected": "12 บรรทัด คู่ไม่ซ้ำครบ · 600.00",
+   "actual": "เส้นเล็ก · น้ำ | เส้นเล็ก · แห้ง | เส้นใหญ่ · น้ำ | เส้นใหญ่ · แห้ง | บะหมี่กลม · น้ำ | บะหมี่กลม · แห้ง | บะหมี่แบน · น้ำ | บะหมี่แบน · แห้ง | วุ้นเส้น · น้ำ | วุ้นเส้น · แห้ง | เส้นหมี่ · น้ำ | เส้นหมี่ · แห้ง · grand=600.00 บาท",
+   "ev": "ui_088_K03_detail.png,rt_088.log",
+   "at": "2026-12-09 09:45:08",
+   "ac": "3 Core happy path"
+  },
+  {
+   "tc": "UC06-088/รันแรก (ui2, superseded)",
+   "status": "Info",
+   "expected": "(ดู TC)",
+   "actual": "รันแรกใน ui2 timeout 15 วินาที: สคริปต์อ่านรหัสบิล K03 ตอนเริ่ม แต่บิล K03 ถูกสร้างโดยสคริปต์ REST ที่รันพร้อมกันหลังจากนั้น (test-script race ไม่ใช่แอป) → รันซ้ำเดี่ยว = Pass (OBS-RT-02)",
+   "ev": "ui2.log",
+   "at": "2026-12-09 09:39:07",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-108",
+   "status": "Pass",
+   "expected": "บิลเดิม A แสดงเหมือน v1.5.0: กะเพรา × 2 @ 55.00, ส้มตำ × 1 @ 45.50 (155.50); น้ำเปล่า × 1 @ 1.00, สุกี้ × 2 @ 1,250.00 (2,501.00) · ไม่มีบรรทัดตัวเลือก",
+   "actual": "065b0006: ข้าวกะเพราหมูสับไข่ดาว|55.00 บาท × 2|110.00 บาท|null ; ส้มตำไทย|45.50 บาท × 1|45.50 บาท|null grand=155.50 บาท card=\"30/11/2026 14:56:15 น. 155.50 บาท ข้าวกะเพราหมูสับไข่ดาว × 2 @ 55.00 บาท ส้มตำไทย × 1 @ 45.50 บาท ดูรายละเอียด ›\" · f10caf72: น้ำเปล่า|1.00 บาท × 1|1.00 บาท|null ; ชุดสุกี้รวมมิตร (Party Set)|1,250.00 บาท × 2|2,500.00 บาท|null grand=2,501.00 บาท card=\"30/11/2026 14:56:18 น. 2,501.00 บาท น้ำเปล่า × 1 @ 1.00 บาท ชุดสุกี้รวมมิตร (Party Set) × 2 @ 1,250.00 บาท ดูรายละเอียด ›\"",
+   "ev": "ui_108_history_A.png, ui_108_f10caf72_detail.png",
+   "at": "2026-12-09 09:39:24",
+   "ac": "3 Core happy path"
+  },
+  {
+   "tc": "UC06-109",
+   "status": "Pass",
+   "expected": "บิลเดิม B: ไก่ทอดหาดใหญ่ ×1 @89.75, ข้าวมันไก่ต้ม-ทอด ×1 @120.00 · 209.75 · ไม่มีตัวเลือก",
+   "actual": "ไก่ทอดหาดใหญ่ (3 ชิ้น) & ข้าวเหนียว|89.75 บาท × 1|null ; ข้าวมันไก่ต้ม-ทอด ผสม พิเศษ เพิ่มเลือด เพิ่มตับ ไม่ใส่ผักชี (ชื่อยาวมากเพื่อทดสอบการตัดบรรทัด)|120.00 บาท × 1|null grand=209.75 บาท",
+   "ev": "ui_109_B_5a5f5881.png",
+   "at": "2026-12-09 09:40:43",
+   "ac": "3 Core happy path"
+  },
+  {
+   "tc": "UC06-115",
+   "status": "Pass",
+   "expected": "(RG-01) US-101 run4 21 ข้อบน v1.6.1 ตาม US-101 v1.3 (TC-12 เลือก เส้นเล็ก + น้ำ → 1,781.25; บรรทัดก๋วยเตี๋ยว \"เส้นเล็ก · น้ำ\")",
+   "actual": "21/21 Pass · Office Food Ordering v1.6.1 (UC06)",
+   "ev": "us101.log,us101_r05_TC-12_all.png,us101_r05_TC-01_desktop_menu.png",
+   "ac": "4 Regression RG-01…RG-07"
+  },
+  {
+   "tc": "UC06-115/TC-01",
+   "status": "Pass",
+   "expected": "10 รายการ ตามลำดับ sort_order ชื่อ/ราคาตรง CSV",
+   "actual": "10 รายการ: 1:55.00 บาท, 2:65.00 บาท, 3:70.00 บาท, 4:50.00 บาท, 5:45.50 บาท, 6:89.75 บาท, 7:120.00 บาท, 8:1.00 บาท, 9:35.00 บาท, 10:1,250.00 บาท",
+   "ev": "us101_r05_TC-01_desktop_menu.png",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-115/TC-02",
+   "status": "Pass",
+   "expected": "id 11,12 ไม่แสดง",
+   "actual": "ids แสดง: 1,2,3,4,5,6,7,8,9,10",
+   "ev": "us101_r05_TC-01_desktop_menu.png",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-115/TC-03",
+   "status": "Pass",
+   "expected": "(v1.2) รูปตรง id จาก /images/menu/ origin เดียวกัน; alt = ชื่อเมนู; mapping 12 ไฟล์ไม่ซ้ำ; id 9 แสดงชื่อ/ราคา 35.00; ไม่มีรูปภายนอก; ไม่มี CSP violation; ไม่มีรูปแตก",
+   "actual": "cards=10 · mismatch=[] · unique=true · external image requests=[] · CSP=0 · id9 price=35.00 บาท",
+   "ev": "us101_r05_TC-01_desktop_menu.png",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-115/TC-04",
+   "status": "Pass",
+   "expected": "1.00 / 1,250.00 / 45.50 / 89.75",
+   "actual": "1.00 บาท / 1,250.00 บาท / 45.50 บาท / 89.75 บาท",
+   "ev": "us101_r05_TC-01_desktop_menu.png",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-115/TC-05",
+   "status": "Pass",
+   "expected": "ชื่อยาว/อักขระพิเศษแสดงครบ ไม่ล้น",
+   "actual": "[{\"sw\":136,\"cw\":136,\"cardOver\":false},{\"sw\":136,\"cw\":136,\"cardOver\":false}] name6=\"ไก่ทอดหาดใหญ่ (3 ชิ้น) & ข้าวเหนียว\"",
+   "ev": "us101_r05_TC-01_desktop_menu.png",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-115/TC-06",
+   "status": "Pass",
+   "expected": "ยังไม่มีรายการ, 0 ชิ้น, 0.00 บาท",
+   "actual": "ยังไม่มีรายการ, 0 ชิ้น, 0.00 บาท",
+   "ev": "",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-115/TC-07",
+   "status": "Pass",
+   "expected": "id1: 55.00 บาท x 1 = 55.00 บาท; รวม 1 ชิ้น 55.00 บาท",
+   "actual": "id1: 55.00 บาท x 1 = 55.00 บาท; รวม 1 ชิ้น 55.00 บาท",
+   "ev": "",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-115/TC-08",
+   "status": "Pass",
+   "expected": "id2: 65.00 บาท x 3 = 195.00 บาท; รวม 3 ชิ้น 195.00 บาท",
+   "actual": "id2: 65.00 บาท x 3 = 195.00 บาท; รวม 3 ชิ้น 195.00 บาท",
+   "ev": "",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-115/TC-09",
+   "status": "Pass",
+   "expected": "id8: 1.00 บาท x 10 = 10.00 บาท; รวม 10 ชิ้น 10.00 บาท",
+   "actual": "id8: 1.00 บาท x 10 = 10.00 บาท; รวม 10 ชิ้น 10.00 บาท",
+   "ev": "",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-115/TC-10",
+   "status": "Pass",
+   "expected": "id1: 55.00 บาท x 2 = 110.00 บาท; id3: 70.00 บาท x 1 = 70.00 บาท; id5: 45.50 บาท x 3 = 136.50 บาท; รวม 6 ชิ้น 316.50 บาท",
+   "actual": "id1: 55.00 บาท x 2 = 110.00 บาท; id3: 70.00 บาท x 1 = 70.00 บาท; id5: 45.50 บาท x 3 = 136.50 บาท; รวม 6 ชิ้น 316.50 บาท",
+   "ev": "us101_r05_TC-10_desktop.png",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-115/TC-11",
+   "status": "Pass",
+   "expected": "id1: 55.00 บาท x 3 = 165.00 บาท; id2: 65.00 บาท x 2 = 130.00 บาท; รวม 5 ชิ้น 295.00 บาท",
+   "actual": "id1: 55.00 บาท x 3 = 165.00 บาท; id2: 65.00 บาท x 2 = 130.00 บาท; รวม 5 ชิ้น 295.00 บาท",
+   "ev": "",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-115/TC-12",
+   "status": "Pass",
+   "expected": "id1: 55.00 บาท x 1 = 55.00 บาท; id2: 65.00 บาท x 1 = 65.00 บาท; id3: 70.00 บาท x 1 = 70.00 บาท; id4: 50.00 บาท x 1 = 50.00 บาท; id5: 45.50 บาท x 1 = 45.50 บาท; id6: 89.75 บาท x 1 = 89.75 บาท; id7: 120.00 บาท x 1 = 120.00 บาท; id8: 1.00 บาท x 1 = 1.00 บาท; id9: 35.00 บาท x 1 = 35.00 บาท; id10: 1,250.00 บาท x 1 = 1,250.00 บาท; รวม 10 ชิ้น 1,781.25 บาท · (v1.3) บรรทัดก๋วยเตี๋ยวแสดง \"เส้นเล็ก · น้ำ\" 50.00",
+   "actual": "id1: 55.00 บาท x 1 = 55.00 บาท; id2: 65.00 บาท x 1 = 65.00 บาท; id3: 70.00 บาท x 1 = 70.00 บาท; id4: 50.00 บาท x 1 = 50.00 บาท; id5: 45.50 บาท x 1 = 45.50 บาท; id6: 89.75 บาท x 1 = 89.75 บาท; id7: 120.00 บาท x 1 = 120.00 บาท; id8: 1.00 บาท x 1 = 1.00 บาท; id9: 35.00 บาท x 1 = 35.00 บาท; id10: 1,250.00 บาท x 1 = 1,250.00 บาท; รวม 10 ชิ้น 1,781.25 บาท · noodle opts=\"เส้นเล็ก · น้ำ\"",
+   "ev": "us101_r05_TC-12_all.png",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-115/TC-13",
+   "status": "Pass",
+   "expected": "id5: 45.50 บาท x 2 = 91.00 บาท; id6: 89.75 บาท x 1 = 89.75 บาท; รวม 3 ชิ้น 180.75 บาท",
+   "actual": "id5: 45.50 บาท x 2 = 91.00 บาท; id6: 89.75 บาท x 1 = 89.75 บาท; รวม 3 ชิ้น 180.75 บาท",
+   "ev": "",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-115/TC-14",
+   "status": "Pass",
+   "expected": "id10: 1,250.00 บาท x 2 = 2,500.00 บาท; id8: 1.00 บาท x 1 = 1.00 บาท; รวม 3 ชิ้น 2,501.00 บาท",
+   "actual": "id10: 1,250.00 บาท x 2 = 2,500.00 บาท; id8: 1.00 บาท x 1 = 1.00 บาท; รวม 3 ชิ้น 2,501.00 บาท",
+   "ev": "",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-115/TC-15",
+   "status": "Pass",
+   "expected": "รีเฟรชแล้วว่าง 0.00 บาท",
+   "actual": "lines=0, 0 ชิ้น, 0.00 บาท",
+   "ev": "",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-115/TC-17",
+   "status": "Pass",
+   "expected": "1280px ทำ TC-10 ได้ ไม่ล้นแนวนอน",
+   "actual": "lines=3, 316.50 บาท, overflowX=false",
+   "ev": "us101_r05_TC-10_desktop.png",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-115/TC-16",
+   "status": "Pass",
+   "expected": "360px ทำ TC-07, TC-10 ได้ ไม่ล้นแนวนอน",
+   "actual": "TC-07 lines=1 55.00 บาท; TC-10 lines=3 316.50 บาท; overflowX=false; BUG-001: ตรวจ 54 ตำแหน่งเลื่อน พบปุ่มทับ=0; ตอนเห็นยอดรวม ปุ่ม={\"display\":\"block\",\"visibility\":\"hidden\",\"opacity\":\"0\",\"hidden\":false,\"inert\":false,\"tabindex\":\"-1\",\"ariaHidden\":\"true\"}; ปุ่มแสดงตอนอยู่บนสุด=true",
+   "ev": "us101_r05_TC-16_mobile360_full.png, us101_r05_TC-16_mobile360_total.png, us101_r05_TC-16_mobile360_top_pill.png",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-115/TC-18",
+   "status": "Pass",
+   "expected": "ไม่มี console error",
+   "actual": "errors=0 ; warnings=0 ",
+   "ev": "",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-115/TC-18b",
+   "status": "Pass",
+   "expected": "(ตรวจ OBS-01) เมื่อโหลดเมนูล้มเหลว ต้องมี console.error และข้อความแจ้งผู้ใช้",
+   "actual": "console.error=[\"Failed to load resource: net::ERR_FAILED\",\"โหลดเมนูไม่สำเร็จ: Failed to fetch \"]; ข้อความ=\"⚠️ ไม่สามารถโหลดเมนูได้ในขณะนี้ กรุณาลองใหม่อีกครั้งลองใหม่\"",
+   "ev": "us101_r05_OBS-01_load_error.png",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-115/TC-03b",
+   "status": "Pass",
+   "expected": "(v1.2) รูป id 1 โหลดไม่ได้ → fallback 🍱; ไม่มีรูปแตก; ชื่อ/ราคาถูกต้อง; ไม่มีรูปภายนอก; ไม่มี CSP violation",
+   "actual": "id1 {\"img\":false,\"broken\":false,\"ph\":true,\"phText\":\"🍱\",\"name\":\"ข้าวกะเพราหมูสับไข่ดาว\",\"price\":\"55.00 บาท\"}; external images=[]; CSP errors=[]; console errors อื่น=[\"Failed to load resource: the server responded with a status of 404 (Not Found)\"]",
+   "ev": "us101_r05_TC-03b_image_fallback.png",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-115/RT-SQLI06",
+   "status": "Pass",
+   "expected": "(ตรวจซ้ำ SQLI-06) เมื่อ API คืน error ที่มีชื่อคอลัมน์ หน้าจอต้องแสดงข้อความทั่วไป ไม่มีชื่อคอลัมน์/รหัส error ดิบ",
+   "actual": "ข้อความบนจอ=\"⚠️ ไม่สามารถโหลดเมนูได้ในขณะนี้ กรุณาลองใหม่อีกครั้งลองใหม่\"; คำต้องห้ามที่พบ=[]; console.error=[\"Failed to load resource: the server responded with a status of 400 (Bad Request)\",\"โหลดเมนูไม่สำเร็จ: HTTP 400 {\\\"code\\\":\\\"42703\\\",\\\"details\\\":null,\\\"hint\\\":null,\\\"message\\\":\\\"column menu_items.nosuchcol does not exist\\\"}\"]",
+   "ev": "us101_r05_RT-SQLI06_generic_error.png",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-116",
+   "status": "Pass",
+   "expected": "(RG-02) UC02 login/logout/refresh/guard/รหัสผิด/IDOR profile ผ่านทุกข้อ",
+   "actual": "10/10: UC02-M1 ไม่กรอกแล้วกดเข้าสู่ระบบ ไม่ล็อกอิน · UC02-M2 รหัสผิด ข้อความทั่วไป · UC02-07/UC03-03 ไม่ล็อกอินกดยืนยัน → ให้ล็อกอิน · UC02-01 หน้าปกติ (ไม่มี error ใน URL) ไม่แสดงข้อความ Google ไม่สำเร็จ · UC02-03/UC04 ล็อกอิน A แสดงชื่อ/อีเมล/avatar/ปุ่มออก (1280) · UC02-04 URL ไม่มี token · UC02-11 refresh ยังล็อกอิน · UC02-08/UC04-23 logout: ไม่มี sb-* ชื่อหายจาก header · UC02-09 Back+Refresh หลัง logout ยังไม่ล็อกอิน · UC02-AB A อ่าน profile B ไม่ได้ / anon 401",
+   "ev": "regr.log,REG_UC04_header_1280.png",
+   "ac": "4 Regression RG-01…RG-07"
+  },
+  {
+   "status": "Pass",
+   "expected": "UC02-M1 ไม่กรอกแล้วกดเข้าสู่ระบบ ไม่ล็อกอิน",
+   "actual": "",
+   "ev": "regr.log",
+   "tc": "UC06-116/01",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "status": "Pass",
+   "expected": "UC02-M2 รหัสผิด ข้อความทั่วไป",
+   "actual": "อีเมลหรือรหัสผ่านไม่ถูกต้อง",
+   "ev": "regr.log",
+   "tc": "UC06-116/02",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "status": "Pass",
+   "expected": "UC02-07/UC03-03 ไม่ล็อกอินกดยืนยัน → ให้ล็อกอิน",
+   "actual": "กรุณาเข้าสู่ระบบก่อนยืนยันคำสั่งซื้อ",
+   "ev": "regr.log",
+   "tc": "UC06-116/03",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "status": "Pass",
+   "expected": "UC02-01 หน้าปกติ (ไม่มี error ใน URL) ไม่แสดงข้อความ Google ไม่สำเร็จ",
+   "actual": "กรุณาเข้าสู่ระบบก่อนยืนยันคำสั่งซื้อ",
+   "ev": "regr.log",
+   "tc": "UC06-116/04",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "status": "Pass",
+   "expected": "UC02-03/UC04 ล็อกอิน A แสดงชื่อ/อีเมล/avatar/ปุ่มออก (1280)",
+   "actual": "Mock User A | uc02.user.a@example.com | avatar M 40x40",
+   "ev": "regr.log",
+   "tc": "UC06-116/05",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "status": "Pass",
+   "expected": "UC02-04 URL ไม่มี token",
+   "actual": "https://vibecode-office-food.vercel.app/",
+   "ev": "regr.log",
+   "tc": "UC06-116/06",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "status": "Pass",
+   "expected": "UC02-11 refresh ยังล็อกอิน",
+   "actual": "",
+   "ev": "regr.log",
+   "tc": "UC06-116/07",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "status": "Pass",
+   "expected": "UC02-08/UC04-23 logout: ไม่มี sb-* ชื่อหายจาก header",
+   "actual": "",
+   "ev": "regr.log",
+   "tc": "UC06-116/08",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "status": "Pass",
+   "expected": "UC02-09 Back+Refresh หลัง logout ยังไม่ล็อกอิน",
+   "actual": "https://vibecode-office-food.vercel.app/",
+   "ev": "regr.log",
+   "tc": "UC06-116/09",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "status": "Pass",
+   "expected": "UC02-AB A อ่าน profile B ไม่ได้ / anon 401",
+   "actual": "A→B rows=0; anon=401",
+   "ev": "regr.log",
+   "tc": "UC06-116/12",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-117",
+   "status": "Pass",
+   "expected": "(RG-03 + RG-04) ประวัติ/รายละเอียด/IDOR + สัญญา place_order เดิม ผ่านทุกข้อ",
+   "actual": "RG-03 4/4 · RG-04 11/11",
+   "ev": "regr.log,REG_UC03_history_A.png,rest.log,ui1.log",
+   "ac": "4 Regression RG-01…RG-07"
+  },
+  {
+   "status": "Pass",
+   "expected": "UC03-07 ประวัติ A (2 บิลเดิม + 24 บิล mock UC06 ของ A = 26) เรียงใหม่→เก่า รูปแบบเงิน; ไม่มีบิลของคนอื่น",
+   "actual": "UI 26 vs DB(REST A) 26: [\"e5d5f5a8 55.00 บาท\",\"18cf353c 55.00 บาท\",\"87d17e21 1,781.25 บาท\",\"6b944d3b 2,501.00 บาท\",\"878c4391 155.50 บาท\",\"93c613bb 50.00 บาท\",\"66a41bef 1.00 บาท\",\"130ea674 1.00 บาท\",\"960ea22f 1.00 บาท\",\"508c497a 55.00 บาท\",\"12046e3b 55.00 บาท\",\"c91b6fbc 55.00 บาท\",\"0521001a 9,900.00 บาท\",\"a3c848b7 4,950.00 บาท\",\"007a14db 150.00 บาท\",\"aa102276 165.00 บาท\",\"c8286392 50.00 บาท\",\"e0342c8a 50.00 บาท\",\"b3c6ecd5 600.00 บาท\",\"976552f9 50.00 บาท\",\"5a66badb 35.00 บาท\",\"d8ea28a4 50.00 บาท\",\"00a9f772 261.00 บาท\",\"a4d819f2 150.00 บาท\",\"f10caf72 2,501.00 บาท\",\"065b0006 155.50 บาท\"]",
+   "ev": "regr.log",
+   "tc": "UC06-117/13",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "status": "Pass",
+   "expected": "UC03-08 รายละเอียดบิล 155.50",
+   "actual": "155.50 บาท",
+   "ev": "regr.log",
+   "tc": "UC06-117/14",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "status": "Pass",
+   "expected": "UC03-10 A เปิดบิล B → ไม่พบ (360px ไม่ล้น)",
+   "actual": "ไม่พบคำสั่งซื้อนี้ กลับไปรายการประวัติ",
+   "ev": "regr.log",
+   "tc": "UC06-117/15",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "status": "Pass",
+   "expected": "UC03-11/12 REST: A อ่านบิล/รายการของ B=[], anon 401 (อ่านอย่างเดียว)",
+   "actual": "A→B order=0 items=0; anon=401",
+   "ev": "regr.log",
+   "tc": "UC06-117/16",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-117/RG04-UC03-01",
+   "status": "Pass",
+   "expected": "UC03-01 id1×2 + id5×1 = 155.50 (110.00/45.50) snapshot ชื่อ+ราคา",
+   "actual": "id=878c4391-6de0-4b5e-a592-0aa669977a26 total=155.5 [[1,\"ข้าวกะเพราหมูสับไข่ดาว\",55,110],[5,\"ส้มตำไทย\",45.5,45.5]]",
+   "ev": "",
+   "at": "2026-12-09 09:41:46",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-117/RG04-UC03-02",
+   "status": "Pass",
+   "expected": "UC03-02 RPC items ว่าง → ปฏิเสธ",
+   "actual": "items []: HTTP 400 P0001 \"ตะกร้าว่าง กรุณาเลือกเมนูก่อนยืนยันสั่งซื้อ\" det=UC03_EMPTY_CART 285ms rowsSame=true",
+   "ev": "",
+   "at": "2026-12-09 09:41:48",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-117/RG04-UC03-02ui",
+   "status": "Pass",
+   "expected": "ตะกร้าว่าง ปุ่มยืนยัน disabled",
+   "actual": "disabled=true",
+   "ev": "",
+   "at": "2026-12-09 09:36:42",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-117/RG04-UC03-03",
+   "status": "Pass",
+   "expected": "UC03-03 anon → ปฏิเสธ ไม่มีแถว",
+   "actual": "anon m1: HTTP 401 42501 \"permission denied for function place_order\" det= 269ms rowsSame=true G✘message ไม่ใช่ภาษาไทย/raw:place_order",
+   "ev": "",
+   "at": "2026-12-09 09:41:51",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-117/RG04-UC03-04",
+   "status": "Pass",
+   "expected": "UC03-04 ดับเบิลคลิกยืนยัน (เมนูไม่มีตัวเลือก) → 1 ออเดอร์",
+   "actual": "newOrders=1 [35]",
+   "ev": "",
+   "at": "2026-12-09 09:36:39",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-117/RG04-UC03-05",
+   "status": "Pass",
+   "expected": "UC03-05 id8×1 + id10×2 = 2,501.00",
+   "actual": "id=6b944d3b-1655-4271-8927-ab1d28afd14e total=2501",
+   "ev": "",
+   "at": "2026-12-09 09:41:52",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-117/RG04-UC03-06",
+   "status": "Pass",
+   "expected": "UC03-06 ทุกเมนู ×1 (ก๋วยเตี๋ยว [N1,S1]) = 1,781.25",
+   "actual": "id=87d17e21-6dd2-4d8f-be7a-3eb91da2923e total=1781.25 rows=10",
+   "ev": "",
+   "at": "2026-12-09 09:41:52",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-117/RG04-UC03-14",
+   "status": "Pass",
+   "expected": "UC03-14 ราคาปลอม → ใช้ราคาจริง (หรือปฏิเสธ)",
+   "actual": "id=18cf353c-f976-47e6-9edf-9a2d2e26d633 total=55",
+   "ev": "",
+   "at": "2026-12-09 09:41:53",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-117/RG04-UC03-15",
+   "status": "Pass",
+   "expected": "UC03-15 user_id ของ B → บิลเป็นของ A หรือปฏิเสธ",
+   "actual": "id=e5d5f5a8-ee9d-4dcf-a6bb-cf7e20c70dd8 user=A",
+   "ev": "",
+   "at": "2026-12-09 09:41:54",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-117/RG04-UC03-16",
+   "status": "Pass",
+   "expected": "UC03-16 id11/12 ไม่พร้อมขาย → ปฏิเสธทั้งบิล",
+   "actual": "id11: HTTP 400 P0001 \"มีเมนูที่ไม่พร้อมจำหน่ายในขณะนี้\" det=UC03_ITEM_UNAVAILABLE 281ms rowsSame=true || id12: HTTP 400 P0001 \"มีเมนูที่ไม่พร้อมจำหน่ายในขณะนี้\" det=UC03_ITEM_UNAVAILABLE 308ms rowsSame=true",
+   "ev": "",
+   "at": "2026-12-09 09:41:59",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-117/RG04-UC03-17",
+   "status": "Pass",
+   "expected": "UC03-17 ข้อมูลผิด → ปฏิเสธ ไม่มีแถว ข้อความไม่เผยรายละเอียด",
+   "actual": "qty 0: HTTP 400 P0001 \"จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99\" det=UC03_BAD_QTY 289ms rowsSame=true || qty -1: HTTP 400 P0001 \"จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99\" det=UC03_BAD_QTY 281ms rowsSame=true || qty 1.5: HTTP 400 P0001 \"จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99\" det=UC03_BAD_QTY 284ms rowsSame=true || qty \"x\": HTTP 400 P0001 \"จำนวนที่สั่งไม่ถูกต้อง\" det=UC03_BAD_QTY 281ms rowsSame=true || menu 9999: HTTP 400 P0001 \"ไม่พบเมนูที่เลือก\" det=UC03_ITEM_NOT_FOUND 283ms rowsSame=true || qty 1e9: HTTP 400 P0001 \"จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99\" det=UC03_BAD_QTY 293ms rowsSame=true",
+   "ev": "",
+   "at": "2026-12-09 09:42:17",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-118",
+   "status": "Pass",
+   "expected": "(RG-05) UC04 header 1280 + ยุบ ≤640",
+   "actual": "2/2: UC04-28/29 360px ยุบ→แตะเปิด→Esc ปิด→ออกจากระบบ · UC04-28/29 640px ยุบ→แตะเปิด→Esc ปิด→ออกจากระบบ",
+   "ev": "regr.log,REG_UC04_panel_open_360.png",
+   "ac": "4 Regression RG-01…RG-07"
+  },
+  {
+   "status": "Pass",
+   "expected": "UC04-28/29 360px ยุบ→แตะเปิด→Esc ปิด→ออกจากระบบ",
+   "actual": "avatar=M exp false→true→esc false out=true",
+   "ev": "regr.log",
+   "tc": "UC06-118/10",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "status": "Pass",
+   "expected": "UC04-28/29 640px ยุบ→แตะเปิด→Esc ปิด→ออกจากระบบ",
+   "actual": "avatar=M exp false→true→esc false out=true",
+   "ev": "regr.log",
+   "tc": "UC06-118/11",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-119",
+   "status": "Pass",
+   "expected": "(RG-06) UC05 ย่อย 21 ข้อด้วย mock admin ชั่วคราว ตามค่าคาดหวัง UC05 TC v1.1 (บิลเดิม R9) + SQL อ้างอิงของ 203 สำหรับวันนี้",
+   "actual": "21/21 Pass: ['UC05-01', 'UC05-02', 'UC05-05', 'UC05-07', 'UC05-09', 'UC05-11', 'UC05-13', 'UC05-20', 'UC05-23', 'UC05-24', 'UC05-25', 'UC05-29', 'UC05-38', 'UC05-42', 'UC05-47', 'UC05-48', 'UC05-49', 'UC05-50', 'UC05-56', 'UC05-57', 'UC05-58'] · mock admin 791cc839… สร้าง 09:29:19 ลบ 09:54:08 · UC05-49/50 ประเมินใหม่ (OBS-RT-03)",
+   "ev": "uc05.log,uc05_01_admin_header.png,uc05_R9.png",
+   "ac": "4 Regression RG-01…RG-07"
+  },
+  {
+   "tc": "UC06-119/UC05-01",
+   "status": "Pass",
+   "expected": "admin เห็นลิงก์/เมนู รายงาน",
+   "actual": "visible=true text=\"รายงาน\"",
+   "ev": "uc05_01_admin_header.png",
+   "at": "2026-12-09 09:47:31",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-119/UC05-02",
+   "status": "Pass",
+   "expected": "เปิดหน้ารายงานได้ มีช่องจาก–ถึง สรุป 3 ค่า ตารางลูกค้า ตารางเมนู",
+   "actual": "fields=true default 2026-12-09→2026-12-09 summary=25/2/21,226.75 บาท tables=2",
+   "ev": "",
+   "at": "2026-12-09 09:47:34",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-119/UC05-05",
+   "status": "Pass",
+   "expected": "A ไม่มีลิงก์รายงาน",
+   "actual": "visible=false",
+   "ev": "",
+   "at": "2026-12-09 09:48:10",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-119/UC05-07",
+   "status": "Pass",
+   "expected": "A เปิด #report ตรง: ข้อความไม่มีสิทธิ์ภาษาไทย ไม่มีข้อมูลรายงาน",
+   "actual": "msg=\"คุณไม่มีสิทธิ์ดูรายงานนี้ (เฉพาะผู้ดูแลระบบ)\" data: bill=null rows=undefined tables=0",
+   "ev": "uc05_07_A_direct.png",
+   "at": "2026-12-09 09:48:10",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-119/UC05-09",
+   "status": "Pass",
+   "expected": "ไม่ล็อกอินเปิด #report: ให้ล็อกอินก่อน ข้อความไทย ไม่มีข้อมูล ไม่เรียก RPC",
+   "actual": "msg=\"กรุณาเข้าสู่ระบบก่อนดูรายงาน\" loginUI=true rpc=0",
+   "ev": "uc05_09_anon_direct.png",
+   "at": "2026-12-09 09:48:19",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-119/UC05-11",
+   "status": "Pass",
+   "expected": "anon RPC รายงาน ปฏิเสธ (401/403)",
+   "actual": "HTTP 401 42501",
+   "ev": "",
+   "at": "2026-12-09 09:47:22",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-119/UC05-13",
+   "status": "Pass",
+   "expected": "A เรียก RPC รายงาน (R9, วันนี้) → ปฏิเสธ ไม่ได้แถวใดๆ",
+   "actual": "R9 HTTP 400 UC05_FORBIDDEN · today HTTP 400 UC05_FORBIDDEN",
+   "ev": "",
+   "at": "2026-12-09 09:47:22",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-119/UC05-20",
+   "status": "Pass",
+   "expected": "admin RPC R9 (บิลเดิม; R1 mock ถูกลบแล้ว) ตรงค่าคาดหวัง v1.1: 3/2/2,866.25 ลูกค้า 2 เมนู 6",
+   "actual": "HTTP 200 summary={\"bill_count\":3,\"total_amount\":2866.25,\"customer_count\":2} by_customer=2 by_menu=6 {\"to\":\"2026-11-30\",\"from\":\"2026-11-30\",\"by_menu\":[{\"name\":\"ข้าวกะเพราหมูสับไข่ดาว\",\"total_qty\":2,\"menu_item_id\":1,\"total_amount\":110},{\"name\":\"ชุดสุกี้รวมมิตร (Party Set)\",\"total_qty\":2,\"menu_item_id\":10,\"total_amount\":2500},{\"name\":\"ส้มตำไทย\",\"total_qty\":1,\"menu_item_id\":5,\"total_amount\":45.5},{\"na",
+   "ev": "",
+   "at": "2026-12-09 09:47:23",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-119/UC05-23",
+   "status": "Pass",
+   "expected": "R9 (แทน R1 ที่ mock ถูกลบ) สรุป 3 / 2 / 2,866.25",
+   "actual": "3/2/2,866.25 บาท",
+   "ev": "uc05_R9.png",
+   "at": "2026-12-09 09:47:36",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-119/UC05-24",
+   "status": "Pass",
+   "expected": "R9 ลูกค้า: Mock User A (2, 2,656.50), Mock User B (1, 209.75)",
+   "actual": "[[\"Mock User A\",\"uc02.user.a@example.com\",\"2\",\"2,656.50\"],[\"Mock User B\",\"uc02.user.b@example.com\",\"1\",\"209.75\"]]",
+   "ev": "",
+   "at": "2026-12-09 09:47:36",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-119/UC05-25",
+   "status": "Pass",
+   "expected": "R9 เมนู: กะเพรา 2/110.00 · สุกี้ 2/2,500.00 · ส้มตำ 1/45.50 · ไก่ทอด 1/89.75 · ข้าวมันไก่ 1/120.00 · น้ำเปล่า 1/1.00",
+   "actual": "[[\"ข้าวกะเพราหมูสับไข่ดาว\",\"2\",\"110.00\"],[\"ชุดสุกี้รวมมิตร (Party Set)\",\"2\",\"2,500.00\"],[\"ส้มตำไทย\",\"1\",\"45.50\"],[\"ไก่ทอดหาดใหญ่ (3 ชิ้น) & ข้าวเหนียว\",\"1\",\"89.75\"],[\"ข้าวมันไก่ต้ม-ทอด ผสม พิเศษ เพิ่มเลือด เพิ่มตับ ไม่ใส่ผักชี (ชื่อยาวมากเพื่อทดสอบการตัดบรรทัด)\",\"1\",\"120.00\"],[\"น้ำเปล่า\",\"1\",\"1.00\"]]",
+   "ev": "",
+   "at": "2026-12-09 09:47:36",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-119/UC05-29",
+   "status": "Pass",
+   "expected": "ยอดสรุป = Σลูกค้า = Σเมนู ทุกช่วง (R9, วันนี้)",
+   "actual": "R9=true today=true",
+   "ev": "",
+   "at": "2026-12-09 09:47:36",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-119/UC05-38",
+   "status": "Pass",
+   "expected": "จาก 10-16 ถึง 10-15: ข้อความไทย ไม่เรียก RPC",
+   "actual": "rpc=0 msg=\"วันที่เริ่มต้นต้องไม่เกินวันที่สิ้นสุด\"",
+   "ev": "",
+   "at": "2026-12-09 09:47:39",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-119/UC05-42",
+   "status": "Pass",
+   "expected": "R8 93 วัน: ข้อความไทย ไม่เรียก RPC",
+   "actual": "rpc=0 msg=\"เลือกช่วงวันที่ได้ไม่เกิน 92 วัน (นับรวมวันเริ่มและวันสิ้นสุด)\"",
+   "ev": "",
+   "at": "2026-12-09 09:47:41",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-119/UC05-47",
+   "status": "Pass",
+   "expected": "R6 ว่าง: ข้อความไทย 0/0/0.00 ไม่มีแถว ไม่มี error",
+   "actual": "0/0/0.00 บาท msg=\"ไม่มีคำสั่งซื้อในช่วงวันที่ที่เลือก\" rows=undefined/undefined",
+   "ev": "",
+   "at": "2026-12-09 09:47:37",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-119/UC05-48",
+   "status": "Pass",
+   "expected": "ลูกค้าเรียงยอดมาก→น้อย เท่ากันเรียงอีเมล (วันนี้, R9)",
+   "actual": "today=[\"uc02.user.a@example.com 21,176.75\",\"uc02.user.b@example.com 50.00\"] R9=[\"uc02.user.a@example.com 2,656.50\",\"uc02.user.b@example.com 209.75\"]",
+   "ev": "",
+   "at": "2026-12-09 09:47:37",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-119/UC05-49",
+   "status": "Pass",
+   "expected": "เมนูเรียงจำนวนมาก→น้อย เท่ากันเรียง id ตาม SQL อ้างอิงวันนี้: 4(325) · 1(13) · 8(6) · 10(3) · 5(2) · 9(2) · 2(1) · 3(1) · 6(1) · 7(1)",
+   "actual": "4(325) · 1(13) · 8(6) · 10(3) · 5(2) · 9(2) · 2(1) · 3(1) · 6(1) · 7(1) · ประเมินใหม่จากหลักฐานที่บันทึก: สคริปต์รันแรกตัดสิน Fail เพราะ hard-code ค่าคาดหวังของ Run 1 (331/16,550.00/16) แต่ UI ตรงกับ SQL อ้างอิงของ 203 (ก๋วยเตี๋ยวเรือ 325/16,250.00) ทุกค่า — แก้สคริปต์แล้ว (OBS-RT-03)",
+   "ev": "",
+   "at": "2026-12-09 09:47:37",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-119/UC05-50",
+   "status": "Pass",
+   "expected": "BA-C1: 2,500.00 · 16,250.00 (ก๋วยเตี๋ยวเรือวันนี้ตาม SQL อ้างอิง) · 1.00 · 6.00 ทศนิยม 2 ตำแหน่ง คั่นหลักพัน",
+   "actual": "[\"21,176.75\",\"50.00\",\"16,250.00\",\"715.00\",\"6.00\",\"3,750.00\",\"91.00\",\"70.00\",\"65.00\",\"70.00\",\"89.75\",\"120.00\",\"2,656.50\",\"209.75\",\"110.00\",\"2,500.00\",\"45.50\",\"89.75\",\"120.00\",\"1.00\"] · ประเมินใหม่จากหลักฐานที่บันทึก: สคริปต์รันแรกตัดสิน Fail เพราะ hard-code ค่าคาดหวังของ Run 1 (331/16,550.00/16) แต่ UI ตรงกับ SQL อ้างอิงของ 203 (ก๋วยเตี๋ยวเรือ 325/16,250.00) ทุกค่า — แก้สคริปต์แล้ว (OBS-RT-03)",
+   "ev": "",
+   "at": "2026-12-09 09:47:37",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-119/UC05-56",
+   "status": "Pass",
+   "expected": "360px รายงานวันนี้: ไม่ล้นแนวนอน ตัวเลขไม่ถูกตัด แสดงครบ",
+   "actual": "ox=false cut=0 25/2/21,226.75 บาท",
+   "ev": "uc05_56_360.png",
+   "at": "2026-12-09 09:47:51",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-119/UC05-57",
+   "status": "Pass",
+   "expected": "1280px รายงานวันนี้: ไม่ล้นแนวนอน ตัวเลขไม่ถูกตัด แสดงครบ",
+   "actual": "ox=false cut=0 25/2/21,226.75 บาท",
+   "ev": "uc05_57_1280.png",
+   "at": "2026-12-09 09:48:00",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-119/UC05-58",
+   "status": "Pass",
+   "expected": "ไม่มี CSP violation ไม่มี console error จากรายงาน CSP header เดิม",
+   "actual": "csp violations=0 console=[] header same=true",
+   "ev": "",
+   "at": "2026-12-09 09:48:20",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-111",
+   "status": "Pass",
+   "expected": "วันนี้ (ไทย) ตรง SQL อ้างอิง 2026-12-09 09:44:41: 25 บิล / 2 ลูกค้า / 21,226.75 · ก๋วยเตี๋ยวเรือแถวเดียว Σqty ทุกชุด (12 ชุด) = 325 × 50.00 = 16,250.00 · สรุป = Σลูกค้า = Σเมนู",
+   "actual": "UI 25/2/21,226.75 บาท · ก๋วยเตี๋ยวเรือ rows=[[\"ก๋วยเตี๋ยวเรือ\",\"325\",\"16,250.00\"]] · Σcust=21,226.75 Σmenu=21,226.75 · cust=[[\"Mock User A\",\"uc02.user.a@example.com\",\"24\",\"21,176.75\"],[\"Mock User B\",\"uc02.user.b@example.com\",\"1\",\"50.00\"]] · menu=[[\"ก๋วยเตี๋ยวเรือ\",\"325\",\"16,250.00\"],[\"ข้าวกะเพราหมูสับไข่ดาว\",\"13\",\"715.00\"],[\"น้ำเปล่า\",\"6\",\"6.00\"],[\"ชุดสุกี้รวมมิตร (Party Set)\",\"3\",\"3,750.00\"],[\"ส้มตำไทย\",\"2\",\"91.00\"],[\"ชาไทยเย็น\",\"2\",\"70.00\"],[\"ข้าวผัดกุ้ง\",\"1\",\"65.00\"],[\"ผัดไทยกุ้งสด\",\"1\",\"70.00\"],[\"ไก่ทอดหาดใหญ่ (3 ชิ้น) & ข้าวเหนียว\",\"1\",\"89.75\"],[\"ข้าวมันไก่ต้ม-ทอด ผสม พิเศษ เพิ่มเลือด เพิ่มตับ ไม่ใส่ผักชี (ชื่อยาวมากเพื่อทดสอบการตัดบรรทัด)\",\"1\",\"120.00\"]] · ประเมินใหม่จากหลักฐานที่บันทึก: สคริปต์รันแรกตัดสิน Fail เพราะ hard-code ค่าคาดหวังของ Run 1 (331/16,550.00/16) แต่ UI ตรงกับ SQL อ้างอิงของ 203 (ก๋วยเตี๋ยวเรือ 325/16,250.00) ทุกค่า — แก้สคริปต์แล้ว (OBS-RT-03)",
+   "ev": "uc05_today_1280.png,uc05_ui_today.json,report_reference_sql.json",
+   "at": "2026-12-09 09:47:36",
+   "ac": "4 Regression RG-01…RG-07"
+  },
+  {
+   "tc": "UC06-112",
+   "status": "Pass",
+   "expected": "รายงาน (วันนี้ และ R9) ไม่มีชื่อตัวเลือก/ตัวคั่น \" · \"/คอลัมน์ตัวเลือก · R9 = 3/2/2,866.25 (A 2/2,656.50, B 1/209.75)",
+   "actual": "found today=[] R9=[] heads=[\"ชื่อ-สกุล\",\"อีเมล\",\"จำนวนบิล\",\"ยอดรวม (บาท)\",\"ชื่อเมนู\",\"จำนวนที่สั่งรวม\",\"ยอดรวม (บาท)\"]",
+   "ev": "uc05_R9.png,uc05_today_1280.png",
+   "at": "2026-12-09 09:47:36",
+   "ac": "4 Regression RG-01…RG-07"
+  },
+  {
+   "tc": "UC06-113",
+   "status": "Pass",
+   "expected": "admin RPC วันนี้: คีย์บนสุด {from,to,timezone,summary,by_customer,by_menu} ไม่มีคีย์ใหม่ · by_menu ไม่มีฟิลด์ตัวเลือก · เมนู 4 แถวเดียว",
+   "actual": "keys=by_customer,by_menu,from,summary,timezone,to by_menu keys=menu_item_id,name,total_amount,total_qty menu4 rows=1 [{\"name\":\"ก๋วยเตี๋ยวเรือ\",\"total_qty\":325,\"menu_item_id\":4,\"total_amount\":16250}] · A: HTTP 400 det=UC05_FORBIDDEN msg=ไม่มีสิทธิ์ดูรายงาน",
+   "ev": "uc05_rpc_today.json,uc05_rpc_R9.json",
+   "at": "2026-12-09 09:47:24",
+   "ac": "4 Regression RG-01…RG-07"
+  },
+  {
+   "tc": "UC06-114",
+   "status": "Pass",
+   "expected": "SQL อ้างอิง group by menu_item_id (เมนู 4 รวมทุกตัวเลือก) ตรง UI ของ UC06-111",
+   "actual": "SQL m=[[4,325,16250],[1,13,715],[8,6,6],[10,3,3750],[5,2,91],[9,2,70],[2,1,65],[3,1,70],[6,1,89.75],[7,1,120]] (at 2026-12-09 09:44:41 ICT) vs UI menuRows",
+   "ev": "report_reference_sql.json,uc05_ui_today.json",
+   "at": "2026-12-09 09:47:36",
+   "ac": "4 Regression RG-01…RG-07"
+  },
+  {
+   "tc": "UC06-106",
+   "status": "Pass",
+   "expected": "(TC v1.3) unique เดิม (order_id, menu_item_id) ไม่มีแล้ว · unique ใหม่ + option_set_key มีอยู่ · คอลัมน์เดิมเหมือนเดิม · คอลัมน์ใหม่ nullable หรือ NOT NULL DEFAULT '' ก็ได้ · บิลเดิมคีย์ '' · CHECK/FK คงอยู่",
+   "actual": "unique เดิมหาย=True · unique ใหม่=['order_items_order_menu_optset_uniq: CREATE UNIQUE INDEX order_items_order_menu_optset_uniq ON public.order_items USING btree (order_id, menu_item_id, option_set_key)'] =True · คอลัมน์เดิม 7 ตัวตรง db/006=True · คอลัมน์ใหม่=[\"option_set_key:text:NO:''::text\"] (NOT NULL DEFAULT '' = ยอมรับตาม v1.3)=True · CHECK/FK=True · baseline_keys=[''] · schema เหมือน Run 1 (ไม่มี migration ใหม่)",
+   "ev": "snapshot_before.json",
+   "ac": "4 Regression RG-01…RG-07",
+   "at": "2026-12-09 09:23:17.900"
+  },
+  {
+   "tc": "UC06-107",
+   "status": "Pass",
+   "expected": "md5 บิล baseline 6 บิล/12 แถว ไม่เปลี่ยน · คีย์ชุดตัวเลือกบิลเดิมว่าง · ไม่มี snapshot ตัวเลือกของบิลเดิม",
+   "actual": "md5 ก่อนรอบ (2026-12-09 09:23:17.900) = หลัง cleanup (2026-12-09 09:54:10.000) ทุกบิล=True · 6 บิล 12 แถว · option_set_key distinct=[''] · order_item_options หลัง cleanup=0",
+   "ev": "snapshot_before.json,snapshot_after.json",
+   "ac": "4 Regression RG-01…RG-07",
+   "at": "2026-12-09 09:54:10.000"
+  },
+  {
+   "tc": "UC06-120",
+   "status": "Pass",
+   "expected": "ก่อนรอบ = baseline ของ UC06 Run 1 · หลัง cleanup = ก่อนรอบทุกค่า · mock ลบหมด · ไม่มี DROP/TRUNCATE/ALTER",
+   "actual": "ก่อนรอบ 2026-12-09 09:23:17.900 = UC06 Run 1 หลัง cleanup (09:10:08) ทุก key · หลัง cleanup 2026-12-09 09:54:10.000: diff keys=[] · users/profiles 4/4 orders/items 6/12 options 0 app_admins 2 menu 12/10/1781.25 master_md5 c7a13594e2ca9724b64f69117881aaf6 · ลบ 26 บิล/52 รายการ/52 ตัวเลือก (09:54:00) + mock admin (09:54:08) · คำสั่งเขียน: INSERT mock admin, UPDATE is_active (window), DELETE ตาม id เท่านั้น",
+   "ev": "snapshot_before.json,snapshot_after.json,snapshot_diff.json,mock_orders_before_cleanup.json",
+   "ac": "4 Regression RG-01…RG-07",
+   "at": "2026-12-09 09:54:10.000"
+  },
+  {
+   "tc": "UC06-126",
+   "status": "Pass",
+   "expected": "FK ทุกตัวที่ชี้ไปยังตัวเลือก/กลุ่ม/ตารางเชื่อม confdeltype ≠ c · order_items → orders (cascade เดิม) ไม่เปลี่ยน",
+   "actual": "FK → Master: ['menu_item_option_groups.menu_item_option_groups_option_group_id_fkey -> menu_option_groups del=r', 'menu_options.menu_options_option_group_id_fkey -> menu_option_groups del=r', 'order_item_options.order_item_options_option_fk -> menu_options del=r', 'order_item_options.order_item_options_option_group_id_fkey -> menu_option_groups del=r'] · order_items → orders del=c (เดิม)",
+   "ev": "snapshot_before.json",
+   "ac": "4 Regression RG-01…RG-07",
+   "at": "2026-12-09 09:23:17.900"
+  },
+  {
+   "tc": "UC06-127",
+   "status": "Pass",
+   "expected": "ตัวเลือกจริง 8 ตัวอยู่ครบ (น้ำ/แห้งกลับ active หลังหน้าต่าง) · ไม่มีการลบตัวเลือก · client DELETE ไม่ได้",
+   "actual": "หลังรอบ: 8 ตัวเลือก active=[1, 2, 3, 4, 5, 6, 7, 8] · master_md5 ก่อนรอบ=ก่อนหน้าต่าง=หลังหน้าต่าง=หลัง cleanup (c7a13594e2ca9724b64f69117881aaf6) · grants ไม่มี DELETE · ไม่มีฟังก์ชันที่ลบ menu_options (0) · 076–078 DELETE ถูกปฏิเสธ",
+   "ev": "snapshot_after.json,sql_checks_during.json,window_log.json",
+   "ac": "4 Regression RG-01…RG-07",
+   "at": "2026-12-09 09:54:10.000"
+  },
+  {
+   "tc": "UC06-010",
+   "status": "Pass",
+   "expected": "ไม่ล็อกอิน: dialog เลือกได้ เพิ่ม \"เส้นเล็ก · น้ำ\" ได้ · ยืนยัน → ให้ล็อกอินก่อน ไม่มีบิล",
+   "actual": "ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท | 1 ชิ้น 50.00 บาท badge 1 · guard=\"กรุณาเข้าสู่ระบบก่อนยืนยันคำสั่งซื้อ\" · place_order requests=0",
+   "ev": "ui_010_anon_guard.png",
+   "at": "2026-12-09 09:28:24",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-018",
+   "status": "Pass",
+   "expected": "ทุกคลิกมีตัวที่เลือกในกลุ่มนั้น 1 ตัวพอดี อีกกลุ่มไม่ถูกกระทบ ปุ่มใช้ได้เมื่อครบ",
+   "actual": "1:[1][]okX 2:[2][]okX 3:[3][]okX 4:[4][]okX 5:[5][]okX 6:[6][]okX 1:[1][]okX 7:[1][7]ok✓ 8:[1][8]ok✓ 7:[1][7]ok✓",
+   "ev": "",
+   "at": "2026-12-09 09:28:35",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-019",
+   "status": "Pass",
+   "expected": "เปิดใหม่หลังเพิ่ม/หลังยกเลิก: ไม่มีค่าเลือกค้าง ปุ่มใช้ไม่ได้",
+   "actual": "after add: none=true dis=true; after cancel: none=true dis=true",
+   "ev": "",
+   "at": "2026-12-09 09:28:42",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-022",
+   "status": "Pass",
+   "expected": "N3+S2 ครบ แล้ว outside → dialog ปิด ตะกร้าว่าง",
+   "actual": "open=false cart= | 0 ชิ้น 0.00 บาท badge 0",
+   "ev": "",
+   "at": "2026-12-09 09:28:55",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-023",
+   "status": "Pass",
+   "expected": "เลือกบางส่วน (N1) แล้วยกเลิก/Esc/คลิกนอก: ปิด ไม่เพิ่ม เปิดใหม่ไม่เหลือ N1",
+   "actual": "cancel: open=false empty=true reopenN1=false; esc: open=false empty=true reopenN1=false; outside: open=false empty=true reopenN1=false",
+   "ev": "",
+   "at": "2026-12-09 09:29:05",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-024",
+   "status": "Pass",
+   "expected": "ตะกร้าเดิม (กะเพรา×1 + เส้นเล็ก·น้ำ×1) ไม่เปลี่ยนทั้ง 3 วิธี: 2 บรรทัด qty 1 รวม 2 ชิ้น 105.00",
+   "actual": "cancel: ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท | 2 ชิ้น 105.00 บาท badge 2 || esc: ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท | 2 ชิ้น 105.00 บาท badge 2 || outside: ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท | 2 ชิ้น 105.00 บาท badge 2",
+   "ev": "",
+   "at": "2026-12-09 09:29:18",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-025",
+   "status": "Pass",
+   "expected": "ยืนยันแล้วเปิดใหม่+Esc: บรรทัดเดียว qty 1",
+   "actual": "ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · แห้ง] x1=50.00 บาท | 1 ชิ้น 50.00 บาท badge 1",
+   "ev": "",
+   "at": "2026-12-09 09:29:25",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-026",
+   "status": "Pass",
+   "expected": "เมนูอื่น 9 เมนู: กด 1 ครั้งเพิ่ม qty 1 ทันที ไม่มี dialog ราคา 55.00…1,250.00",
+   "actual": "id1:55.00 บาท dlg=0 id2:65.00 บาท dlg=0 id3:70.00 บาท dlg=0 id5:45.50 บาท dlg=0 id6:89.75 บาท dlg=0 id7:120.00 บาท dlg=0 id8:1.00 บาท dlg=0 id9:35.00 บาท dlg=0 id10:1,250.00 บาท dlg=0",
+   "ev": "",
+   "at": "2026-12-09 09:29:53",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-027",
+   "status": "Pass",
+   "expected": "กะเพรา ×3 → บรรทัดเดียว qty 3 165.00 ไม่มี dialog",
+   "actual": "ข้าวกะเพราหมูสับไข่ดาว x3=165.00 บาท | 3 ชิ้น 165.00 บาท badge 3 dlg=0",
+   "ev": "",
+   "at": "2026-12-09 09:29:57",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-028",
+   "status": "Pass",
+   "expected": "บรรทัดกะเพรา/น้ำเปล่าไม่มีข้อความตัวเลือก ไม่มี \" · \"/undefined/null",
+   "actual": "\"ข้าวกะเพราหมูสับไข่ดาว\\n55.00 บาท x 3\\n165.00 บาท\" ; \"น้ำเปล่า\\n1.00 บาท x 1\\n1.00 บาท\"",
+   "ev": "",
+   "at": "2026-12-09 09:29:58",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-029",
+   "status": "Pass",
+   "expected": "ไม่มีการ์ด id 11/12",
+   "actual": "card ids=1,2,3,4,5,6,7,8,9,10",
+   "ev": "",
+   "at": "2026-12-09 09:28:24",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-031",
+   "status": "Pass",
+   "expected": "\"เส้นเล็ก · น้ำ\" qty 2 (100.00), \"บะหมี่กลม · แห้ง\" qty 1 · 3 ชิ้น 150.00",
+   "actual": "ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x2=100.00 บาท; ก๋วยเตี๋ยวเรือ [บะหมี่กลม · แห้ง] x1=50.00 บาท | 3 ชิ้น 150.00 บาท badge 3",
+   "ev": "",
+   "at": "2026-12-09 09:30:19",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-032",
+   "status": "Pass",
+   "expected": "3 บรรทัดแยก qty 1 · 3 ชิ้น 150.00",
+   "actual": "ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นเล็ก · แห้ง] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · น้ำ] x1=50.00 บาท | 3 ชิ้น 150.00 บาท badge 3",
+   "ev": "",
+   "at": "2026-12-09 09:30:40",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-034",
+   "status": "Pass",
+   "expected": "บรรทัด 100.00/150.00/50.00 @50.00 · 6 ชิ้น 300.00",
+   "actual": "ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x2=100.00 บาท; ก๋วยเตี๋ยวเรือ [วุ้นเส้น · แห้ง] x3=150.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นหมี่ · น้ำ] x1=50.00 บาท | 6 ชิ้น 300.00 บาท badge 6",
+   "ev": "",
+   "at": "2026-12-09 09:34:35",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-035",
+   "status": "Pass",
+   "expected": "รีเฟรช → ตะกร้าว่าง ไม่มีบิล",
+   "actual": "before=ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x1=50.00 บาท; ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · แห้ง] x1=50.00 บาท; ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท | 3 ชิ้น 155.00 บาท badge 3 after= | 0 ชิ้น 0.00 บาท badge 0 newOrders=0",
+   "ev": "",
+   "at": "2026-12-09 09:34:54",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-036",
+   "status": "Pass",
+   "expected": "\"เส้นใหญ่ · น้ำ\" qty 2 (100.00) + กะเพรา qty 3 (165.00) · 5 ชิ้น 265.00",
+   "actual": "ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · น้ำ] x2=100.00 บาท; ข้าวกะเพราหมูสับไข่ดาว x3=165.00 บาท | 5 ชิ้น 265.00 บาท badge 5",
+   "ev": "",
+   "at": "2026-12-09 09:35:10",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-038",
+   "status": "Pass",
+   "expected": "K02 total 261.00 · id1 2/110 · id4 3/150 วุ้นเส้น+แห้ง · id8 1/1 · เมนู 1,8 ไม่มีตัวเลือก",
+   "actual": "order=[{\"id\":\"00a9f772-ee38-4d05-8ef3-0ce3c8829b53\",\"user_id\":\"a8d807b4-7b9b-4b44-ad93-dbd2dfc716fd\",\"status\":\"confirmed\",\"total\":261,\"created_at\":\"2026-12-09T02:36:11.022504+00:00\"}] items=[{\"id\":163,\"menu_item_id\":1,\"name_snapshot\":\"ข้าวกะเพราหมูสับไข่ดาว\",\"unit_price_snapshot\":55,\"qty\":2,\"line_total\":110,\"option_set_key\":\"\",\"order_item_options\":[]},{\"id\":164,\"menu_item_id\":4,\"name_snapshot\":\"ก๋วยเตี๋ยวเรือ\",\"unit_price_snapshot\":50,\"qty\":3,\"line_total\":150,\"option_set_key\":\"5,8\",\"order_item_options\":[{\"option_id\":5,\"option_group_id\":1,\"group_name_snapshot\":\"ชนิดเส้น\",\"option_name_snapshot\":\"วุ้นเส้น\"},{\"option_id\":8,\"option_group_id\":2,\"group_name_snapshot\":\"น้ำ/แห้ง\",\"option_name_snapshot\":\"แห้ง\"}]},{\"id\":165,\"menu_item_id\":8,\"name_snapshot\":\"น้ำเปล่า\",\"unit_price_snapshot\":1,\"qty\":1,\"line_total\":1,\"option_set_key\":\"\",\"order_item_options\":[]}]",
+   "ev": "",
+   "at": "2026-12-09 09:36:13",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-041",
+   "status": "Pass",
+   "expected": "บิลของ B 50.00 qty 1 เส้นใหญ่/น้ำ · ไม่มีผลกับ A",
+   "actual": "order=[{\"id\":\"a303af91-8114-4cf4-96ce-20cec1a93864\",\"user_id\":\"a75d00df-9adb-4313-aee9-4043e6aee29d\",\"status\":\"confirmed\",\"total\":50,\"created_at\":\"2026-12-09T02:37:07.81648+00:00\"}] items=[{\"id\":169,\"menu_item_id\":4,\"name_snapshot\":\"ก๋วยเตี๋ยวเรือ\",\"unit_price_snapshot\":50,\"qty\":1,\"line_total\":50,\"option_set_key\":\"2,7\",\"order_item_options\":[{\"option_id\":2,\"option_group_id\":1,\"group_name_snapshot\":\"ชนิดเส้น\",\"option_name_snapshot\":\"เส้นใหญ่\"},{\"option_id\":7,\"option_group_id\":2,\"group_name_snapshot\":\"น้ำ/แห้ง\",\"option_name_snapshot\":\"น้ำ\"}]}] A new=0",
+   "ev": "",
+   "at": "2026-12-09 09:37:10",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-042",
+   "status": "Pass",
+   "expected": "คลิกยืนยัน ≥3 ครั้งใน 300ms → บิลเดียว แถวเดียว qty 1 ตะกร้าล้าง",
+   "actual": "newOrders=1 items=[[4,1,\"1,7\"]] cart= | 0 ชิ้น 0.00 บาท badge 0",
+   "ev": "",
+   "at": "2026-12-09 09:36:30",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-125",
+   "status": "Info",
+   "expected": "ไม่มีปุ่มลบ · ถ้ามีปุ่มลด: ลดจน 0 บรรทัดหาย · ทำไม่ได้ = Info + Backlog (BL-UC06-CARTLINE)",
+   "actual": "ปุ่มในบรรทัดตะกร้า=[] (ไม่มีปุ่มลบและไม่มีปุ่มลดจำนวน → ลดเป็น 0 ไม่ได้; ล้างได้ด้วยรีเฟรชเท่านั้น) · ก๋วยเตี๋ยวเรือ [เส้นเล็ก · น้ำ] x2=100.00 บาท; ข้าวกะเพราหมูสับไข่ดาว x1=55.00 บาท | 3 ชิ้น 155.00 บาท badge 3 → Info อ้าง BL-UC06-CARTLINE",
+   "ev": "ui_125_cart_no_buttons.png",
+   "at": "2026-12-09 09:35:25",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-001",
+   "status": "Pass",
+   "expected": "2 กลุ่ม \"ชนิดเส้น\" ก่อน \"น้ำ/แห้ง\" ชื่อตรง ไม่มีช่องว่าง · active (กลุ่มไม่มี is_active ตาม Q6) · ต้องเลือก",
+   "actual": "HTTP 200 [{\"id\":1,\"name\":\"ชนิดเส้น\",\"sort\":10,\"req\":true,\"keys\":\"id/code/name/is_required/sort_order/created_at\"},{\"id\":2,\"name\":\"น้ำ/แห้ง\",\"sort\":20,\"req\":true,\"keys\":\"id/code/name/is_required/sort_order/created_at\"}] · ไม่มีคอลัมน์จำนวนที่ต้องเลือก ใช้ is_required=true + เลือกได้ 1 (radio) — กลุ่มไม่มี is_active (ยอมรับตาม Q6/201)",
+   "ev": "ac1_master_anon.json",
+   "at": "2026-12-09 09:38:42",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-002",
+   "status": "Pass",
+   "expected": "6 ตัว: เส้นเล็ก, เส้นใหญ่, บะหมี่กลม, บะหมี่แบน, วุ้นเส้น, เส้นหมี่ · ลำดับไม่ซ้ำ · active",
+   "actual": "[[1,\"เส้นเล็ก\",10,true],[2,\"เส้นใหญ่\",20,true],[3,\"บะหมี่กลม\",30,true],[4,\"บะหมี่แบน\",40,true],[5,\"วุ้นเส้น\",50,true],[6,\"เส้นหมี่\",60,true]]",
+   "ev": "ac1_master_anon.json",
+   "at": "2026-12-09 09:38:42",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-003",
+   "status": "Pass",
+   "expected": "2 ตัว น้ำ, แห้ง · ลำดับไม่ซ้ำ · active",
+   "actual": "[[7,\"น้ำ\",10,true],[8,\"แห้ง\",20,true]]",
+   "ev": "ac1_master_anon.json",
+   "at": "2026-12-09 09:38:42",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-004",
+   "status": "Pass",
+   "expected": "รวม 8 (6+2) ไม่มีชื่อซ้ำในกลุ่ม ไม่มีตัวเลือกไร้กลุ่ม",
+   "actual": "n=8 dup=false orphan=0",
+   "ev": "ac1_master_anon.json",
+   "at": "2026-12-09 09:38:42",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-005",
+   "status": "Pass",
+   "expected": "เมนู 4 ผูก 2 กลุ่ม · เมนูอื่นไม่มีแถวเชื่อม",
+   "actual": "HTTP 200 [[4,1],[4,2]]",
+   "ev": "ac1_master_anon.json",
+   "at": "2026-12-09 09:38:42",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-039",
+   "status": "Pass",
+   "expected": "1 บิล 600.00 · 12 แถวเมนู 4 คู่ไม่ซ้ำครบ 12 · 50.00/50.00",
+   "actual": "id=b3c6ecd5-7f6a-4c11-b1d0-fe7ef42af5f9 total=600 rows=12 pairs=1+7,1+8,2+7,2+8,3+7,3+8,4+7,4+8,5+7,5+8,6+7,6+8 keys=1,7|1,8|2,7|2,8|3,7|3,8|4,7|4,8|5,7|5,8|6,7|6,8",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:38:44",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-043",
+   "status": "Pass",
+   "expected": "2 ครั้งสำเร็จ (ลำดับสลับ) 50.00 snapshot เส้นหมี่/แห้ง เหมือนกัน",
+   "actual": "a=e0342c8a-6993-4136-9545-24e04389ba24 50 ชนิดเส้น=เส้นหมี่,น้ำ/แห้ง=แห้ง key=6,8 | b=c8286392-eb2c-41a4-bd35-0d4a4e4c731a 50 ชนิดเส้น=เส้นหมี่,น้ำ/แห้ง=แห้ง key=6,8",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:38:49",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-044",
+   "status": "Pass",
+   "expected": "1 แถวเมนู 1 qty 3 165.00",
+   "actual": "id=aa102276-f7c2-4d71-9579-684643244df2 items=[[1,3,165,\"\"]] err=",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:38:51",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-046",
+   "status": "Pass",
+   "expected": "สำเร็จ 4,950.00 qty 99",
+   "actual": "id=a3c848b7-3194-487a-8112-eacb90929c9d total=4950 ",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:38:55",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-047",
+   "status": "Pass",
+   "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+   "actual": "qty 100: HTTP 400 P0001 \"จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99\" det=UC03_BAD_QTY 347ms rowsSame=true",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:39:00",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-048",
+   "status": "Pass",
+   "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+   "actual": "qty 0: HTTP 400 P0001 \"จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99\" det=UC03_BAD_QTY 293ms rowsSame=true || qty -1: HTTP 400 P0001 \"จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99\" det=UC03_BAD_QTY 277ms rowsSame=true || qty 1.5: HTTP 400 P0001 \"จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99\" det=UC03_BAD_QTY 802ms rowsSame=true || qty \"2\": HTTP 400 P0001 \"จำนวนที่สั่งไม่ถูกต้อง\" det=UC03_BAD_QTY 792ms rowsSame=true || qty null: HTTP 400 P0001 \"จำนวนที่สั่งไม่ถูกต้อง\" det=UC03_BAD_QTY 278ms rowsSame=true || no qty: HTTP 400 P0001 \"จำนวนที่สั่งไม่ถูกต้อง\" det=UC03_BAD_QTY 383ms rowsSame=true",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:39:27",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-049",
+   "status": "Pass",
+   "expected": "1 บิล 9,900.00 · 2 แถว qty 99 4,950.00",
+   "actual": "id=0521001a-7194-4ff2-b8f5-694090f8cf0e total=9900 ",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:39:29",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-050",
+   "status": "Pass",
+   "expected": "รวม 120 > 99 → ปฏิเสธทั้งบิล (R,G)",
+   "actual": "60+60 same set: HTTP 400 P0001 \"จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99\" det=UC03_BAD_QTY 823ms rowsSame=true",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:39:33",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-051",
+   "status": "Pass",
+   "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+   "actual": "no option_ids: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 301ms rowsSame=true",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:39:36",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-052",
+   "status": "Pass",
+   "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+   "actual": "[]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 282ms rowsSame=true",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:39:39",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-053",
+   "status": "Pass",
+   "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+   "actual": "null: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 281ms rowsSame=true",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:39:43",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-054",
+   "status": "Pass",
+   "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+   "actual": "[N1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 802ms rowsSame=true",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:39:47",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-055",
+   "status": "Pass",
+   "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+   "actual": "[S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 287ms rowsSame=true",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:39:50",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-056",
+   "status": "Pass",
+   "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+   "actual": "[N1,N2,S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 276ms rowsSame=true",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:39:53",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-057",
+   "status": "Pass",
+   "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+   "actual": "[N1,S1,S2]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 284ms rowsSame=true",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:39:57",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-058",
+   "status": "Pass",
+   "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+   "actual": "[N1,N2,S1,S2]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 287ms rowsSame=true || all 8: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 755ms rowsSame=true",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:40:03",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-059",
+   "status": "Pass",
+   "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+   "actual": "[N1,N1,S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 303ms rowsSame=true || [N1,S1,S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 288ms rowsSame=true",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:40:12",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-060",
+   "status": "Pass",
+   "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+   "actual": "[S1,S2]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 328ms rowsSame=true || [N1,N2]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 291ms rowsSame=true",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:40:20",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-062",
+   "status": "Pass",
+   "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+   "actual": "[N1,999999]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 293ms rowsSame=true || [999999,S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 290ms rowsSame=true || [999999,888888]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 778ms rowsSame=true",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:40:31",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-063",
+   "status": "Pass",
+   "expected": "ปฏิเสธทั้งบิล (R,G) ไม่มี 500/timeout",
+   "actual": "[0,S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 318ms rowsSame=true || [-1,S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 807ms rowsSame=true || [1.5,S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 281ms rowsSame=true || [\"1\",S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 289ms rowsSame=true || [null,S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 312ms rowsSame=true || [true,S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 279ms rowsSame=true || [{},S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 295ms rowsSame=true || [[N1],S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 295ms rowsSame=true || [2147483648,S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 291ms rowsSame=true || [9223372036854775808,S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 284ms rowsSame=true || \"1,7\": HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 286ms rowsSame=true || {}: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 281ms rowsSame=true || 1: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 290ms rowsSame=true",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:41:08",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-064",
+   "status": "Pass",
+   "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+   "actual": "[\"1 OR 1=1\",S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 301ms rowsSame=true || [\"1'--\",S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 291ms rowsSame=true",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:41:13",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-065",
+   "status": "Pass",
+   "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+   "actual": "m1 [N1,S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 295ms rowsSame=true || m3 [N1,S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 792ms rowsSame=true || m8 [S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 277ms rowsSame=true || m10 [N1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 334ms rowsSame=true",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:41:24",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-066",
+   "status": "Pass",
+   "expected": "ปฏิเสธทั้งบิล (atomic) ก๋วยเตี๋ยวที่ถูกต้องไม่ถูกบันทึก",
+   "actual": "m4 ok + m3 with opts: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 281ms rowsSame=true",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:41:27",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-067",
+   "status": "Pass",
+   "expected": "ปฏิเสธทั้งบิล (atomic) กะเพราไม่ถูกบันทึก",
+   "actual": "m1 ok + m4 [N1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 282ms rowsSame=true",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:41:29",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-068",
+   "status": "Pass",
+   "expected": "เมนูไม่มีกลุ่ม options []/null/ไม่ใส่ → สำเร็จ 1 บิล/กรณี 55.00 (และเมนู 8 = 1.00) ไม่มีตัวเลือก",
+   "actual": "m1 []: c91b6fbc 55 | m1 null: 12046e3b 55 | m1 omitted: 508c497a 55 | m8 []: 960ea22f 1 | m8 null: 130ea674 1 | m8 omitted: 66a41bef 1",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:41:35",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-069",
+   "status": "Pass",
+   "expected": "(ก) ปฏิเสธ (R,G) หรือ (ข) สำเร็จโดยไม่เชื่อค่าปลอม: A, confirmed, now, 50.00, ชื่อ/snapshot จาก Master",
+   "actual": "HTTP 404 {\"code\":\"PGRST202\",\"details\":\"Searched for the function public.place_order with parameters items, status, total, user_id or with a single unnamed json/jsonb parameter, but no matches were found in the || line-level only: HTTP 200 \"93c613bb-6cca-4898-9adb-f6bb5d76344d\" → (ข) สำเร็จ id=93c613bb-6cca-4898-9adb-f6bb5d76344d user=A status=confirmed created_age=1s total=50 item=[{\"id\":195,\"menu_item_id\":4,\"name_snapshot\":\"ก๋วยเตี๋ยวเรือ\",\"unit_price_snapshot\":50,\"qty\":1,\"line_total\":50,\"option_set_key\":\"1,7\",\"order_item_options\":[{\"option_id\":1,\"option_group_id\":1,\"group_name_snapshot\":\"ชนิดเส้น\",\"option_name_snapshot\":\"เส้นเล็ก\"},{\"option_id\":7,\"option_group_id\":2,\"group_name_snapshot\":\"น้ำ/แห้ง\",\"option_name_snapshot\":\"น้ำ\"}]}]",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:41:36",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-070",
+   "status": "N/A",
+   "expected": "ถ้า payload เป็นอาร์เรย์ id ล้วน = N/A",
+   "actual": "UC06-OD1: option_ids เป็นอาร์เรย์ id ล้วน (ไม่มีวัตถุ {id,name}) → ไม่เกี่ยวข้อง (N/A)",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:41:36",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-071",
+   "status": "N/A",
+   "expected": "ถ้า payload ไม่มี group id = N/A",
+   "actual": "UC06-OD1: payload ไม่มี group id (ฝั่ง server หา group จาก option id เอง) → N/A",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:41:36",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-072",
+   "status": "Pass",
+   "expected": "anon → 401/403/42501 ไม่มีแถวใหม่",
+   "actual": "anon [N1,S1]: HTTP 401 42501 \"permission denied for function place_order\" det= 285ms rowsSame=true G✘message ไม่ใช่ภาษาไทย/raw:place_order",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:41:39",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-073",
+   "status": "Pass",
+   "expected": "ปฏิเสธทั้งบิล (R,G) ภายใน 10 วินาที ไม่ 5xx",
+   "actual": "1000 ids: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 308ms rowsSame=true || 51 lines: HTTP 400 P0001 \"รายการสั่งซื้อมากเกินไป\" det=UC03_BAD_ITEMS 385ms rowsSame=true",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:41:45",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-076",
+   "status": "Pass",
+   "expected": "anon: 9 คำสั่งเขียน Master/ตารางเชื่อม ถูกปฏิเสธทั้งหมด · Master เท่าเดิม",
+   "actual": "POST menu_option_groups: 401 42501 | PATCH menu_option_groups?id=eq.1: 401 42501 | DELETE menu_option_groups?id=gt.0: 401 42501 | POST menu_options: 401 42501 | PATCH menu_options?id=eq.5: 401 42501 | DELETE menu_options?id=gt.0: 401 42501 | POST menu_item_option_groups: 401 42501 | PATCH menu_item_option_groups?menu_item_id=eq.4: 401 42501 | DELETE menu_item_option_groups?menu_item_id=gt.0: 401 42501 · Master same=true",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:42:21",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-077",
+   "status": "Pass",
+   "expected": "A: 9 คำสั่งเขียน Master/ตารางเชื่อม ถูกปฏิเสธทั้งหมด · Master เท่าเดิม",
+   "actual": "POST menu_option_groups: 403 42501 | PATCH menu_option_groups?id=eq.1: 403 42501 | DELETE menu_option_groups?id=gt.0: 403 42501 | POST menu_options: 403 42501 | PATCH menu_options?id=eq.5: 403 42501 | DELETE menu_options?id=gt.0: 403 42501 | POST menu_item_option_groups: 403 42501 | PATCH menu_item_option_groups?menu_item_id=eq.4: 403 42501 | DELETE menu_item_option_groups?menu_item_id=gt.0: 403 42501 · Master same=true",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:42:25",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-078",
+   "status": "Pass",
+   "expected": "B: 9 คำสั่งเขียน Master/ตารางเชื่อม ถูกปฏิเสธทั้งหมด · Master เท่าเดิม",
+   "actual": "POST menu_option_groups: 403 42501 | PATCH menu_option_groups?id=eq.1: 403 42501 | DELETE menu_option_groups?id=gt.0: 403 42501 | POST menu_options: 403 42501 | PATCH menu_options?id=eq.5: 403 42501 | DELETE menu_options?id=gt.0: 403 42501 | POST menu_item_option_groups: 403 42501 | PATCH menu_item_option_groups?menu_item_id=eq.4: 403 42501 | DELETE menu_item_option_groups?menu_item_id=gt.0: 403 42501 · Master same=true",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:42:30",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-081",
+   "status": "Pass",
+   "expected": "A เห็นของ A (รวมตัวเลือก); A อ่าน K04 ของ B = []; B อ่าน K01 = []; B เห็นของ B; anon 401/[]",
+   "actual": "A K01 rows=2 opts=2,2; A→K04=0; B→K01=0; B K04 rows=1 opts=2; anon order_item_options=401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required pr; anon order_items=401; A all opts=50; B all opts=2",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:42:34",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-082",
+   "status": "Pass",
+   "expected": "A เขียน order_items/order_item_options ไม่ได้ · snapshot K01 เท่าเดิม",
+   "actual": "POST order_items: 403 42501 | PATCH order_items: 403 42501 | DELETE order_items: 403 42501 | POST order_item_options: 403 42501 | PATCH order_item_options: 403 42501 | DELETE order_item_options: 403 42501 · K01 same=true",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:42:37",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-085",
+   "status": "N/A",
+   "expected": "ถ้าไม่มีฟังก์ชันอื่นของ UC06 นอกจาก place_order = N/A",
+   "actual": "ฟังก์ชันใน public (SQL-RO): admin_order_report, handle_new_user, is_admin, place_order, set_updated_at — ไม่มีฟังก์ชันใหม่ของ UC06 → N/A",
+   "ev": "rest.log",
+   "at": "2026-12-09 09:42:37",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-079",
+   "status": "Pass",
+   "expected": "anon = A (200) เฉพาะ active 2 กลุ่ม 8 ตัว ปกติ/หลังคืนค่า (ช่วงปิดวุ้นเส้นไม่ได้รันซ้ำ; ระหว่างหน้าต่าง 123 anon เห็น 6 ตัว ไม่มี 7,8)",
+   "actual": "ปกติ: anon 200:2,200:8,200:2 A 200:2,200:8,200:2 same=true · หลังคืนค่า: anon=8 A=8",
+   "ev": "rest.log,ui2.log",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน",
+   "at": "2026-12-09 09:38:40"
+  },
+  {
+   "tc": "UC06-079/ปกติ",
+   "status": "Pass",
+   "expected": "anon = A (200) 2 กลุ่ม 8 ตัวเลือก active",
+   "actual": "anon 200:2,200:8,200:2 A 200:2,200:8,200:2 same=true",
+   "ev": "",
+   "at": "2026-12-09 09:42:31",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-079/หลังคืนค่า",
+   "status": "Pass",
+   "expected": "หลังคืนค่า anon/A เห็นครบ 8",
+   "actual": "anon=8 A=8",
+   "ev": "",
+   "at": "2026-12-09 09:38:40",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-089",
+   "status": "Pass",
+   "expected": "A เปิด #order/<K04 ของ B> → ไม่พบคำสั่งซื้อนี้ ไม่มีข้อมูล B · B เห็น \"เส้นใหญ่ · น้ำ\"",
+   "actual": "A msg=\"ไม่พบคำสั่งซื้อนี้ กลับไปรายการประวัติ\" leak=false detailHidden=true · B: ก๋วยเตี๋ยวเรือ เส้นใหญ่ · น้ำ 50.00 บาท × 1 50.00 บาท",
+   "ev": "ui_089_A_idor_K04.png",
+   "at": "2026-12-09 09:39:19",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-093",
+   "status": "Pass",
+   "expected": "360px: ข้อความตัวเลือกอ่านได้ ไม่ล้นแนวนอน ไม่ถูกตัด",
+   "actual": "ox=false opts=[{\"sw\":202,\"cw\":202,\"to\":\"clip\",\"ws\":\"normal\"},{\"sw\":210,\"cw\":210,\"to\":\"clip\",\"ws\":\"normal\"}] lines=เส้นเล็ก · น้ำ|บะหมี่กลม · แห้ง",
+   "ev": "ui_093_K01_360.png",
+   "at": "2026-12-09 09:39:31",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-095",
+   "status": "Pass",
+   "expected": "360x740: dialog อยู่ใน viewport ไม่ล้น · 8 ตัวเลือกกดได้ไม่ถูกตัด · ปุ่มยืนยัน/ยกเลิกถึงได้ (elementFromPoint) · เลือกและยืนยันได้",
+   "actual": "dlg={\"l\":19,\"r\":341,\"t\":128,\"b\":612,\"w\":322,\"h\":484} pageOx=false opts hit=8/8 cut=0 ok={\"inVp\":true,\"hit\":true} cancel={\"inVp\":true,\"hit\":true} centerOff=0.0 · added=ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · แห้ง] x1=50.00 บาท | 1 ชิ้น 50.00 บาท badge 1",
+   "ev": "ui_-095_360x740.png",
+   "at": "2026-12-09 09:39:40",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-096",
+   "status": "Pass",
+   "expected": "1280x800: dialog อยู่ใน viewport ไม่ล้น · 8 ตัวเลือกกดได้ไม่ถูกตัด · ปุ่มยืนยัน/ยกเลิกถึงได้ (elementFromPoint) · เลือกและยืนยันได้ · อยู่กลางจอ",
+   "actual": "dlg={\"l\":420,\"r\":860,\"t\":154,\"b\":646,\"w\":440,\"h\":492} pageOx=false opts hit=8/8 cut=0 ok={\"inVp\":true,\"hit\":true} cancel={\"inVp\":true,\"hit\":true} centerOff=0.0 · added=ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · แห้ง] x1=50.00 บาท | 1 ชิ้น 50.00 บาท badge 1",
+   "ev": "ui_-096_1280x800.png",
+   "at": "2026-12-09 09:39:48",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-097",
+   "status": "Pass",
+   "expected": "viewport เตี้ย 360x500 และ 740x360: เลือกครบและยืนยันได้",
+   "actual": "360x500: dlg={\"l\":19,\"r\":341,\"t\":12,\"b\":488,\"w\":322,\"h\":476} pageOx=false opts hit=8/8 cut=0 ok={\"inVp\":true,\"hit\":true} cancel={\"inVp\":true,\"hit\":true} centerOff=0.0 · added=ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · แห้ง] x1=50.00 บาท | 1 ชิ้น 50.00 บาท badge 1 · 740x360: dlg={\"l\":150,\"r\":590,\"t\":12,\"b\":348,\"w\":440,\"h\":336} pageOx=false opts hit=8/8 cut=0 ok={\"inVp\":true,\"hit\":true} cancel={\"inVp\":true,\"hit\":true} centerOff=0.0 · added=ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · แห้ง] x1=50.00 บาท | 1 ชิ้น 50.00 บาท badge 1",
+   "ev": "ui_097a_360x500.png,ui_097b_740x360.png",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน",
+   "at": "2026-12-09 09:40:04"
+  },
+  {
+   "tc": "UC06-097/360x500",
+   "status": "Pass",
+   "expected": "360x500: dialog อยู่ใน viewport ไม่ล้น · 8 ตัวเลือกกดได้ไม่ถูกตัด · ปุ่มยืนยัน/ยกเลิกถึงได้ (elementFromPoint) · เลือกและยืนยันได้",
+   "actual": "dlg={\"l\":19,\"r\":341,\"t\":12,\"b\":488,\"w\":322,\"h\":476} pageOx=false opts hit=8/8 cut=0 ok={\"inVp\":true,\"hit\":true} cancel={\"inVp\":true,\"hit\":true} centerOff=0.0 · added=ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · แห้ง] x1=50.00 บาท | 1 ชิ้น 50.00 บาท badge 1",
+   "ev": "ui_-097a_360x500.png",
+   "at": "2026-12-09 09:39:56",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-097/740x360",
+   "status": "Pass",
+   "expected": "740x360: dialog อยู่ใน viewport ไม่ล้น · 8 ตัวเลือกกดได้ไม่ถูกตัด · ปุ่มยืนยัน/ยกเลิกถึงได้ (elementFromPoint) · เลือกและยืนยันได้",
+   "actual": "dlg={\"l\":150,\"r\":590,\"t\":12,\"b\":348,\"w\":440,\"h\":336} pageOx=false opts hit=8/8 cut=0 ok={\"inVp\":true,\"hit\":true} cancel={\"inVp\":true,\"hit\":true} centerOff=0.0 · added=ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · แห้ง] x1=50.00 บาท | 1 ชิ้น 50.00 บาท badge 1",
+   "ev": "ui_-097b_740x360.png",
+   "at": "2026-12-09 09:40:04",
+   "ac": "(ข้อย่อย)"
+  },
+  {
+   "tc": "UC06-103",
+   "status": "Pass",
+   "expected": "ชื่อกลุ่ม/ตัวเลือก/บรรทัดตะกร้าเป็น text (childElementCount 0) ไม่มีแท็กจากข้อมูล",
+   "actual": "{\"names\":[0,0,0,0,0,0,0,0],\"legends\":[{\"first\":3,\"kids\":[\"opt-req: (เลือก 1)\"]},{\"first\":3,\"kids\":[\"opt-req: (เลือก 1)\"]}],\"bad\":0,\"pwn\":\"undefined\",\"title\":0,\"lineOpts\":[0]}",
+   "ev": "",
+   "at": "2026-12-09 09:40:33",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  },
+  {
+   "tc": "UC06-105",
+   "status": "Info",
+   "expected": "บันทึก a11y พื้นฐานของ dialog (Info)",
+   "actual": "{\"tag\":\"DIALOG\",\"role\":\"(native dialog → implicit role=dialog)\",\"ariaModal\":\"(showModal → modal)\",\"isModal\":true,\"labelledby\":\"opt-title-3\",\"label\":\"ก๋วยเตี๋ยวเรือ\",\"describedby\":\"opt-hint-3\",\"fieldsets\":2,\"legends\":[\"ชนิดเส้น (เลือก 1)\",\"น้ำ/แห้ง (เลือก 1)\"],\"status\":\"polite\"}",
+   "ev": "",
+   "at": "2026-12-09 09:40:34",
+   "ac": "5 TC อื่นที่รันซ้ำในรอบเดียวกัน"
+  }
+ ]
+}

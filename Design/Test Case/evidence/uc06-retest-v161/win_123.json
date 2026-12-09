@@ -1,0 +1,82 @@
+{
+ "at": "2026-12-09 09:52:14",
+ "options_anon": [
+  {
+   "id": 1,
+   "name": "เส้นเล็ก"
+  },
+  {
+   "id": 2,
+   "name": "เส้นใหญ่"
+  },
+  {
+   "id": 3,
+   "name": "บะหมี่กลม"
+  },
+  {
+   "id": 4,
+   "name": "บะหมี่แบน"
+  },
+  {
+   "id": 5,
+   "name": "วุ้นเส้น"
+  },
+  {
+   "id": 6,
+   "name": "เส้นหมี่"
+  }
+ ],
+ "dialog": {
+  "exists": true,
+  "open": true,
+  "groups": [],
+  "okDisabled": null,
+  "status": "",
+  "text": "ก๋วยเตี๋ยวเรือ\n\nขออภัย เมนูนี้ไม่พร้อมจำหน่ายชั่วคราว กรุณาเลือกเมนูอื่น\n\nปิด"
+ },
+ "dialogs": [
+  {
+   "id": "opt-dialog",
+   "cls": "opt-dialog opt-notice",
+   "text": "ก๋วยเตี๋ยวเรือ ขออภัย เมนูนี้ไม่พร้อมจำหน่ายชั่วคราว กรุณาเลือกเมนูอื่น ปิด",
+   "buttons": [
+    "ปิด"
+   ],
+   "radios": 0
+  }
+ ],
+ "cartBefore": {
+  "lines": [],
+  "qty": "0 ชิ้น",
+  "total": "0.00 บาท",
+  "badge": "0",
+  "sumButtons": []
+ },
+ "cartAfterDialog": {
+  "lines": [],
+  "qty": "0 ชิ้น",
+  "total": "0.00 บาท",
+  "badge": "0",
+  "sumButtons": []
+ },
+ "cartAfterKaprao": {
+  "lines": [
+   {
+    "id": 1,
+    "key": "1",
+    "name": "ข้าวกะเพราหมูสับไข่ดาว",
+    "opts": null,
+    "optsCEC": null,
+    "qty": 1,
+    "calc": "55.00 บาท x 1",
+    "total": "55.00 บาท",
+    "buttons": 0,
+    "text": "ข้าวกะเพราหมูสับไข่ดาว\n55.00 บาท x 1\n55.00 บาท"
+   }
+  ],
+  "qty": "1 ชิ้น",
+  "total": "55.00 บาท",
+  "badge": "1",
+  "sumButtons": []
+ }
+}
