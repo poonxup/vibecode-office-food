@@ -1,0 +1,167 @@
+{
+ "results": [
+  {
+   "tc": "UC06-079 (หลังคืนค่า)",
+   "status": "Pass",
+   "expected": "หลังคืนค่า anon/A เห็นครบ 8",
+   "actual": "anon=8 A=8",
+   "ev": "",
+   "at": "2026-12-09 08:58:14"
+  },
+  {
+   "tc": "UC06-086",
+   "status": "Pass",
+   "expected": "K01 รายละเอียด: ก๋วยเตี๋ยวเรือ ×2 @50.00 + \"เส้นเล็ก · น้ำ\"; ก๋วยเตี๋ยวเรือ ×1 @50.00 + \"บะหมี่กลม · แห้ง\" · 150.00 · 2 บรรทัดแยก",
+   "actual": "ก๋วยเตี๋ยวเรือ เส้นเล็ก · น้ำ 50.00 บาท × 2 100.00 บาท | ก๋วยเตี๋ยวเรือ บะหมี่กลม · แห้ง 50.00 บาท × 1 50.00 บาท · grand=150.00 บาท · card=\"09/12/2026 08:45:44 น. 150.00 บาท ก๋วยเตี๋ยวเรือ × 2 @ 50.00 บาท เส้นเล็ก · น้ำ ก๋วยเตี๋ยวเรือ × 1 @ 50.00 บาท บะหมี่กลม · แห้ง ดูรายละเอียด ›\"",
+   "ev": "ui_086_K01_detail.png",
+   "at": "2026-12-09 08:58:25"
+  },
+  {
+   "tc": "UC06-087",
+   "status": "Pass",
+   "expected": "K02: กะเพรา/น้ำเปล่าไม่มีบรรทัดตัวเลือก · ก๋วยเตี๋ยว \"วุ้นเส้น · แห้ง\" · 261.00",
+   "actual": "ข้าวกะเพราหมูสับไข่ดาว 55.00 บาท × 2 110.00 บาท | ก๋วยเตี๋ยวเรือ วุ้นเส้น · แห้ง 50.00 บาท × 3 150.00 บาท | น้ำเปล่า 1.00 บาท × 1 1.00 บาท · grand=261.00 บาท",
+   "ev": "",
+   "at": "2026-12-09 08:58:27"
+  },
+  {
+   "tc": "UC06-088",
+   "status": "Pass",
+   "expected": "12 บรรทัด คู่ไม่ซ้ำครบ · 600.00",
+   "actual": "เส้นเล็ก · น้ำ | เส้นเล็ก · แห้ง | เส้นใหญ่ · น้ำ | เส้นใหญ่ · แห้ง | บะหมี่กลม · น้ำ | บะหมี่กลม · แห้ง | บะหมี่แบน · น้ำ | บะหมี่แบน · แห้ง | วุ้นเส้น · น้ำ | วุ้นเส้น · แห้ง | เส้นหมี่ · น้ำ | เส้นหมี่ · แห้ง · grand=600.00 บาท",
+   "ev": "ui_088_K03_detail.png",
+   "at": "2026-12-09 08:58:28"
+  },
+  {
+   "tc": "UC06-089",
+   "status": "Pass",
+   "expected": "A เปิด #order/<K04 ของ B> → ไม่พบคำสั่งซื้อนี้ ไม่มีข้อมูล B · B เห็น \"เส้นใหญ่ · น้ำ\"",
+   "actual": "A msg=\"ไม่พบคำสั่งซื้อนี้ กลับไปรายการประวัติ\" leak=false detailHidden=true · B: ก๋วยเตี๋ยวเรือ เส้นใหญ่ · น้ำ 50.00 บาท × 1 50.00 บาท",
+   "ev": "ui_089_A_idor_K04.png",
+   "at": "2026-12-09 08:58:39"
+  },
+  {
+   "tc": "UC06-108",
+   "status": "Pass",
+   "expected": "บิลเดิม A แสดงเหมือน v1.5.0: กะเพรา × 2 @ 55.00, ส้มตำ × 1 @ 45.50 (155.50); น้ำเปล่า × 1 @ 1.00, สุกี้ × 2 @ 1,250.00 (2,501.00) · ไม่มีบรรทัดตัวเลือก",
+   "actual": "065b0006: ข้าวกะเพราหมูสับไข่ดาว|55.00 บาท × 2|110.00 บาท|null ; ส้มตำไทย|45.50 บาท × 1|45.50 บาท|null grand=155.50 บาท card=\"30/11/2026 14:56:15 น. 155.50 บาท ข้าวกะเพราหมูสับไข่ดาว × 2 @ 55.00 บาท ส้มตำไทย × 1 @ 45.50 บาท ดูรายละเอียด ›\" · f10caf72: น้ำเปล่า|1.00 บาท × 1|1.00 บาท|null ; ชุดสุกี้รวมมิตร (Party Set)|1,250.00 บาท × 2|2,500.00 บาท|null grand=2,501.00 บาท card=\"30/11/2026 14:56:18 น. 2,501.00 บาท น้ำเปล่า × 1 @ 1.00 บาท ชุดสุกี้รวมมิตร (Party Set) × 2 @ 1,250.00 บาท ดูรายละเอียด ›\"",
+   "ev": "ui_108_history_A.png, ui_108_f10caf72_detail.png",
+   "at": "2026-12-09 08:58:43"
+  },
+  {
+   "tc": "UC06-093",
+   "status": "Pass",
+   "expected": "360px: ข้อความตัวเลือกอ่านได้ ไม่ล้นแนวนอน ไม่ถูกตัด",
+   "actual": "ox=false opts=[{\"sw\":202,\"cw\":202,\"to\":\"clip\",\"ws\":\"normal\"},{\"sw\":210,\"cw\":210,\"to\":\"clip\",\"ws\":\"normal\"}] lines=เส้นเล็ก · น้ำ|บะหมี่กลม · แห้ง",
+   "ev": "ui_093_K01_360.png",
+   "at": "2026-12-09 08:58:54"
+  },
+  {
+   "tc": "UC06-095",
+   "status": "Pass",
+   "expected": "360x740: dialog อยู่ใน viewport ไม่ล้น · 8 ตัวเลือกกดได้ไม่ถูกตัด · ปุ่มยืนยัน/ยกเลิกถึงได้ (elementFromPoint) · เลือกและยืนยันได้",
+   "actual": "dlg={\"l\":19,\"r\":341,\"t\":128,\"b\":612,\"w\":322,\"h\":484} pageOx=false opts hit=8/8 cut=0 ok={\"inVp\":true,\"hit\":true} cancel={\"inVp\":true,\"hit\":true} centerOff=0.0 · added=ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · แห้ง] x1=50.00 บาท | 1 ชิ้น 50.00 บาท badge 1",
+   "ev": "ui_-095_360x740.png",
+   "at": "2026-12-09 08:59:03"
+  },
+  {
+   "tc": "UC06-096",
+   "status": "Pass",
+   "expected": "1280x800: dialog อยู่ใน viewport ไม่ล้น · 8 ตัวเลือกกดได้ไม่ถูกตัด · ปุ่มยืนยัน/ยกเลิกถึงได้ (elementFromPoint) · เลือกและยืนยันได้ · อยู่กลางจอ",
+   "actual": "dlg={\"l\":420,\"r\":860,\"t\":154,\"b\":646,\"w\":440,\"h\":492} pageOx=false opts hit=8/8 cut=0 ok={\"inVp\":true,\"hit\":true} cancel={\"inVp\":true,\"hit\":true} centerOff=0.0 · added=ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · แห้ง] x1=50.00 บาท | 1 ชิ้น 50.00 บาท badge 1",
+   "ev": "ui_-096_1280x800.png",
+   "at": "2026-12-09 08:59:12"
+  },
+  {
+   "tc": "UC06-097a",
+   "status": "Pass",
+   "expected": "360x500: dialog อยู่ใน viewport ไม่ล้น · 8 ตัวเลือกกดได้ไม่ถูกตัด · ปุ่มยืนยัน/ยกเลิกถึงได้ (elementFromPoint) · เลือกและยืนยันได้",
+   "actual": "dlg={\"l\":19,\"r\":341,\"t\":12,\"b\":488,\"w\":322,\"h\":476} pageOx=false opts hit=8/8 cut=0 ok={\"inVp\":true,\"hit\":true} cancel={\"inVp\":true,\"hit\":true} centerOff=0.0 · added=ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · แห้ง] x1=50.00 บาท | 1 ชิ้น 50.00 บาท badge 1",
+   "ev": "ui_-097a_360x500.png",
+   "at": "2026-12-09 08:59:23"
+  },
+  {
+   "tc": "UC06-097b",
+   "status": "Pass",
+   "expected": "740x360: dialog อยู่ใน viewport ไม่ล้น · 8 ตัวเลือกกดได้ไม่ถูกตัด · ปุ่มยืนยัน/ยกเลิกถึงได้ (elementFromPoint) · เลือกและยืนยันได้",
+   "actual": "dlg={\"l\":150,\"r\":590,\"t\":12,\"b\":348,\"w\":440,\"h\":336} pageOx=false opts hit=8/8 cut=0 ok={\"inVp\":true,\"hit\":true} cancel={\"inVp\":true,\"hit\":true} centerOff=0.0 · added=ก๋วยเตี๋ยวเรือ [เส้นใหญ่ · แห้ง] x1=50.00 บาท | 1 ชิ้น 50.00 บาท badge 1",
+   "ev": "ui_-097b_740x360.png",
+   "at": "2026-12-09 08:59:33"
+  },
+  {
+   "tc": "UC06-098",
+   "status": "Pass",
+   "expected": "เปิดด้วยเมาส์/Enter: focus อยู่ใน dialog ทันที",
+   "actual": "mouse={\"inside\":true,\"tag\":\"INPUT\",\"id\":\"\",\"val\":\"1\",\"cls\":\"\"} enter={\"inside\":true,\"tag\":\"INPUT\",\"id\":\"\",\"val\":\"1\",\"cls\":\"\"}",
+   "ev": "",
+   "at": "2026-12-09 08:59:39"
+  },
+  {
+   "tc": "UC06-099",
+   "status": "Fail",
+   "expected": "Tab/Shift+Tab 20 ครั้ง focus ไม่ออกนอก dialog · ตัวเลือกและปุ่มโฟกัสได้",
+   "actual": "outside=10 stops=INPUT:7,opt-cancel,BODY:undefined,INPUT:1 (ปุ่มยืนยัน disabled จึงไม่รับ focus จนกว่าเลือกครบ; radio ใช้ลูกศรภายในกลุ่ม) seq=7>opt-cancel>BODY>1>7>opt-cancel>BODY>1",
+   "ev": "",
+   "at": "2026-12-09 08:59:39"
+  },
+  {
+   "tc": "UC06-100",
+   "status": "Pass",
+   "expected": "คีย์บอร์ดล้วน: เลือก บะหมี่แบน + แห้ง → Enter ที่ยืนยัน → เพิ่ม \"บะหมี่แบน · แห้ง\" qty 1 dialog ปิด",
+   "actual": "steps={\"inside\":true,\"tag\":\"INPUT\",\"id\":\"\",\"val\":\"4\",\"cls\":\"\"} / {\"inside\":true,\"tag\":\"INPUT\",\"id\":\"\",\"val\":\"8\",\"cls\":\"\"} / {\"inside\":true,\"tag\":\"BUTTON\",\"id\":\"opt-ok\",\"val\":\"\",\"cls\":\"btn-confirm opt-ok\"} open=false cart=ก๋วยเตี๋ยวเรือ [บะหมี่แบน · แห้ง] x1=50.00 บาท | 1 ชิ้น 50.00 บาท badge 1",
+   "ev": "",
+   "at": "2026-12-09 08:59:44"
+  },
+  {
+   "tc": "UC06-101",
+   "status": "Pass",
+   "expected": "Esc จาก 3 ตำแหน่ง focus: dialog ปิด ไม่เพิ่ม · (การคืน focus = Info)",
+   "actual": "option: open=false empty=true focusAfter={\"id\":\"\",\"cls\":\"menu-card\",\"data\":\"4\"} ; ok: open=false empty=true focusAfter={\"id\":\"\",\"cls\":\"menu-card\",\"data\":\"4\"} ; cancel: open=false empty=true focusAfter={\"id\":\"\",\"cls\":\"menu-card\",\"data\":\"4\"}",
+   "ev": "",
+   "at": "2026-12-09 08:59:51"
+  },
+  {
+   "tc": "UC06-103",
+   "status": "Pass",
+   "expected": "ชื่อกลุ่ม/ตัวเลือก/บรรทัดตะกร้าเป็น text (childElementCount 0) ไม่มีแท็กจากข้อมูล",
+   "actual": "{\"names\":[0,0,0,0,0,0,0,0],\"legends\":[{\"first\":3,\"kids\":[\"opt-req: (เลือก 1)\"]},{\"first\":3,\"kids\":[\"opt-req: (เลือก 1)\"]}],\"bad\":0,\"pwn\":\"undefined\",\"title\":0,\"lineOpts\":[0]}",
+   "ev": "",
+   "at": "2026-12-09 09:00:02"
+  },
+  {
+   "tc": "UC06-105",
+   "status": "Info",
+   "expected": "บันทึก a11y พื้นฐานของ dialog (Info)",
+   "actual": "{\"tag\":\"DIALOG\",\"role\":\"(native dialog → implicit role=dialog)\",\"ariaModal\":\"(showModal → modal)\",\"isModal\":true,\"labelledby\":\"opt-title-3\",\"label\":\"ก๋วยเตี๋ยวเรือ\",\"describedby\":\"opt-hint-3\",\"fieldsets\":2,\"legends\":[\"ชนิดเส้น (เลือก 1)\",\"น้ำ/แห้ง (เลือก 1)\"],\"status\":\"polite\"}",
+   "ev": "",
+   "at": "2026-12-09 09:00:03"
+  },
+  {
+   "tc": "UC06-013-abort",
+   "status": "Fail",
+   "expected": "(ดู TC)",
+   "actual": "ERROR page.waitForSelector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.menu-card') to be visible\n",
+   "ev": "",
+   "at": "2026-12-09 09:00:36"
+  },
+  {
+   "tc": "UC06-013-500",
+   "status": "Fail",
+   "expected": "(ดู TC)",
+   "actual": "ERROR page.waitForSelector: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator('.menu-card') to be visible\n",
+   "ev": "",
+   "at": "2026-12-09 09:01:09"
+  },
+  {
+   "tc": "UC06-109",
+   "status": "Pass",
+   "expected": "บิลเดิม B: ไก่ทอดหาดใหญ่ ×1 @89.75, ข้าวมันไก่ต้ม-ทอด ×1 @120.00 · 209.75 · ไม่มีตัวเลือก",
+   "actual": "ไก่ทอดหาดใหญ่ (3 ชิ้น) & ข้าวเหนียว|89.75 บาท × 1|null ; ข้าวมันไก่ต้ม-ทอด ผสม พิเศษ เพิ่มเลือด เพิ่มตับ ไม่ใส่ผักชี (ชื่อยาวมากเพื่อทดสอบการตัดบรรทัด)|120.00 บาท × 1|null grand=209.75 บาท",
+   "ev": "ui_109_B_5a5f5881.png",
+   "at": "2026-12-09 09:01:18"
+  }
+ ],
+ "console": [],
+ "dialogs": [],
+ "extReq": []
+}

@@ -1,0 +1,12 @@
+/rest/v1/menu_items?select=id,name,price,category,image_url,is_available,sort_order&is_available=eq.true&order=sort_order.asc,id.asc
+/rest/v1/menu_item_option_groups?select=menu_item_id%2Csort_order%2Coption_group%3Amenu_option_groups(id%2Cname%2Cis_required%2Csort_order%2Coptions%3Amenu_options(id%2Cname%2Csort_order))
+/rest/v1/menu_item_option_groups?select=menu_item_id%2Csort_order%2Coption_group%3Amenu_option_groups(id%2Cname%2Cis_required%2Csort_order%2Coptions%3Amenu_options(id%2Cname%2Csort_order))
+UC06-013-abort Fail | ERROR page.waitForSelector: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('.menu-card') to be visible
+
+UC06-013-500 Fail | ERROR page.waitForSelector: Timeout 20000ms exceeded.
+Call log:
+  - waiting for locator('.menu-card') to be visible
+
+UC06-099-detail Info | IN:INPUT:7 > IN:opt-cancel > OUT:BODY > IN:INPUT:1 > IN:INPUT:7 > IN:opt-cancel > OUT:BODY > IN:INPUT:1 > IN:INPUT:7 > IN:opt-cancel > OUT:BODY > IN:INPUT:1 > OUT:BODY > IN:opt-cancel > IN:INPUT:7 > IN:INPUT:1 > OUT:BODY > IN:opt-cancel > IN:INPUT:7 > IN:INPUT:1 > IN:opt-cancel > IN:INPUT:7 > IN:INPUT:1 > OUT:BODY · focus ลง element นอก dialog (ไม่ใช่ BODY)=0 · พื้นหลัง inert: focus() การ์ดเมนู=fa

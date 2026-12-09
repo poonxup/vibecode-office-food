@@ -1,0 +1,392 @@
+[
+ {
+  "id": "439e40ab-d838-4ccc-800f-7e35871bab89",
+  "user": "A",
+  "total": 150,
+  "n_opts": 4,
+  "status": "confirmed",
+  "item_ids": [
+   101,
+   102
+  ],
+  "created_ict": "2026-12-09 08:45:44"
+ },
+ {
+  "id": "e0fb4bef-671f-4bec-9fe7-5c7723bb3ac8",
+  "user": "A",
+  "total": 261,
+  "n_opts": 2,
+  "status": "confirmed",
+  "item_ids": [
+   103,
+   104,
+   105
+  ],
+  "created_ict": "2026-12-09 08:46:10"
+ },
+ {
+  "id": "af3edc45-4ff6-44a5-b7d9-609399b2ba45",
+  "user": "A",
+  "total": 50,
+  "n_opts": 2,
+  "status": "confirmed",
+  "item_ids": [
+   106
+  ],
+  "created_ict": "2026-12-09 08:46:24"
+ },
+ {
+  "id": "09bdbb8c-cf82-4aac-8db0-ba0b02de3136",
+  "user": "A",
+  "total": 35,
+  "n_opts": 0,
+  "status": "confirmed",
+  "item_ids": [
+   107
+  ],
+  "created_ict": "2026-12-09 08:46:35"
+ },
+ {
+  "id": "74778795-db9d-4138-935c-0a5a05054df2",
+  "user": "A",
+  "total": 50,
+  "n_opts": 2,
+  "status": "confirmed",
+  "item_ids": [
+   108
+  ],
+  "created_ict": "2026-12-09 08:46:54"
+ },
+ {
+  "id": "919aa866-a9a3-411e-a208-49ee9d77be10",
+  "user": "B",
+  "total": 50,
+  "n_opts": 2,
+  "status": "confirmed",
+  "item_ids": [
+   109
+  ],
+  "created_ict": "2026-12-09 08:47:14"
+ },
+ {
+  "id": "25a555ae-59ec-4495-9935-6f000aebbb45",
+  "user": "A",
+  "total": 600,
+  "n_opts": 24,
+  "status": "confirmed",
+  "item_ids": [
+   110,
+   111,
+   112,
+   113,
+   114,
+   115,
+   116,
+   117,
+   118,
+   119,
+   120,
+   121
+  ],
+  "created_ict": "2026-12-09 08:49:16"
+ },
+ {
+  "id": "5c5d6724-fd85-4957-b372-20c5617a6287",
+  "user": "A",
+  "total": 50,
+  "n_opts": 2,
+  "status": "confirmed",
+  "item_ids": [
+   122
+  ],
+  "created_ict": "2026-12-09 08:49:18"
+ },
+ {
+  "id": "2bfaedf4-b0b8-4ed1-9dbf-edfb245dcdee",
+  "user": "A",
+  "total": 50,
+  "n_opts": 2,
+  "status": "confirmed",
+  "item_ids": [
+   123
+  ],
+  "created_ict": "2026-12-09 08:49:20"
+ },
+ {
+  "id": "b4c0232f-f040-4434-ab3b-e1703a625d25",
+  "user": "A",
+  "total": 165,
+  "n_opts": 0,
+  "status": "confirmed",
+  "item_ids": [
+   124
+  ],
+  "created_ict": "2026-12-09 08:49:21"
+ },
+ {
+  "id": "4cfc7353-add9-4ec5-8ce3-aceed18b6e8d",
+  "user": "A",
+  "total": 150,
+  "n_opts": 2,
+  "status": "confirmed",
+  "item_ids": [
+   125
+  ],
+  "created_ict": "2026-12-09 08:49:22"
+ },
+ {
+  "id": "a3491a88-ecb0-488c-8b07-0a41018e4f55",
+  "user": "A",
+  "total": 4950,
+  "n_opts": 2,
+  "status": "confirmed",
+  "item_ids": [
+   126
+  ],
+  "created_ict": "2026-12-09 08:49:23"
+ },
+ {
+  "id": "0f4155c5-6fa2-4d22-b62d-e4ada0bc0633",
+  "user": "A",
+  "total": 9900,
+  "n_opts": 4,
+  "status": "confirmed",
+  "item_ids": [
+   127,
+   128
+  ],
+  "created_ict": "2026-12-09 08:49:48"
+ },
+ {
+  "id": "dafaea18-2441-49f4-bf7f-c717cd5bf319",
+  "user": "A",
+  "total": 55,
+  "n_opts": 0,
+  "status": "confirmed",
+  "item_ids": [
+   129
+  ],
+  "created_ict": "2026-12-09 08:51:36"
+ },
+ {
+  "id": "171f2df0-0263-45d8-8e05-8ea788a3f34a",
+  "user": "A",
+  "total": 55,
+  "n_opts": 0,
+  "status": "confirmed",
+  "item_ids": [
+   130
+  ],
+  "created_ict": "2026-12-09 08:51:37"
+ },
+ {
+  "id": "8930602d-e606-41f0-8f53-0de125a5dcee",
+  "user": "A",
+  "total": 55,
+  "n_opts": 0,
+  "status": "confirmed",
+  "item_ids": [
+   131
+  ],
+  "created_ict": "2026-12-09 08:51:38"
+ },
+ {
+  "id": "b29fc5a9-a710-4ae1-9708-a99c50cbb617",
+  "user": "A",
+  "total": 1,
+  "n_opts": 0,
+  "status": "confirmed",
+  "item_ids": [
+   132
+  ],
+  "created_ict": "2026-12-09 08:51:39"
+ },
+ {
+  "id": "18fc7c98-e0aa-4754-b161-e2cad9f660d9",
+  "user": "A",
+  "total": 1,
+  "n_opts": 0,
+  "status": "confirmed",
+  "item_ids": [
+   133
+  ],
+  "created_ict": "2026-12-09 08:51:40"
+ },
+ {
+  "id": "e6aaa6e6-455a-42ae-88fd-ff533ef97658",
+  "user": "A",
+  "total": 1,
+  "n_opts": 0,
+  "status": "confirmed",
+  "item_ids": [
+   134
+  ],
+  "created_ict": "2026-12-09 08:51:41"
+ },
+ {
+  "id": "3c5b56ff-584f-4569-97ca-11eb9a1cd9c2",
+  "user": "A",
+  "total": 50,
+  "n_opts": 2,
+  "status": "confirmed",
+  "item_ids": [
+   135
+  ],
+  "created_ict": "2026-12-09 08:51:42"
+ },
+ {
+  "id": "1654c021-83df-453e-bc72-2b246b4bd390",
+  "user": "A",
+  "total": 155.5,
+  "n_opts": 0,
+  "status": "confirmed",
+  "item_ids": [
+   136,
+   137
+  ],
+  "created_ict": "2026-12-09 08:51:51"
+ },
+ {
+  "id": "b731a3c0-8365-4f20-8e90-2845256171b1",
+  "user": "A",
+  "total": 2501,
+  "n_opts": 0,
+  "status": "confirmed",
+  "item_ids": [
+   138,
+   139
+  ],
+  "created_ict": "2026-12-09 08:51:57"
+ },
+ {
+  "id": "f4f9c483-2093-46e0-ae1d-3bc07e085d9f",
+  "user": "A",
+  "total": 1781.25,
+  "n_opts": 2,
+  "status": "confirmed",
+  "item_ids": [
+   140,
+   141,
+   142,
+   143,
+   144,
+   145,
+   146,
+   147,
+   148,
+   149
+  ],
+  "created_ict": "2026-12-09 08:51:58"
+ },
+ {
+  "id": "4e6d29f6-7105-496c-b86c-7458aae1d075",
+  "user": "A",
+  "total": 55,
+  "n_opts": 0,
+  "status": "confirmed",
+  "item_ids": [
+   150
+  ],
+  "created_ict": "2026-12-09 08:52:00"
+ },
+ {
+  "id": "44fa7cc4-fb6d-4424-b864-2ff10c9378f0",
+  "user": "A",
+  "total": 55,
+  "n_opts": 0,
+  "status": "confirmed",
+  "item_ids": [
+   151
+  ],
+  "created_ict": "2026-12-09 08:52:00"
+ },
+ {
+  "id": "8efb5151-5b29-4c62-9d73-3289b41be079",
+  "user": "A",
+  "total": 50,
+  "n_opts": 2,
+  "status": "confirmed",
+  "item_ids": [
+   152
+  ],
+  "created_ict": "2026-12-09 08:54:31"
+ },
+ {
+  "id": "0ff2e176-eea5-43eb-88b5-b2338d63b475",
+  "user": "A",
+  "total": 50,
+  "n_opts": 2,
+  "status": "confirmed",
+  "item_ids": [
+   153
+  ],
+  "created_ict": "2026-12-09 08:54:32"
+ },
+ {
+  "id": "f96cbaa1-e736-4e85-afab-cbc4bc3e173e",
+  "user": "A",
+  "total": 105,
+  "n_opts": 2,
+  "status": "confirmed",
+  "item_ids": [
+   154,
+   155
+  ],
+  "created_ict": "2026-12-09 08:54:34"
+ },
+ {
+  "id": "5efd5e45-d55f-43ac-b9f7-d51a74bc2e3e",
+  "user": "A",
+  "total": 50,
+  "n_opts": 2,
+  "status": "confirmed",
+  "item_ids": [
+   156
+  ],
+  "created_ict": "2026-12-09 08:54:48"
+ },
+ {
+  "id": "5bf8faef-22d0-4ae2-a8b1-f642272b621e",
+  "user": "A",
+  "total": 50,
+  "n_opts": 2,
+  "status": "confirmed",
+  "item_ids": [
+   157
+  ],
+  "created_ict": "2026-12-09 08:54:48"
+ },
+ {
+  "id": "4fa29907-82c2-49d3-bda6-c4c241c39a80",
+  "user": "A",
+  "total": 55,
+  "n_opts": 0,
+  "status": "confirmed",
+  "item_ids": [
+   158
+  ],
+  "created_ict": "2026-12-09 08:54:51"
+ },
+ {
+  "id": "ea0c82de-171d-4e29-bf61-eabd8e24600d",
+  "user": "A",
+  "total": 50,
+  "n_opts": 2,
+  "status": "confirmed",
+  "item_ids": [
+   159
+  ],
+  "created_ict": "2026-12-09 08:55:44"
+ },
+ {
+  "id": "dc0efbcc-e03f-4088-8687-e60d68535bf7",
+  "user": "A",
+  "total": 55,
+  "n_opts": 0,
+  "status": "confirmed",
+  "item_ids": [
+   160
+  ],
+  "created_ict": "2026-12-09 08:56:12"
+ }
+]

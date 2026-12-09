@@ -1,0 +1,109 @@
+{
+ "at": "2026-12-09 08:49:16",
+ "groups": [
+  {
+   "id": 1,
+   "code": "noodle_type",
+   "name": "ชนิดเส้น",
+   "is_required": true,
+   "sort_order": 10,
+   "created_at": "2026-12-09T01:13:42.979048+00:00"
+  },
+  {
+   "id": 2,
+   "code": "soup_style",
+   "name": "น้ำ/แห้ง",
+   "is_required": true,
+   "sort_order": 20,
+   "created_at": "2026-12-09T01:13:42.979048+00:00"
+  }
+ ],
+ "options": [
+  {
+   "id": 1,
+   "option_group_id": 1,
+   "code": "sen_lek",
+   "name": "เส้นเล็ก",
+   "sort_order": 10,
+   "is_active": true,
+   "created_at": "2026-12-09T01:13:42.979048+00:00"
+  },
+  {
+   "id": 2,
+   "option_group_id": 1,
+   "code": "sen_yai",
+   "name": "เส้นใหญ่",
+   "sort_order": 20,
+   "is_active": true,
+   "created_at": "2026-12-09T01:13:42.979048+00:00"
+  },
+  {
+   "id": 3,
+   "option_group_id": 1,
+   "code": "bami_klom",
+   "name": "บะหมี่กลม",
+   "sort_order": 30,
+   "is_active": true,
+   "created_at": "2026-12-09T01:13:42.979048+00:00"
+  },
+  {
+   "id": 4,
+   "option_group_id": 1,
+   "code": "bami_baen",
+   "name": "บะหมี่แบน",
+   "sort_order": 40,
+   "is_active": true,
+   "created_at": "2026-12-09T01:13:42.979048+00:00"
+  },
+  {
+   "id": 5,
+   "option_group_id": 1,
+   "code": "wun_sen",
+   "name": "วุ้นเส้น",
+   "sort_order": 50,
+   "is_active": true,
+   "created_at": "2026-12-09T01:13:42.979048+00:00"
+  },
+  {
+   "id": 6,
+   "option_group_id": 1,
+   "code": "sen_mee",
+   "name": "เส้นหมี่",
+   "sort_order": 60,
+   "is_active": true,
+   "created_at": "2026-12-09T01:13:42.979048+00:00"
+  },
+  {
+   "id": 7,
+   "option_group_id": 2,
+   "code": "nam",
+   "name": "น้ำ",
+   "sort_order": 10,
+   "is_active": true,
+   "created_at": "2026-12-09T01:13:42.979048+00:00"
+  },
+  {
+   "id": 8,
+   "option_group_id": 2,
+   "code": "haeng",
+   "name": "แห้ง",
+   "sort_order": 20,
+   "is_active": true,
+   "created_at": "2026-12-09T01:13:42.979048+00:00"
+  }
+ ],
+ "links": [
+  {
+   "menu_item_id": 4,
+   "option_group_id": 1,
+   "sort_order": 10,
+   "created_at": "2026-12-09T01:13:42.979048+00:00"
+  },
+  {
+   "menu_item_id": 4,
+   "option_group_id": 2,
+   "sort_order": 20,
+   "created_at": "2026-12-09T01:13:42.979048+00:00"
+  }
+ ]
+}

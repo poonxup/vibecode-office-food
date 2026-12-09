@@ -1,0 +1,23 @@
+{
+ "results": [
+  {
+   "tc": "UC06-013-abort",
+   "status": "Fail",
+   "expected": "โหลดตัวเลือกไม่ได้ (abort): ไม่เพิ่มก๋วยเตี๋ยว · ข้อความไทยไม่ดิบ · เมนูอื่น (กะเพรา) ยังเพิ่มได้เหมือนเดิม",
+   "actual": "routed=1 · หลังโหลด 6s: cards=0 menu-state=\"⚠️ ไม่สามารถโหลดเมนูได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง\n\nลองใหม่\" body=\"🍱 Office Food Ordering เลือกเมนูที่ชอบ แล้วดูสรุปรายการได้ทันที เข้าสู่ระบบ เมนูอาหาร ⚠️ ไม่สามารถโหลดเมนูได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง ลองใหม่ สรุปรายการที่สั่ง ยังไม่มีรายการ จำนวนรวม 0 ชิ้น ราคารวมทั้งหมด 0.00 บาท ยืนยันสั่งซื้อ Office Food Or\" · ไม่มีการ์ดเมนูให้กด · reqs=[\"js/vendor/supabase.js\",\"/rest/v1/menu_items?select=id,name,price,category,image_url,is_availab\",\"FAILED /rest/v1/menu_item_option_groups?select=menu_item_id%2Csort_order%2Cop\"] · console=[\"Failed to load resource: net::ERR_FAILED\",\"โหลดเมนูไม่สำเร็จ: Failed to fetch \"]",
+   "ev": "ui_013_abort_page.png",
+   "at": "2026-12-09 09:03:17"
+  },
+  {
+   "tc": "UC06-013-500",
+   "status": "Fail",
+   "expected": "โหลดตัวเลือกไม่ได้ (500): ไม่เพิ่มก๋วยเตี๋ยว · ข้อความไทยไม่ดิบ · เมนูอื่น (กะเพรา) ยังเพิ่มได้เหมือนเดิม",
+   "actual": "routed=1 · หลังโหลด 6s: cards=0 menu-state=\"⚠️ ไม่สามารถโหลดเมนูได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง\n\nลองใหม่\" body=\"🍱 Office Food Ordering เลือกเมนูที่ชอบ แล้วดูสรุปรายการได้ทันที เข้าสู่ระบบ เมนูอาหาร ⚠️ ไม่สามารถโหลดเมนูได้ในขณะนี้ กรุณาลองใหม่อีกครั้ง ลองใหม่ สรุปรายการที่สั่ง ยังไม่มีรายการ จำนวนรวม 0 ชิ้น ราคารวมทั้งหมด 0.00 บาท ยืนยันสั่งซื้อ Office Food Or\" · ไม่มีการ์ดเมนูให้กด · reqs=[\"js/vendor/supabase.js\",\"/rest/v1/menu_items?select=id,name,price,category,image_url,is_availab\",\"/rest/v1/menu_item_option_groups?select=menu_item_id%2Csort_order%2Cop\"] · console=[\"Failed to load resource: the server responded with a status of 500 (Internal Server Error)\",\"โหลดเมนูไม่สำเร็จ: HTTP 500 \"]",
+   "ev": "ui_013_500_page.png",
+   "at": "2026-12-09 09:03:26"
+  }
+ ],
+ "console": [],
+ "dialogs": [],
+ "extReq": []
+}

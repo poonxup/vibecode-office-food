@@ -1,0 +1,31 @@
+{
+ "results": [
+  {
+   "tc": "UC06-013-abort",
+   "status": "Fail",
+   "expected": "(ดู TC)",
+   "actual": "ERROR page.waitForSelector: Timeout 20000ms exceeded.\nCall log:\n  - waiting for locator('.menu-card') to be visible\n",
+   "ev": "",
+   "at": "2026-12-09 09:02:18"
+  },
+  {
+   "tc": "UC06-013-500",
+   "status": "Fail",
+   "expected": "(ดู TC)",
+   "actual": "ERROR page.waitForSelector: Timeout 20000ms exceeded.\nCall log:\n  - waiting for locator('.menu-card') to be visible\n",
+   "ev": "",
+   "at": "2026-12-09 09:02:42"
+  },
+  {
+   "tc": "UC06-099-detail",
+   "status": "Info",
+   "expected": "รายละเอียดลำดับ focus",
+   "actual": "IN:INPUT:7 > IN:opt-cancel > OUT:BODY > IN:INPUT:1 > IN:INPUT:7 > IN:opt-cancel > OUT:BODY > IN:INPUT:1 > IN:INPUT:7 > IN:opt-cancel > OUT:BODY > IN:INPUT:1 > OUT:BODY > IN:opt-cancel > IN:INPUT:7 > IN:INPUT:1 > OUT:BODY > IN:opt-cancel > IN:INPUT:7 > IN:INPUT:1 > IN:opt-cancel > IN:INPUT:7 > IN:INPUT:1 > OUT:BODY · focus ลง element นอก dialog (ไม่ใช่ BODY)=0 · พื้นหลัง inert: focus() การ์ดเมนู=false",
+   "ev": "",
+   "at": "2026-12-09 09:02:52"
+  }
+ ],
+ "console": [],
+ "dialogs": [],
+ "extReq": []
+}

@@ -1,0 +1,13 @@
+// UC06 Run 1 (203): UC06-013 diagnostic — page state when option master request fails (abort / HTTP 500), no DB change.
+import fs from 'fs';
+import {URL,rec,browser,save,EV,RAW} from './uc06_common.mjs';
+import {cart,cstr,dlg} from './uc06_ui_lib.mjs';
+const isOpt=u=>/\/rest\/v1\/(menu_option_groups|menu_options|menu_item_option_groups)$/.test(new globalThis.URL(u).pathname);
+for(const mode of ['abort','500']){const c=await browser.newContext({viewport:{width:1280,height:900}});const p=await c.newPage();const hits=[];const errs=[];p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});const reqs=[];p.on('requestfinished',r=>{if(/supabase/.test(r.url()))reqs.push(r.url().slice(40,110))});p.on('requestfailed',r=>reqs.push('FAILED '+r.url().slice(40,110)));
+ await p.route(u=>isOpt(u.href),r=>{hits.push(1);return mode==='abort'?r.abort():r.fulfill({status:500,contentType:'application/json',body:JSON.stringify({code:'XX000',message:'relation public.menu_options does not exist',details:null,hint:null})})});
+ await p.goto(URL,{waitUntil:'networkidle'});await p.waitForTimeout(6000);
+ const st=await p.evaluate(()=>({cards:document.querySelectorAll('.menu-card').length,menuState:document.getElementById('menu-state')?.innerText,body:document.body.innerText.slice(0,600)}));await p.screenshot({path:EV+`ui_013_${mode}_page.png`});
+ let after=null;if(st.cards){await p.click('.menu-card[data-id="4"]');await p.waitForTimeout(2000);const d=await dlg(p);const vis=await p.evaluate(()=>[...document.querySelectorAll('[role=status],[role=alert],dialog')].filter(e=>!e.hidden&&(e.tagName!=='DIALOG'||e.open)&&e.innerText.trim()).map(e=>(e.id||e.className)+': '+e.innerText.trim().replace(/\s+/g,' ')));await p.screenshot({path:EV+`ui_013_${mode}.png`});const c1=await cart(p);if(d.open)await p.keyboard.press('Escape');await p.click('.menu-card[data-id="1"]');await p.waitForTimeout(300);after={vis,c1:cstr(c1),noodle:c1.lines.filter(l=>l.id===4).length,c2:cstr(await cart(p)),kaprao:(await cart(p)).lines.some(l=>l.id===1)}}
+ const text=after?after.vis.join(' '):'';const ok=!!after&&after.noodle===0&&/[\u0E00-\u0E7F]/.test(text)&&!RAW.test(text)&&!/does not exist|XX000|500/.test(text)&&after.kaprao;
+ rec('UC06-013-'+mode,ok?'Pass':'Fail',`โหลดตัวเลือกไม่ได้ (${mode}): ไม่เพิ่มก๋วยเตี๋ยว · ข้อความไทยไม่ดิบ · เมนูอื่น (กะเพรา) ยังเพิ่มได้เหมือนเดิม`,`routed=${hits.length} · หลังโหลด 6s: cards=${st.cards} menu-state="${st.menuState}" body="${st.body.replace(/\s+/g,' ').slice(0,250)}" · ${after?JSON.stringify(after):'ไม่มีการ์ดเมนูให้กด'} · reqs=${JSON.stringify(reqs)} · console=${JSON.stringify(errs).slice(0,200)}`,`ui_013_${mode}_page.png`);await c.close()}
+save(EV+'ui3b.json');await browser.close();

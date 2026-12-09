@@ -1,0 +1,136 @@
+{
+ "at_ict": "2026-12-09 09:09:10",
+ "has_priv": [
+  "anon:menu_item_option_groups:SELECT=true",
+  "anon:menu_option_groups:SELECT=true",
+  "anon:menu_options:SELECT=true",
+  "authenticated:menu_item_option_groups:SELECT=true",
+  "authenticated:menu_option_groups:SELECT=true",
+  "authenticated:menu_options:SELECT=true",
+  "authenticated:order_item_options:SELECT=true"
+ ],
+ "menu_rows": [
+  {
+   "id": 1,
+   "name": "ข้าวกะเพราหมูสับไข่ดาว",
+   "price": 55,
+   "sort_order": 1,
+   "is_available": true
+  },
+  {
+   "id": 2,
+   "name": "ข้าวผัดกุ้ง",
+   "price": 65,
+   "sort_order": 2,
+   "is_available": true
+  },
+  {
+   "id": 3,
+   "name": "ผัดไทยกุ้งสด",
+   "price": 70,
+   "sort_order": 3,
+   "is_available": true
+  },
+  {
+   "id": 4,
+   "name": "ก๋วยเตี๋ยวเรือ",
+   "price": 50,
+   "sort_order": 4,
+   "is_available": true
+  },
+  {
+   "id": 5,
+   "name": "ส้มตำไทย",
+   "price": 45.5,
+   "sort_order": 5,
+   "is_available": true
+  },
+  {
+   "id": 6,
+   "name": "ไก่ทอดหาดใหญ่ (3 ชิ้น) & ข้าวเหนียว",
+   "price": 89.75,
+   "sort_order": 6,
+   "is_available": true
+  },
+  {
+   "id": 7,
+   "name": "ข้าวมันไก่ต้ม-ทอด ผสม พิเศษ เพิ่มเลือด เพิ่มตับ ไม่ใส่ผักชี (ชื่อยาวมากเพื่อทดสอบการตัดบรรทัด)",
+   "price": 120,
+   "sort_order": 7,
+   "is_available": true
+  },
+  {
+   "id": 8,
+   "name": "น้ำเปล่า",
+   "price": 1,
+   "sort_order": 8,
+   "is_available": true
+  },
+  {
+   "id": 9,
+   "name": "ชาไทยเย็น",
+   "price": 35,
+   "sort_order": 9,
+   "is_available": true
+  },
+  {
+   "id": 10,
+   "name": "ชุดสุกี้รวมมิตร (Party Set)",
+   "price": 1250,
+   "sort_order": 10,
+   "is_available": true
+  },
+  {
+   "id": 11,
+   "name": "ต้มยำกุ้งน้ำข้น (หมดชั่วคราว)",
+   "price": 150,
+   "sort_order": 11,
+   "is_available": false
+  },
+  {
+   "id": 12,
+   "name": "แกงเขียวหวานไก่ (หมดชั่วคราว)",
+   "price": 60,
+   "sort_order": 12,
+   "is_available": false
+  }
+ ],
+ "oio_unique": [
+  "order_item_options_item_group_uniq UNIQUE (order_item_id, option_group_id)",
+  "order_item_options_pkey PRIMARY KEY (id)"
+ ],
+ "place_order_acl": [
+  {
+   "priv": "EXECUTE",
+   "grantee": "postgres"
+  },
+  {
+   "priv": "EXECUTE",
+   "grantee": "service_role"
+  },
+  {
+   "priv": "EXECUTE",
+   "grantee": "authenticated"
+  }
+ ],
+ "col_priv_anon_oio": 0,
+ "non4_with_options": 0,
+ "snapshot_vs_master": {
+  "rows": 64,
+  "mismatch": 0,
+  "distinct_pairs": [
+   "ชนิดเส้น=บะหมี่กลม",
+   "ชนิดเส้น=บะหมี่แบน",
+   "ชนิดเส้น=วุ้นเส้น",
+   "ชนิดเส้น=เส้นเล็ก",
+   "ชนิดเส้น=เส้นหมี่",
+   "ชนิดเส้น=เส้นใหญ่",
+   "น้ำ/แห้ง=น้ำ",
+   "น้ำ/แห้ง=แห้ง"
+  ]
+ },
+ "triggers_on_master": null,
+ "items_key_vs_options": 0,
+ "any_fn_deletes_options": 0,
+ "place_order_def_has_delete_options": false
+}

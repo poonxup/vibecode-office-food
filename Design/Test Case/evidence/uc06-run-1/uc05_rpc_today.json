@@ -1,0 +1,88 @@
+{
+ "to": "2026-12-09",
+ "from": "2026-12-09",
+ "by_menu": [
+  {
+   "name": "ก๋วยเตี๋ยวเรือ",
+   "total_qty": 331,
+   "menu_item_id": 4,
+   "total_amount": 16550
+  },
+  {
+   "name": "ข้าวกะเพราหมูสับไข่ดาว",
+   "total_qty": 16,
+   "menu_item_id": 1,
+   "total_amount": 880
+  },
+  {
+   "name": "น้ำเปล่า",
+   "total_qty": 6,
+   "menu_item_id": 8,
+   "total_amount": 6
+  },
+  {
+   "name": "ชุดสุกี้รวมมิตร (Party Set)",
+   "total_qty": 3,
+   "menu_item_id": 10,
+   "total_amount": 3750
+  },
+  {
+   "name": "ส้มตำไทย",
+   "total_qty": 2,
+   "menu_item_id": 5,
+   "total_amount": 91
+  },
+  {
+   "name": "ชาไทยเย็น",
+   "total_qty": 2,
+   "menu_item_id": 9,
+   "total_amount": 70
+  },
+  {
+   "name": "ข้าวผัดกุ้ง",
+   "total_qty": 1,
+   "menu_item_id": 2,
+   "total_amount": 65
+  },
+  {
+   "name": "ผัดไทยกุ้งสด",
+   "total_qty": 1,
+   "menu_item_id": 3,
+   "total_amount": 70
+  },
+  {
+   "name": "ไก่ทอดหาดใหญ่ (3 ชิ้น) & ข้าวเหนียว",
+   "total_qty": 1,
+   "menu_item_id": 6,
+   "total_amount": 89.75
+  },
+  {
+   "name": "ข้าวมันไก่ต้ม-ทอด ผสม พิเศษ เพิ่มเลือด เพิ่มตับ ไม่ใส่ผักชี (ชื่อยาวมากเพื่อทดสอบการตัดบรรทัด)",
+   "total_qty": 1,
+   "menu_item_id": 7,
+   "total_amount": 120
+  }
+ ],
+ "summary": {
+  "bill_count": 33,
+  "total_amount": 21691.75,
+  "customer_count": 2
+ },
+ "timezone": "Asia/Bangkok",
+ "by_customer": [
+  {
+   "email": "uc02.user.a@example.com",
+   "user_id": "a8d807b4-7b9b-4b44-ad93-dbd2dfc716fd",
+   "full_name": "Mock User A",
+   "bill_count": 32,
+   "total_amount": 21641.75
+  },
+  {
+   "email": "uc02.user.b@example.com",
+   "user_id": "a75d00df-9adb-4313-aee9-4043e6aee29d",
+   "full_name": "Mock User B",
+   "bill_count": 1,
+   "total_amount": 50
+  }
+ ]
+}

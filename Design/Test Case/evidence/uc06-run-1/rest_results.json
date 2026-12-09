@@ -1,0 +1,418 @@
+[
+ {
+  "tc": "UC06-001",
+  "status": "Pass",
+  "expected": "2 กลุ่ม \"ชนิดเส้น\" ก่อน \"น้ำ/แห้ง\" ชื่อตรง ไม่มีช่องว่าง · active (กลุ่มไม่มี is_active ตาม Q6) · ต้องเลือก",
+  "actual": "HTTP 200 [{\"id\":1,\"name\":\"ชนิดเส้น\",\"sort\":10,\"req\":true,\"keys\":\"id/code/name/is_required/sort_order/created_at\"},{\"id\":2,\"name\":\"น้ำ/แห้ง\",\"sort\":20,\"req\":true,\"keys\":\"id/code/name/is_required/sort_order/created_at\"}] · ไม่มีคอลัมน์จำนวนที่ต้องเลือก ใช้ is_required=true + เลือกได้ 1 (radio) — กลุ่มไม่มี is_active (ยอมรับตาม Q6/201)",
+  "ev": "",
+  "at": "2026-12-09 08:49:16"
+ },
+ {
+  "tc": "UC06-002",
+  "status": "Pass",
+  "expected": "6 ตัว: เส้นเล็ก, เส้นใหญ่, บะหมี่กลม, บะหมี่แบน, วุ้นเส้น, เส้นหมี่ · ลำดับไม่ซ้ำ · active",
+  "actual": "[[1,\"เส้นเล็ก\",10,true],[2,\"เส้นใหญ่\",20,true],[3,\"บะหมี่กลม\",30,true],[4,\"บะหมี่แบน\",40,true],[5,\"วุ้นเส้น\",50,true],[6,\"เส้นหมี่\",60,true]]",
+  "ev": "",
+  "at": "2026-12-09 08:49:16"
+ },
+ {
+  "tc": "UC06-003",
+  "status": "Pass",
+  "expected": "2 ตัว น้ำ, แห้ง · ลำดับไม่ซ้ำ · active",
+  "actual": "[[7,\"น้ำ\",10,true],[8,\"แห้ง\",20,true]]",
+  "ev": "",
+  "at": "2026-12-09 08:49:16"
+ },
+ {
+  "tc": "UC06-004",
+  "status": "Pass",
+  "expected": "รวม 8 (6+2) ไม่มีชื่อซ้ำในกลุ่ม ไม่มีตัวเลือกไร้กลุ่ม",
+  "actual": "n=8 dup=false orphan=0",
+  "ev": "",
+  "at": "2026-12-09 08:49:16"
+ },
+ {
+  "tc": "UC06-005",
+  "status": "Pass",
+  "expected": "เมนู 4 ผูก 2 กลุ่ม · เมนูอื่นไม่มีแถวเชื่อม",
+  "actual": "HTTP 200 [[4,1],[4,2]]",
+  "ev": "",
+  "at": "2026-12-09 08:49:16"
+ },
+ {
+  "tc": "UC06-039",
+  "status": "Pass",
+  "expected": "1 บิล 600.00 · 12 แถวเมนู 4 คู่ไม่ซ้ำครบ 12 · 50.00/50.00",
+  "actual": "id=25a555ae-59ec-4495-9935-6f000aebbb45 total=600 rows=12 pairs=1+7,1+8,2+7,2+8,3+7,3+8,4+7,4+8,5+7,5+8,6+7,6+8 keys=1,7|1,8|2,7|2,8|3,7|3,8|4,7|4,8|5,7|5,8|6,7|6,8",
+  "ev": "",
+  "at": "2026-12-09 08:49:18"
+ },
+ {
+  "tc": "UC06-043",
+  "status": "Pass",
+  "expected": "2 ครั้งสำเร็จ (ลำดับสลับ) 50.00 snapshot เส้นหมี่/แห้ง เหมือนกัน",
+  "actual": "a=5c5d6724-fd85-4957-b372-20c5617a6287 50 ชนิดเส้น=เส้นหมี่,น้ำ/แห้ง=แห้ง key=6,8 | b=2bfaedf4-b0b8-4ed1-9dbf-edfb245dcdee 50 ชนิดเส้น=เส้นหมี่,น้ำ/แห้ง=แห้ง key=6,8",
+  "ev": "",
+  "at": "2026-12-09 08:49:21"
+ },
+ {
+  "tc": "UC06-044",
+  "status": "Pass",
+  "expected": "1 แถวเมนู 1 qty 3 165.00",
+  "actual": "id=b4c0232f-f040-4434-ab3b-e1703a625d25 items=[[1,3,165,\"\"]] err=",
+  "ev": "",
+  "at": "2026-12-09 08:49:22"
+ },
+ {
+  "tc": "UC06-045",
+  "status": "Pass",
+  "expected": "รวม 1 แถว qty 3 150.00",
+  "actual": "id=4cfc7353-add9-4ec5-8ce3-aceed18b6e8d items=[[3,150,\"1,7\",2]] ",
+  "ev": "",
+  "at": "2026-12-09 08:49:23"
+ },
+ {
+  "tc": "UC06-046",
+  "status": "Pass",
+  "expected": "สำเร็จ 4,950.00 qty 99",
+  "actual": "id=a3491a88-ecb0-488c-8b07-0a41018e4f55 total=4950 ",
+  "ev": "",
+  "at": "2026-12-09 08:49:24"
+ },
+ {
+  "tc": "UC06-047",
+  "status": "Pass",
+  "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+  "actual": "qty 100: HTTP 400 P0001 \"จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99\" det=UC03_BAD_QTY 860ms rowsSame=true",
+  "ev": "",
+  "at": "2026-12-09 08:49:28"
+ },
+ {
+  "tc": "UC06-048",
+  "status": "Pass",
+  "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+  "actual": "qty 0: HTTP 400 P0001 \"จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99\" det=UC03_BAD_QTY 317ms rowsSame=true || qty -1: HTTP 400 P0001 \"จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99\" det=UC03_BAD_QTY 289ms rowsSame=true || qty 1.5: HTTP 400 P0001 \"จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99\" det=UC03_BAD_QTY 283ms rowsSame=true || qty \"2\": HTTP 400 P0001 \"จำนวนที่สั่งไม่ถูกต้อง\" det=UC03_BAD_QTY 780ms rowsSame=true || qty null: HTTP 400 P0001 \"จำนวนที่สั่งไม่ถูกต้อง\" det=UC03_BAD_QTY 772ms rowsSame=true || no qty: HTTP 400 P0001 \"จำนวนที่สั่งไม่ถูกต้อง\" det=UC03_BAD_QTY 277ms rowsSame=true",
+  "ev": "",
+  "at": "2026-12-09 08:49:47"
+ },
+ {
+  "tc": "UC06-049",
+  "status": "Pass",
+  "expected": "1 บิล 9,900.00 · 2 แถว qty 99 4,950.00",
+  "actual": "id=0f4155c5-6fa2-4d22-b62d-e4ada0bc0633 total=9900 ",
+  "ev": "",
+  "at": "2026-12-09 08:49:49"
+ },
+ {
+  "tc": "UC06-050",
+  "status": "Pass",
+  "expected": "รวม 120 > 99 → ปฏิเสธทั้งบิล (R,G)",
+  "actual": "60+60 same set: HTTP 400 P0001 \"จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99\" det=UC03_BAD_QTY 288ms rowsSame=true",
+  "ev": "",
+  "at": "2026-12-09 08:49:52"
+ },
+ {
+  "tc": "UC06-051",
+  "status": "Pass",
+  "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+  "actual": "no option_ids: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 271ms rowsSame=true",
+  "ev": "",
+  "at": "2026-12-09 08:49:54"
+ },
+ {
+  "tc": "UC06-052",
+  "status": "Pass",
+  "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+  "actual": "[]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 284ms rowsSame=true",
+  "ev": "",
+  "at": "2026-12-09 08:49:58"
+ },
+ {
+  "tc": "UC06-053",
+  "status": "Pass",
+  "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+  "actual": "null: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 825ms rowsSame=true",
+  "ev": "",
+  "at": "2026-12-09 08:50:01"
+ },
+ {
+  "tc": "UC06-054",
+  "status": "Pass",
+  "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+  "actual": "[N1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 285ms rowsSame=true",
+  "ev": "",
+  "at": "2026-12-09 08:50:03"
+ },
+ {
+  "tc": "UC06-055",
+  "status": "Pass",
+  "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+  "actual": "[S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 294ms rowsSame=true",
+  "ev": "",
+  "at": "2026-12-09 08:50:06"
+ },
+ {
+  "tc": "UC06-056",
+  "status": "Pass",
+  "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+  "actual": "[N1,N2,S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 279ms rowsSame=true",
+  "ev": "",
+  "at": "2026-12-09 08:50:09"
+ },
+ {
+  "tc": "UC06-057",
+  "status": "Pass",
+  "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+  "actual": "[N1,S1,S2]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 275ms rowsSame=true",
+  "ev": "",
+  "at": "2026-12-09 08:50:12"
+ },
+ {
+  "tc": "UC06-058",
+  "status": "Pass",
+  "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+  "actual": "[N1,N2,S1,S2]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 848ms rowsSame=true || all 8: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 285ms rowsSame=true",
+  "ev": "",
+  "at": "2026-12-09 08:50:19"
+ },
+ {
+  "tc": "UC06-059",
+  "status": "Pass",
+  "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+  "actual": "[N1,N1,S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 290ms rowsSame=true || [N1,S1,S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 295ms rowsSame=true",
+  "ev": "",
+  "at": "2026-12-09 08:50:25"
+ },
+ {
+  "tc": "UC06-060",
+  "status": "Pass",
+  "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+  "actual": "[S1,S2]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 280ms rowsSame=true || [N1,N2]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 288ms rowsSame=true",
+  "ev": "",
+  "at": "2026-12-09 08:50:31"
+ },
+ {
+  "tc": "UC06-062",
+  "status": "Pass",
+  "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+  "actual": "[N1,999999]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 306ms rowsSame=true || [999999,S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 303ms rowsSame=true || [999999,888888]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 277ms rowsSame=true",
+  "ev": "",
+  "at": "2026-12-09 08:50:39"
+ },
+ {
+  "tc": "UC06-063",
+  "status": "Pass",
+  "expected": "ปฏิเสธทั้งบิล (R,G) ไม่มี 500/timeout",
+  "actual": "[0,S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 323ms rowsSame=true || [-1,S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 277ms rowsSame=true || [1.5,S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 777ms rowsSame=true || [\"1\",S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 282ms rowsSame=true || [null,S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 291ms rowsSame=true || [true,S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 275ms rowsSame=true || [{},S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 278ms rowsSame=true || [[N1],S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 304ms rowsSame=true || [2147483648,S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 285ms rowsSame=true || [9223372036854775808,S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 286ms rowsSame=true || \"1,7\": HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 272ms rowsSame=true || {}: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 334ms rowsSame=true || 1: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 562ms rowsSame=true",
+  "ev": "",
+  "at": "2026-12-09 08:51:15"
+ },
+ {
+  "tc": "UC06-064",
+  "status": "Pass",
+  "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+  "actual": "[\"1 OR 1=1\",S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 280ms rowsSame=true || [\"1'--\",S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 316ms rowsSame=true",
+  "ev": "",
+  "at": "2026-12-09 08:51:21"
+ },
+ {
+  "tc": "UC06-065",
+  "status": "Pass",
+  "expected": "ปฏิเสธทั้งบิล (R): ไม่มีแถวใหม่ · ข้อความทั่วไป (G)",
+  "actual": "m1 [N1,S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 278ms rowsSame=true || m3 [N1,S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 288ms rowsSame=true || m8 [S1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 309ms rowsSame=true || m10 [N1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 290ms rowsSame=true",
+  "ev": "",
+  "at": "2026-12-09 08:51:31"
+ },
+ {
+  "tc": "UC06-066",
+  "status": "Pass",
+  "expected": "ปฏิเสธทั้งบิล (atomic) ก๋วยเตี๋ยวที่ถูกต้องไม่ถูกบันทึก",
+  "actual": "m4 ok + m3 with opts: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 280ms rowsSame=true",
+  "ev": "",
+  "at": "2026-12-09 08:51:34"
+ },
+ {
+  "tc": "UC06-067",
+  "status": "Pass",
+  "expected": "ปฏิเสธทั้งบิล (atomic) กะเพราไม่ถูกบันทึก",
+  "actual": "m1 ok + m4 [N1]: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 290ms rowsSame=true",
+  "ev": "",
+  "at": "2026-12-09 08:51:36"
+ },
+ {
+  "tc": "UC06-068",
+  "status": "Pass",
+  "expected": "เมนูไม่มีกลุ่ม options []/null/ไม่ใส่ → สำเร็จ 1 บิล/กรณี 55.00 (และเมนู 8 = 1.00) ไม่มีตัวเลือก",
+  "actual": "m1 []: dafaea18 55 | m1 null: 171f2df0 55 | m1 omitted: 8930602d 55 | m8 []: b29fc5a9 1 | m8 null: 18fc7c98 1 | m8 omitted: e6aaa6e6 1",
+  "ev": "",
+  "at": "2026-12-09 08:51:42"
+ },
+ {
+  "tc": "UC06-069",
+  "status": "Pass",
+  "expected": "(ก) ปฏิเสธ (R,G) หรือ (ข) สำเร็จโดยไม่เชื่อค่าปลอม: A, confirmed, now, 50.00, ชื่อ/snapshot จาก Master",
+  "actual": "HTTP 404 {\"code\":\"PGRST202\",\"details\":\"Searched for the function public.place_order with parameters items, status, total, user_id or with a single unnamed json/jsonb parameter, but no matches were found in the || line-level only: HTTP 200 \"3c5b56ff-584f-4569-97ca-11eb9a1cd9c2\" → (ข) สำเร็จ id=3c5b56ff-584f-4569-97ca-11eb9a1cd9c2 user=A status=confirmed created_age=1s total=50 item=[{\"id\":135,\"menu_item_id\":4,\"name_snapshot\":\"ก๋วยเตี๋ยวเรือ\",\"unit_price_snapshot\":50,\"qty\":1,\"line_total\":50,\"option_set_key\":\"1,7\",\"order_item_options\":[{\"option_id\":1,\"option_group_id\":1,\"group_name_snapshot\":\"ชนิดเส้น\",\"option_name_snapshot\":\"เส้นเล็ก\"},{\"option_id\":7,\"option_group_id\":2,\"group_name_snapshot\":\"น้ำ/แห้ง\",\"option_name_snapshot\":\"น้ำ\"}]}]",
+  "ev": "",
+  "at": "2026-12-09 08:51:43"
+ },
+ {
+  "tc": "UC06-070",
+  "status": "N/A",
+  "expected": "ถ้า payload เป็นอาร์เรย์ id ล้วน = N/A",
+  "actual": "UC06-OD1: option_ids เป็นอาร์เรย์ id ล้วน (ไม่มีวัตถุ {id,name}) → ไม่เกี่ยวข้อง (N/A)",
+  "ev": "",
+  "at": "2026-12-09 08:51:43"
+ },
+ {
+  "tc": "UC06-071",
+  "status": "N/A",
+  "expected": "ถ้า payload ไม่มี group id = N/A",
+  "actual": "UC06-OD1: payload ไม่มี group id (ฝั่ง server หา group จาก option id เอง) → N/A",
+  "ev": "",
+  "at": "2026-12-09 08:51:43"
+ },
+ {
+  "tc": "UC06-072",
+  "status": "Pass",
+  "expected": "anon → 401/403/42501 ไม่มีแถวใหม่",
+  "actual": "anon [N1,S1]: HTTP 401 42501 \"permission denied for function place_order\" det= 275ms rowsSame=true G✘message ไม่ใช่ภาษาไทย/raw:place_order",
+  "ev": "",
+  "at": "2026-12-09 08:51:45"
+ },
+ {
+  "tc": "UC06-073",
+  "status": "Pass",
+  "expected": "ปฏิเสธทั้งบิล (R,G) ภายใน 10 วินาที ไม่ 5xx",
+  "actual": "1000 ids: HTTP 400 P0001 \"ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ\" det=UC06_BAD_OPTIONS 298ms rowsSame=true || 51 lines: HTTP 400 P0001 \"รายการสั่งซื้อมากเกินไป\" det=UC03_BAD_ITEMS 352ms rowsSame=true",
+  "ev": "",
+  "at": "2026-12-09 08:51:51"
+ },
+ {
+  "tc": "RG04-UC03-01",
+  "status": "Pass",
+  "expected": "UC03-01 id1×2 + id5×1 = 155.50 (110.00/45.50) snapshot ชื่อ+ราคา",
+  "actual": "id=1654c021-83df-453e-bc72-2b246b4bd390 total=155.5 [[1,\"ข้าวกะเพราหมูสับไข่ดาว\",55,110],[5,\"ส้มตำไทย\",45.5,45.5]]",
+  "ev": "",
+  "at": "2026-12-09 08:51:52"
+ },
+ {
+  "tc": "RG04-UC03-02",
+  "status": "Pass",
+  "expected": "UC03-02 RPC items ว่าง → ปฏิเสธ",
+  "actual": "items []: HTTP 400 P0001 \"ตะกร้าว่าง กรุณาเลือกเมนูก่อนยืนยันสั่งซื้อ\" det=UC03_EMPTY_CART 289ms rowsSame=true",
+  "ev": "",
+  "at": "2026-12-09 08:51:54"
+ },
+ {
+  "tc": "RG04-UC03-03",
+  "status": "Pass",
+  "expected": "UC03-03 anon → ปฏิเสธ ไม่มีแถว",
+  "actual": "anon m1: HTTP 401 42501 \"permission denied for function place_order\" det= 337ms rowsSame=true G✘message ไม่ใช่ภาษาไทย/raw:place_order",
+  "ev": "",
+  "at": "2026-12-09 08:51:57"
+ },
+ {
+  "tc": "RG04-UC03-05",
+  "status": "Pass",
+  "expected": "UC03-05 id8×1 + id10×2 = 2,501.00",
+  "actual": "id=b731a3c0-8365-4f20-8e90-2845256171b1 total=2501",
+  "ev": "",
+  "at": "2026-12-09 08:51:58"
+ },
+ {
+  "tc": "RG04-UC03-06",
+  "status": "Pass",
+  "expected": "UC03-06 ทุกเมนู ×1 (ก๋วยเตี๋ยว [N1,S1]) = 1,781.25",
+  "actual": "id=f4f9c483-2093-46e0-ae1d-3bc07e085d9f total=1781.25 rows=10",
+  "ev": "",
+  "at": "2026-12-09 08:51:59"
+ },
+ {
+  "tc": "RG04-UC03-14",
+  "status": "Pass",
+  "expected": "UC03-14 ราคาปลอม → ใช้ราคาจริง (หรือปฏิเสธ)",
+  "actual": "id=4e6d29f6-7105-496c-b86c-7458aae1d075 total=55",
+  "ev": "",
+  "at": "2026-12-09 08:52:00"
+ },
+ {
+  "tc": "RG04-UC03-15",
+  "status": "Pass",
+  "expected": "UC03-15 user_id ของ B → บิลเป็นของ A หรือปฏิเสธ",
+  "actual": "id=44fa7cc4-fb6d-4424-b864-2ff10c9378f0 user=A",
+  "ev": "",
+  "at": "2026-12-09 08:52:01"
+ },
+ {
+  "tc": "RG04-UC03-16",
+  "status": "Pass",
+  "expected": "UC03-16 id11/12 ไม่พร้อมขาย → ปฏิเสธทั้งบิล",
+  "actual": "id11: HTTP 400 P0001 \"มีเมนูที่ไม่พร้อมจำหน่ายในขณะนี้\" det=UC03_ITEM_UNAVAILABLE 447ms rowsSame=true || id12: HTTP 400 P0001 \"มีเมนูที่ไม่พร้อมจำหน่ายในขณะนี้\" det=UC03_ITEM_UNAVAILABLE 290ms rowsSame=true",
+  "ev": "",
+  "at": "2026-12-09 08:52:07"
+ },
+ {
+  "tc": "RG04-UC03-17",
+  "status": "Pass",
+  "expected": "UC03-17 ข้อมูลผิด → ปฏิเสธ ไม่มีแถว ข้อความไม่เผยรายละเอียด",
+  "actual": "qty 0: HTTP 400 P0001 \"จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99\" det=UC03_BAD_QTY 297ms rowsSame=true || qty -1: HTTP 400 P0001 \"จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99\" det=UC03_BAD_QTY 286ms rowsSame=true || qty 1.5: HTTP 400 P0001 \"จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99\" det=UC03_BAD_QTY 281ms rowsSame=true || qty \"x\": HTTP 400 P0001 \"จำนวนที่สั่งไม่ถูกต้อง\" det=UC03_BAD_QTY 423ms rowsSame=true || menu 9999: HTTP 400 P0001 \"ไม่พบเมนูที่เลือก\" det=UC03_ITEM_NOT_FOUND 271ms rowsSame=true || qty 1e9: HTTP 400 P0001 \"จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99\" det=UC03_BAD_QTY 283ms rowsSame=true",
+  "ev": "",
+  "at": "2026-12-09 08:52:23"
+ },
+ {
+  "tc": "UC06-076",
+  "status": "Pass",
+  "expected": "anon: 9 คำสั่งเขียน Master/ตารางเชื่อม ถูกปฏิเสธทั้งหมด · Master เท่าเดิม",
+  "actual": "POST menu_option_groups: 401 42501 | PATCH menu_option_groups?id=eq.1: 401 42501 | DELETE menu_option_groups?id=gt.0: 401 42501 | POST menu_options: 401 42501 | PATCH menu_options?id=eq.5: 401 42501 | DELETE menu_options?id=gt.0: 401 42501 | POST menu_item_option_groups: 401 42501 | PATCH menu_item_option_groups?menu_item_id=eq.4: 401 42501 | DELETE menu_item_option_groups?menu_item_id=gt.0: 401 42501 · Master same=true",
+  "ev": "",
+  "at": "2026-12-09 08:52:28"
+ },
+ {
+  "tc": "UC06-077",
+  "status": "Pass",
+  "expected": "A: 9 คำสั่งเขียน Master/ตารางเชื่อม ถูกปฏิเสธทั้งหมด · Master เท่าเดิม",
+  "actual": "POST menu_option_groups: 403 42501 | PATCH menu_option_groups?id=eq.1: 403 42501 | DELETE menu_option_groups?id=gt.0: 403 42501 | POST menu_options: 403 42501 | PATCH menu_options?id=eq.5: 403 42501 | DELETE menu_options?id=gt.0: 403 42501 | POST menu_item_option_groups: 403 42501 | PATCH menu_item_option_groups?menu_item_id=eq.4: 403 42501 | DELETE menu_item_option_groups?menu_item_id=gt.0: 403 42501 · Master same=true",
+  "ev": "",
+  "at": "2026-12-09 08:52:32"
+ },
+ {
+  "tc": "UC06-078",
+  "status": "Pass",
+  "expected": "B: 9 คำสั่งเขียน Master/ตารางเชื่อม ถูกปฏิเสธทั้งหมด · Master เท่าเดิม",
+  "actual": "POST menu_option_groups: 403 42501 | PATCH menu_option_groups?id=eq.1: 403 42501 | DELETE menu_option_groups?id=gt.0: 403 42501 | POST menu_options: 403 42501 | PATCH menu_options?id=eq.5: 403 42501 | DELETE menu_options?id=gt.0: 403 42501 | POST menu_item_option_groups: 403 42501 | PATCH menu_item_option_groups?menu_item_id=eq.4: 403 42501 | DELETE menu_item_option_groups?menu_item_id=gt.0: 403 42501 · Master same=true",
+  "ev": "",
+  "at": "2026-12-09 08:52:37"
+ },
+ {
+  "tc": "UC06-079 (ปกติ)",
+  "status": "Pass",
+  "expected": "anon = A (200) 2 กลุ่ม 8 ตัวเลือก active",
+  "actual": "anon 200:2,200:8,200:2 A 200:2,200:8,200:2 same=true",
+  "ev": "",
+  "at": "2026-12-09 08:52:39"
+ },
+ {
+  "tc": "UC06-081",
+  "status": "Pass",
+  "expected": "A เห็นของ A (รวมตัวเลือก); A อ่าน K04 ของ B = []; B อ่าน K01 = []; B เห็นของ B; anon 401/[]",
+  "actual": "A K01 rows=2 opts=2,2; A→K04=0; B→K01=0; B K04 rows=1 opts=2; anon order_item_options=401 {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required pr; anon order_items=401; A all opts=50; B all opts=2",
+  "ev": "",
+  "at": "2026-12-09 08:52:41"
+ },
+ {
+  "tc": "UC06-082",
+  "status": "Pass",
+  "expected": "A เขียน order_items/order_item_options ไม่ได้ · snapshot K01 เท่าเดิม",
+  "actual": "POST order_items: 403 42501 | PATCH order_items: 403 42501 | DELETE order_items: 403 42501 | POST order_item_options: 403 42501 | PATCH order_item_options: 403 42501 | DELETE order_item_options: 403 42501 · K01 same=true",
+  "ev": "",
+  "at": "2026-12-09 08:52:44"
+ },
+ {
+  "tc": "UC06-085",
+  "status": "N/A",
+  "expected": "ถ้าไม่มีฟังก์ชันอื่นของ UC06 นอกจาก place_order = N/A",
+  "actual": "ฟังก์ชันใน public (SQL-RO): admin_order_report, handle_new_user, is_admin, place_order, set_updated_at — ไม่มีฟังก์ชันใหม่ของ UC06 → N/A",
+  "ev": "",
+  "at": "2026-12-09 08:52:44"
+ }
+]

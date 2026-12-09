@@ -1,0 +1,31 @@
+{
+ "at": "2026-12-09 08:55:51",
+ "lines": [
+  "ก๋วยเตี๋ยวเรือ วุ้นเส้น · น้ำ 50.00 บาท × 1 50.00 บาท"
+ ],
+ "items": [
+  {
+   "id": 108,
+   "menu_item_id": 4,
+   "name_snapshot": "ก๋วยเตี๋ยวเรือ",
+   "unit_price_snapshot": 50,
+   "qty": 1,
+   "line_total": 50,
+   "option_set_key": "5,7",
+   "order_item_options": [
+    {
+     "option_id": 5,
+     "option_group_id": 1,
+     "group_name_snapshot": "ชนิดเส้น",
+     "option_name_snapshot": "วุ้นเส้น"
+    },
+    {
+     "option_id": 7,
+     "option_group_id": 2,
+     "group_name_snapshot": "น้ำ/แห้ง",
+     "option_name_snapshot": "น้ำ"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,108 @@
+// UC06 Run 1 (203): UI part 1 on Production v1.6.0 — AC2–AC7 (dialog, cart, K01/K02/K04/K07/K09 bills), AC11 UI. Expected values from UC06_test_cases_v1.2 only.
+import fs from 'fs';
+import {URL,SB,K,A,B,rec,ict,token,browser,open,login,save,EV,rest,allConsole,extReq,RAW} from './uc06_common.mjs';
+import {addMock,myOrders,items,openDlg,pick,dlg,okBtn,addNoodle,cart,cstr,reload,msgs} from './uc06_ui_lib.mjs';
+const N={1:'เส้นเล็ก',2:'เส้นใหญ่',3:'บะหมี่กลม',4:'บะหมี่แบน',5:'วุ้นเส้น',6:'เส้นหมี่',7:'น้ำ',8:'แห้ง'};
+const lbl=(a,b)=>N[a]+' · '+N[b];
+const T=async(tc,fn)=>{try{await fn()}catch(e){rec(tc,'Fail','(ดู TC)','ERROR '+e.message.slice(0,300))}};
+const empty=c=>c.lines.length===0&&c.qty==='0 ชิ้น'&&/^0\.00/.test(c.total);
+const tA=await token(A);
+const newOrder=async(before,tok=tA)=>{const after=await myOrders(tok);return after.filter(o=>!before.some(b=>b.id===o.id))};
+// master via anon REST (independent reference)
+const mg=(await rest('/rest/v1/menu_option_groups?select=id,name,sort_order&order=sort_order')).json;
+const mo=(await rest('/rest/v1/menu_options?select=id,option_group_id,name,sort_order&order=sort_order')).json;
+const masterNames=mg.map(g=>mo.filter(o=>o.option_group_id===g.id).map(o=>o.name));
+let {ctx,page}=await open(1280,900);
+// UC06-010 not logged in
+await T('UC06-010',async()=>{const posts=[];page.on('request',r=>{if(/rpc\/place_order/.test(r.url()))posts.push(r.url())});
+ await openDlg(page);await pick(page,[1,7]);await okBtn(page);await page.waitForTimeout(300);const c=await cart(page);
+ await page.click('#btn-confirm');await page.waitForTimeout(1200);const m=await msgs(page);await page.screenshot({path:EV+'ui_010_anon_guard.png'});
+ const ok=c.lines.length===1&&c.lines[0].opts===lbl(1,7)&&/เข้าสู่ระบบ/.test(m.guard)&&posts.length===0;
+ rec('UC06-010',ok?'Pass':'Fail','ไม่ล็อกอิน: dialog เลือกได้ เพิ่ม "เส้นเล็ก · น้ำ" ได้ · ยืนยัน → ให้ล็อกอินก่อน ไม่มีบิล',`${cstr(c)} · guard="${m.guard}" · place_order requests=${posts.length}`,'ui_010_anon_guard.png')});
+await T('UC06-029',async()=>{const ids=await page.$$eval('.menu-card',cs=>cs.map(c=>c.dataset.id));rec('UC06-029',!ids.includes('11')&&!ids.includes('12')?'Pass':'Fail','ไม่มีการ์ด id 11/12','card ids='+ids.join(','))});
+await login(page,A);await reload(page);
+await T('UC06-008',async()=>{const before=await cart(page);await openDlg(page);const d=await dlg(page);const c=await cart(page);await page.screenshot({path:EV+'ui_008_dialog_1280.png'});
+ const ok=empty(before)&&d.open&&empty(c)&&d.groups.length===2&&d.groups[0].name==='ชนิดเส้น'&&d.groups[1].name==='น้ำ/แห้ง';
+ rec('UC06-008',ok?'Pass':'Fail','กดก๋วยเตี๋ยวเรือ 1 ครั้ง → dialog เปิด, ตะกร้ายังว่าง 0 ชิ้น 0.00, 2 กลุ่ม "ชนิดเส้น","น้ำ/แห้ง"',`open=${d.open} groups=${d.groups.map(g=>g.legend).join(' | ')} cart=${cstr(c)}`,'ui_008_dialog_1280.png');
+ const dom=d.groups.map(g=>g.opts.map(o=>o.name));
+ rec('UC06-009',JSON.stringify(dom)===JSON.stringify([['เส้นเล็ก','เส้นใหญ่','บะหมี่กลม','บะหมี่แบน','วุ้นเส้น','เส้นหมี่'],['น้ำ','แห้ง']])&&JSON.stringify(dom)===JSON.stringify(masterNames)?'Pass':'Fail','DOM = Master (REST) ทุกตัวตามลำดับ 6+2',`DOM=${JSON.stringify(dom)} REST=${JSON.stringify(masterNames)}`,'ui_008_dialog_1280.png');
+ fs.writeFileSync(EV+'ui_011ab_dom_vs_rest.json',JSON.stringify({at:ict(),dom,rest:masterNames},null,1));
+ // UC06-014 initial state
+ const anyChecked=d.groups.some(g=>g.opts.some(o=>o.checked));await page.click('#opt-ok',{force:true}).catch(()=>{});await page.waitForTimeout(200);const c2=await cart(page);const d2=await dlg(page);
+ rec('UC06-014',!anyChecked&&d.okDisabled&&empty(c2)&&d2.open?'Pass':'Fail','ไม่มีตัวเลือกถูกเลือกทั้ง 8 · ปุ่มยืนยันใช้ไม่ได้ กดแล้วไม่เพิ่ม',`checked=${anyChecked} okDisabled=${d.okDisabled} afterClick cart=${cstr(c2)} open=${d2.open} status="${d.status}"`,'ui_008_dialog_1280.png')});
+await T('UC06-015',async()=>{await pick(page,[1]);const d=await dlg(page);await page.focus('#opt-dialog input[value="1"]');await page.keyboard.press('Enter');await page.click('#opt-ok',{force:true}).catch(()=>{});await page.waitForTimeout(200);const d2=await dlg(page);const c=await cart(page);
+ rec('UC06-015',d.okDisabled&&d2.open&&empty(c)?'Pass':'Fail','เลือก N1 อย่างเดียว: ปุ่มยืนยันใช้ไม่ได้ · กด/Enter ตะกร้าว่าง dialog ยังเปิด',`okDisabled=${d.okDisabled} open=${d2.open} cart=${cstr(c)} status="${d.status}"`);
+ await page.keyboard.press('Escape');await page.waitForTimeout(200)});
+await T('UC06-016',async()=>{await openDlg(page);await pick(page,[8]);const d=await dlg(page);await page.keyboard.press('Enter');await page.click('#opt-ok',{force:true}).catch(()=>{});await page.waitForTimeout(200);const d2=await dlg(page);const c=await cart(page);
+ rec('UC06-016',d.okDisabled&&d2.open&&empty(c)?'Pass':'Fail','เลือก S2 อย่างเดียว: ปุ่มใช้ไม่ได้ · ตะกร้าว่าง dialog ยังเปิด',`okDisabled=${d.okDisabled} open=${d2.open} cart=${cstr(c)}`);await page.keyboard.press('Escape');await page.waitForTimeout(200)});
+await T('UC06-018',async()=>{await openDlg(page);const seq=[[1],[2],[3],[4],[5],[6],[1],[7],[8],[7]];const log=[];let ok=true;
+ for(const [v] of seq){await page.click(`#opt-dialog input[value="${v}"]`);const d=await dlg(page);const n1=d.groups[0].opts.filter(o=>o.checked).map(o=>o.v);const n2=d.groups[1].opts.filter(o=>o.checked).map(o=>o.v);
+  const g=v<=6?n1:n2;if(g.length!==1||g[0]!==String(v))ok=false;if(v>6&&n1.join()!=='1')ok=false;if(v<=6&&n2.length!==0)ok=false;const full=n1.length===1&&n2.length===1;if(full&&d.okDisabled)ok=false;log.push(`${v}:[${n1}][${n2}]ok${d.okDisabled?'X':'✓'}`)}
+ rec('UC06-018',ok?'Pass':'Fail','ทุกคลิกมีตัวที่เลือกในกลุ่มนั้น 1 ตัวพอดี อีกกลุ่มไม่ถูกกระทบ ปุ่มใช้ได้เมื่อครบ',log.join(' '));await page.keyboard.press('Escape');await page.waitForTimeout(200)});
+await T('UC06-017',async()=>{await reload(page);await openDlg(page);await pick(page,[1,7]);const d=await dlg(page);await okBtn(page);await page.waitForTimeout(300);const d2=await dlg(page);const c=await cart(page);
+ rec('UC06-017',!d.okDisabled&&!d2.open&&c.lines.length===1&&c.lines[0].opts===lbl(1,7)&&c.lines[0].qty===1?'Pass':'Fail','N1+S1 → ปุ่มใช้ได้ · กดแล้ว dialog ปิด เพิ่ม 1 บรรทัด "เส้นเล็ก · น้ำ" qty 1',`okDisabled=${d.okDisabled} status="${d.status}" open=${d2.open} cart=${cstr(c)}`)});
+await T('UC06-019',async()=>{await openDlg(page);const d=await dlg(page);await page.click('#opt-cancel');await page.waitForTimeout(200);await openDlg(page);const d2=await dlg(page);await page.click('#opt-cancel');
+ const none=x=>!x.groups.some(g=>g.opts.some(o=>o.checked));rec('UC06-019',none(d)&&d.okDisabled&&none(d2)&&d2.okDisabled?'Pass':'Fail','เปิดใหม่หลังเพิ่ม/หลังยกเลิก: ไม่มีค่าเลือกค้าง ปุ่มใช้ไม่ได้',`after add: none=${none(d)} dis=${d.okDisabled}; after cancel: none=${none(d2)} dis=${d2.okDisabled}`)});
+const closeBy=async(how)=>{if(how==='cancel')await page.click('#opt-cancel');else if(how==='esc')await page.keyboard.press('Escape');else await page.mouse.click(5,5);await page.waitForTimeout(300)};
+for(const [tc,how] of [['UC06-020','cancel'],['UC06-021','esc'],['UC06-022','outside']])await T(tc,async()=>{await reload(page);await openDlg(page);await pick(page,[3,8]);await closeBy(how);const d=await dlg(page);const c=await cart(page);
+ if(how==='outside')await page.screenshot({path:EV+'ui_022_after_outside.png'});rec(tc,!d.open&&empty(c)?'Pass':'Fail',`N3+S2 ครบ แล้ว ${how} → dialog ปิด ตะกร้าว่าง`,`open=${d.open} cart=${cstr(c)}`)});
+await T('UC06-023',async()=>{await reload(page);const log=[];let ok=true;for(const how of ['cancel','esc','outside']){await openDlg(page);await pick(page,[1]);await closeBy(how);const d=await dlg(page);const c=await cart(page);await openDlg(page);const d2=await dlg(page);const n1=d2.groups[0].opts.some(o=>o.checked);await page.click('#opt-cancel');await page.waitForTimeout(200);
+ if(d.open||!empty(c)||n1)ok=false;log.push(`${how}: open=${d.open} empty=${empty(c)} reopenN1=${n1}`)}rec('UC06-023',ok?'Pass':'Fail','เลือกบางส่วน (N1) แล้วยกเลิก/Esc/คลิกนอก: ปิด ไม่เพิ่ม เปิดใหม่ไม่เหลือ N1',log.join('; '))});
+await T('UC06-024',async()=>{await reload(page);await page.click('.menu-card[data-id="1"]');await addNoodle(page,[1,7]);const c0=await cart(page);const log=[];let ok=true;
+ for(const how of ['cancel','esc','outside']){await openDlg(page);await pick(page,[1,7]);await closeBy(how);const c=await cart(page);if(JSON.stringify(c)!==JSON.stringify(c0))ok=false;log.push(how+': '+cstr(c))}
+ ok=ok&&c0.lines.length===2&&c0.qty==='2 ชิ้น'&&/^105\.00/.test(c0.total)&&c0.lines.find(l=>l.id===4)?.qty===1;rec('UC06-024',ok?'Pass':'Fail','ตะกร้าเดิม (กะเพรา×1 + เส้นเล็ก·น้ำ×1) ไม่เปลี่ยนทั้ง 3 วิธี: 2 บรรทัด qty 1 รวม 2 ชิ้น 105.00',log.join(' || '))});
+await T('UC06-025',async()=>{await reload(page);await openDlg(page);await pick(page,[2,8]);await okBtn(page);await openDlg(page);await pick(page,[2,8]);await page.keyboard.press('Escape');await page.waitForTimeout(300);const c=await cart(page);
+ rec('UC06-025',c.lines.length===1&&c.lines[0].qty===1&&c.lines[0].opts===lbl(2,8)?'Pass':'Fail','ยืนยันแล้วเปิดใหม่+Esc: บรรทัดเดียว qty 1',cstr(c))});
+await T('UC06-026',async()=>{const P={1:'55.00',2:'65.00',3:'70.00',5:'45.50',6:'89.75',7:'120.00',8:'1.00',9:'35.00',10:'1,250.00'};const log=[];let ok=true;
+ for(const id of [1,2,3,5,6,7,8,9,10]){await reload(page);await page.click(`.menu-card[data-id="${id}"]`);await page.waitForTimeout(300);const n=await page.evaluate(()=>document.querySelectorAll('dialog[open],[role=dialog]:not([hidden])').length);const c=await cart(page);
+  const g=c.lines.length===1&&c.lines[0].id===id&&c.lines[0].qty===1&&c.lines[0].total.startsWith(P[id])&&n===0;if(!g)ok=false;log.push(`id${id}:${c.lines[0]?.total} dlg=${n}`)}
+ rec('UC06-026',ok?'Pass':'Fail','เมนูอื่น 9 เมนู: กด 1 ครั้งเพิ่ม qty 1 ทันที ไม่มี dialog ราคา 55.00…1,250.00',log.join(' '))});
+await T('UC06-027',async()=>{await reload(page);for(let i=0;i<3;i++)await page.click('.menu-card[data-id="1"]');await page.waitForTimeout(300);const c=await cart(page);const n=await page.evaluate(()=>document.querySelectorAll('dialog[open]').length);
+ rec('UC06-027',c.lines.length===1&&c.lines[0].qty===3&&/^165\.00/.test(c.lines[0].total)&&n===0?'Pass':'Fail','กะเพรา ×3 → บรรทัดเดียว qty 3 165.00 ไม่มี dialog',cstr(c)+' dlg='+n)});
+await T('UC06-028',async()=>{await page.click('.menu-card[data-id="8"]');await page.waitForTimeout(200);const c=await cart(page);const ok=c.lines.every(l=>l.opts===null&&!/ · |undefined|null/.test(l.text));
+ rec('UC06-028',ok?'Pass':'Fail','บรรทัดกะเพรา/น้ำเปล่าไม่มีข้อความตัวเลือก ไม่มี " · "/undefined/null',c.lines.map(l=>JSON.stringify(l.text)).join(' ; '))});
+await T('UC06-030',async()=>{await reload(page);await addNoodle(page,[1,7]);await addNoodle(page,[3,8]);const c=await cart(page);await page.screenshot({path:EV+'ui_030_two_lines.png'});
+ const ok=c.lines.length===2&&c.lines[0].opts===lbl(1,7)&&c.lines[1].opts===lbl(3,8)&&c.lines.every(l=>l.name==='ก๋วยเตี๋ยวเรือ'&&l.qty===1&&/^50\.00/.test(l.calc))&&c.qty==='2 ชิ้น'&&/^100\.00/.test(c.total)&&c.badge==='2';
+ rec('UC06-030',ok?'Pass':'Fail','2 บรรทัด "เส้นเล็ก · น้ำ"/"บะหมี่กลม · แห้ง" qty 1 @50.00 · 2 ชิ้น 100.00 · badge 2',cstr(c),'ui_030_two_lines.png');
+ await addNoodle(page,[1,7]);const c2=await cart(page);const l1=c2.lines.find(l=>l.opts===lbl(1,7)),l2=c2.lines.find(l=>l.opts===lbl(3,8));
+ rec('UC06-031',c2.lines.length===2&&l1?.qty===2&&/^100\.00/.test(l1.total)&&l2?.qty===1&&c2.qty==='3 ชิ้น'&&/^150\.00/.test(c2.total)?'Pass':'Fail','"เส้นเล็ก · น้ำ" qty 2 (100.00), "บะหมี่กลม · แห้ง" qty 1 · 3 ชิ้น 150.00',cstr(c2))});
+await T('UC06-032',async()=>{await reload(page);await addNoodle(page,[1,7]);await addNoodle(page,[1,8]);await addNoodle(page,[2,7]);const c=await cart(page);
+ rec('UC06-032',c.lines.length===3&&JSON.stringify(c.lines.map(l=>l.opts))===JSON.stringify([lbl(1,7),lbl(1,8),lbl(2,7)])&&c.lines.every(l=>l.qty===1)&&c.qty==='3 ชิ้น'&&/^150\.00/.test(c.total)?'Pass':'Fail','3 บรรทัดแยก qty 1 · 3 ชิ้น 150.00',cstr(c))});
+await T('UC06-033',async()=>{await reload(page);for(const n of [1,2,3,4,5,6])for(const s of [7,8])await addNoodle(page,[n,s]);const c=await cart(page);await page.screenshot({path:EV+'ui_033_12_combos.png',fullPage:true});
+ const u=new Set(c.lines.map(l=>l.opts));rec('UC06-033',c.lines.length===12&&u.size===12&&c.lines.every(l=>l.qty===1&&/^50\.00/.test(l.total))&&c.qty==='12 ชิ้น'&&/^600\.00/.test(c.total)?'Pass':'Fail','12 บรรทัด ข้อความไม่ซ้ำ 50.00 qty 1 · 12 ชิ้น 600.00',cstr(c),'ui_033_12_combos.png')});
+await T('UC06-034',async()=>{await reload(page);await addNoodle(page,[1,7],2);await addNoodle(page,[5,8],3);await addNoodle(page,[6,7],1);const c=await cart(page);
+ rec('UC06-034',c.lines.length===3&&c.lines.map(l=>l.total.split(' ')[0]).join('/')==='100.00/150.00/50.00'&&c.lines.every(l=>/^50\.00/.test(l.calc))&&c.qty==='6 ชิ้น'&&/^300\.00/.test(c.total)?'Pass':'Fail','บรรทัด 100.00/150.00/50.00 @50.00 · 6 ชิ้น 300.00',cstr(c))});
+await T('UC06-035',async()=>{const b=await myOrders(tA);await reload(page);await addNoodle(page,[1,7]);await addNoodle(page,[2,8]);await page.click('.menu-card[data-id="1"]');const c0=await cart(page);await reload(page);const c=await cart(page);const n=await newOrder(b);
+ rec('UC06-035',c0.lines.length===3&&empty(c)&&n.length===0?'Pass':'Fail','รีเฟรช → ตะกร้าว่าง ไม่มีบิล',`before=${cstr(c0)} after=${cstr(c)} newOrders=${n.length}`)});
+await T('UC06-036',async()=>{await reload(page);await addNoodle(page,[2,7]);await page.click('.menu-card[data-id="1"]');await page.click('.menu-card[data-id="1"]');await addNoodle(page,[2,7]);await page.click('.menu-card[data-id="1"]');await page.waitForTimeout(200);const c=await cart(page);
+ const n=c.lines.find(l=>l.id===4),k=c.lines.find(l=>l.id===1);rec('UC06-036',c.lines.length===2&&n?.opts===lbl(2,7)&&n.qty===2&&/^100\.00/.test(n.total)&&k?.qty===3&&/^165\.00/.test(k.total)&&c.qty==='5 ชิ้น'&&/^265\.00/.test(c.total)?'Pass':'Fail','"เส้นใหญ่ · น้ำ" qty 2 (100.00) + กะเพรา qty 3 (165.00) · 5 ชิ้น 265.00',cstr(c))});
+await T('UC06-125',async()=>{await reload(page);await addNoodle(page,[1,7],2);await page.click('.menu-card[data-id="1"]');const c=await cart(page);await page.screenshot({path:EV+'ui_125_cart_no_buttons.png'});
+ const btns=await page.evaluate(()=>[...document.querySelectorAll('#sum-lines button, #sum-lines [role=button], .line button')].map(b=>b.textContent.trim()||b.getAttribute('aria-label')));
+ rec('UC06-125','Info','ไม่มีปุ่มลบ · ถ้ามีปุ่มลด: ลดจน 0 บรรทัดหาย · ทำไม่ได้ = Info + Backlog (BL-UC06-CARTLINE)',`ปุ่มในบรรทัดตะกร้า=${JSON.stringify(btns)} (ไม่มีปุ่มลบและไม่มีปุ่มลดจำนวน → ลดเป็น 0 ไม่ได้; ล้างได้ด้วยรีเฟรชเท่านั้น) · ${cstr(c)} → Info อ้าง BL-UC06-CARTLINE`,'ui_125_cart_no_buttons.png')});
+// ---- bills (A) ----
+const confirm=async()=>{await page.click('#btn-confirm');await page.waitForFunction(()=>{const s=document.getElementById('order-success');return s&&!s.hidden&&s.innerText.trim()},null,{timeout:15000}).catch(()=>{});await page.waitForTimeout(800)};
+await T('UC06-037',async()=>{await reload(page);await addNoodle(page,[1,7],2);await addNoodle(page,[3,8]);const b=await myOrders(tA);await confirm();const m=await msgs(page);const c=await cart(page);await page.screenshot({path:EV+'ui_037_K01_success.png'});const n=await newOrder(b);
+ if(n.length)addMock('K01',n[0].id,{total:n[0].total});const it=n.length?await items(tA,n[0].id):[];fs.writeFileSync(EV+'K01_items.json',JSON.stringify({order:n,items:it},null,1));
+ const r1=it.find(i=>i.qty===2),r2=it.find(i=>i.qty===1);const o=(r,g)=>r?.order_item_options?.find(x=>x.group_name_snapshot===g)?.option_name_snapshot;
+ const ok=n.length===1&&n[0].user_id===A.id&&n[0].status==='confirmed'&&+n[0].total===150&&it.length===2&&r1&&r2&&it.every(i=>i.menu_item_id===4&&i.name_snapshot==='ก๋วยเตี๋ยวเรือ'&&+i.unit_price_snapshot===50)&&+r1.line_total===100&&+r2.line_total===50&&o(r1,'ชนิดเส้น')==='เส้นเล็ก'&&o(r1,'น้ำ/แห้ง')==='น้ำ'&&o(r2,'ชนิดเส้น')==='บะหมี่กลม'&&o(r2,'น้ำ/แห้ง')==='แห้ง'&&empty(c)&&m.success;
+ rec('UC06-037',ok?'Pass':'Fail','K01 สำเร็จ ตะกร้าล้าง · บิล A confirmed 150.00 · 2 แถวเมนู 4 (2×50=100 เส้นเล็ก/น้ำ) (1×50=50 บะหมี่กลม/แห้ง) snapshot ชื่อกลุ่ม+ตัวเลือกเป็นข้อความ',`success="${m.success}" cart=${cstr(c)} order=${JSON.stringify(n)} items=${JSON.stringify(it)}`,'ui_037_K01_success.png')});
+await T('UC06-038',async()=>{await reload(page);await page.click('.menu-card[data-id="1"]');await page.click('.menu-card[data-id="1"]');await addNoodle(page,[5,8],3);await page.click('.menu-card[data-id="8"]');const b=await myOrders(tA);await confirm();const n=await newOrder(b);
+ if(n.length)addMock('K02',n[0].id,{total:n[0].total});const it=n.length?await items(tA,n[0].id):[];fs.writeFileSync(EV+'K02_items.json',JSON.stringify({order:n,items:it},null,1));
+ const f=id=>it.find(i=>i.menu_item_id===id);const o4=f(4)?.order_item_options||[];
+ const ok=n.length===1&&+n[0].total===261&&it.length===3&&f(1)?.qty===2&&+f(1).line_total===110&&f(4)?.qty===3&&+f(4).line_total===150&&o4.map(x=>x.option_name_snapshot).sort().join()==='วุ้นเส้น,แห้ง'&&f(8)?.qty===1&&+f(8).line_total===1&&f(1).order_item_options.length===0&&f(8).order_item_options.length===0&&f(1).option_set_key===''&&f(8).option_set_key==='';
+ rec('UC06-038',ok?'Pass':'Fail','K02 total 261.00 · id1 2/110 · id4 3/150 วุ้นเส้น+แห้ง · id8 1/1 · เมนู 1,8 ไม่มีตัวเลือก',`order=${JSON.stringify(n)} items=${JSON.stringify(it)}`)});
+await T('UC06-042',async()=>{await reload(page);await addNoodle(page,[1,7]);const b=await myOrders(tA);await page.evaluate(()=>{const b=document.getElementById('btn-confirm');b.click();setTimeout(()=>b.click(),80);setTimeout(()=>b.click(),160);setTimeout(()=>b.click(),240)});
+ await page.waitForTimeout(5000);const n=await newOrder(b);for(const [i,o] of n.entries())addMock(i?'K07_extra':'K07',o.id,{total:o.total});const it=n.length?await items(tA,n[0].id):[];const c=await cart(page);
+ rec('UC06-042',n.length===1&&it.length===1&&it[0].qty===1&&it[0].menu_item_id===4&&empty(c)?'Pass':'Fail','คลิกยืนยัน ≥3 ครั้งใน 300ms → บิลเดียว แถวเดียว qty 1 ตะกร้าล้าง',`newOrders=${n.length} items=${JSON.stringify(it.map(i=>[i.menu_item_id,i.qty,i.option_set_key]))} cart=${cstr(c)}`)});
+await T('RG04-UC03-04',async()=>{await reload(page);await page.click('.menu-card[data-id="9"]');const b=await myOrders(tA);await page.evaluate(()=>{const b=document.getElementById('btn-confirm');b.click();setTimeout(()=>b.click(),60);setTimeout(()=>b.click(),120)});await page.waitForTimeout(5000);const n=await newOrder(b);for(const [i,o] of n.entries())addMock(i?'K15_extra':'K15',o.id,{total:o.total});
+ rec('RG04-UC03-04',n.length===1&&+n[0].total===35?'Pass':'Fail','UC03-04 ดับเบิลคลิกยืนยัน (เมนูไม่มีตัวเลือก) → 1 ออเดอร์',`newOrders=${n.length} ${JSON.stringify(n.map(o=>o.total))}`)});
+await T('RG04-UC03-02ui',async()=>{await reload(page);const dis=await page.evaluate(()=>{const b=document.getElementById('btn-confirm');return b.disabled||b.getAttribute('aria-disabled')==='true'});rec('RG04-UC03-02ui',dis?'Pass':'Fail','ตะกร้าว่าง ปุ่มยืนยัน disabled','disabled='+dis)});
+await T('K09',async()=>{await reload(page);await addNoodle(page,[5,7]);const b=await myOrders(tA);await confirm();const n=await newOrder(b);if(n.length)addMock('K09',n[0].id,{total:n[0].total});const it=n.length?await items(tA,n[0].id):[];fs.writeFileSync(EV+'K09_items.json',JSON.stringify({order:n,items:it},null,1));
+ rec('K09-setup',n.length===1&&+n[0].total===50&&it[0]?.order_item_options.map(x=>x.option_name_snapshot).sort().join()==='น้ำ,วุ้นเส้น'?'Pass':'Fail','(เตรียม) K09 วุ้นเส้น·น้ำ ×1 ก่อนปิด 50.00',JSON.stringify({n,it}))});
+await ctx.close();
+// ---- B: K04 ----
+({ctx,page}=await open(1280,900));await login(page,B);const tB=await token(B);
+await T('UC06-041',async()=>{await addNoodle(page,[2,7]);const b=await myOrders(tB);const bA=await myOrders(tA);await confirm();const n=await newOrder(b,tB);if(n.length)addMock('K04',n[0].id,{total:n[0].total,user:'B'});const it=n.length?await items(tB,n[0].id):[];const nA=(await myOrders(tA)).length-bA.length;
+ const o=it[0]?.order_item_options||[];rec('UC06-041',n.length===1&&n[0].user_id===B.id&&+n[0].total===50&&it.length===1&&it[0].qty===1&&o.find(x=>x.group_name_snapshot==='ชนิดเส้น')?.option_name_snapshot==='เส้นใหญ่'&&o.find(x=>x.group_name_snapshot==='น้ำ/แห้ง')?.option_name_snapshot==='น้ำ'&&nA===0?'Pass':'Fail','บิลของ B 50.00 qty 1 เส้นใหญ่/น้ำ · ไม่มีผลกับ A',`order=${JSON.stringify(n)} items=${JSON.stringify(it)} A new=${nA}`)});
+await ctx.close();
+save(EV+'ui1.json');await browser.close();

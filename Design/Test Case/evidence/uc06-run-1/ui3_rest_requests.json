@@ -1,0 +1,5 @@
+[
+ "/rest/v1/menu_items?select=id,name,price,category,image_url,is_available,sort_order&is_available=eq.true&order=sort_order.asc,id.asc",
+ "/rest/v1/menu_item_option_groups?select=menu_item_id%2Csort_order%2Coption_group%3Amenu_option_groups(id%2Cname%2Cis_required%2Csort_order%2Coptions%3Amenu_options(id%2Cname%2Csort_order))",
+ "/rest/v1/menu_item_option_groups?select=menu_item_id%2Csort_order%2Coption_group%3Amenu_option_groups(id%2Cname%2Cis_required%2Csort_order%2Coptions%3Amenu_options(id%2Cname%2Csort_order))"
+]

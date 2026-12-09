@@ -1,0 +1,13 @@
+select jsonb_build_object('at_ict',to_char(now() at time zone 'Asia/Bangkok','YYYY-MM-DD HH24:MI:SS'),
+ 'menu_rows',(select jsonb_agg(jsonb_build_object('id',id,'name',name,'price',price,'is_available',is_available,'sort_order',sort_order) order by id) from public.menu_items),
+ 'snapshot_vs_master',(select jsonb_build_object('rows',count(*),'mismatch',count(*) filter (where o.option_name_snapshot<>m.name or o.group_name_snapshot<>g.name or o.option_group_id<>m.option_group_id),'distinct_pairs',jsonb_agg(distinct o.group_name_snapshot||'='||o.option_name_snapshot)) from public.order_item_options o join public.menu_options m on m.id=o.option_id join public.menu_option_groups g on g.id=o.option_group_id),
+ 'items_key_vs_options',(select count(*) from public.order_items i where i.option_set_key<>coalesce((select string_agg(o.option_id::text,',' order by o.option_id) from public.order_item_options o where o.order_item_id=i.id),'')),
+ 'non4_with_options',(select count(*) from public.order_item_options o join public.order_items i on i.id=o.order_item_id where i.menu_item_id<>4),
+ 'has_priv',(select jsonb_agg(r||':'||t||':'||p||'='||has_table_privilege(r,'public.'||t,p)::text order by r,t,p) from unnest(array['anon','authenticated']) r, unnest(array['menu_option_groups','menu_options','menu_item_option_groups','order_item_options']) t, unnest(array['SELECT','INSERT','UPDATE','DELETE','TRUNCATE','REFERENCES','TRIGGER']) p where has_table_privilege(r,'public.'||t,p)),
+ 'col_priv_anon_oio',(select count(*) from information_schema.column_privileges where table_schema='public' and table_name in ('order_item_options','order_items') and grantee='anon'),
+ 'place_order_acl',(select jsonb_agg(jsonb_build_object('grantee',case when a.grantee=0 then 'PUBLIC' else a.grantee::regrole::text end,'priv',a.privilege_type)) from pg_proc p, aclexplode(p.proacl) a where p.proname='place_order' and p.pronamespace='public'::regnamespace),
+ 'place_order_def_has_delete_options',(select pg_get_functiondef(p.oid) ~* 'delete\s+from\s+(public\.)?menu_options' from pg_proc p where p.proname='place_order' and p.pronamespace='public'::regnamespace),
+ 'any_fn_deletes_options',(select count(*) from pg_proc p where p.pronamespace='public'::regnamespace and p.prokind='f' and pg_get_functiondef(p.oid) ~* 'delete\s+from\s+(public\.)?menu_option'),
+ 'triggers_on_master',(select jsonb_agg(tgname||' on '||tgrelid::regclass::text) from pg_trigger where not tgisinternal and tgrelid::regclass::text in ('menu_options','menu_option_groups','menu_item_option_groups','order_item_options')),
+ 'oio_unique',(select jsonb_agg(conname||' '||pg_get_constraintdef(oid)) from pg_constraint where conrelid='public.order_item_options'::regclass and contype in ('u','p'))
+) r;

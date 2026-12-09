@@ -1,0 +1,52 @@
+UC06-001 Pass | HTTP 200 [{"id":1,"name":"ชนิดเส้น","sort":10,"req":true,"keys":"id/code/name/is_required/sort_order/created_at"},{"id":2,"name":"น้ำ/แห้ง","sort":20,"req":true,"keys":"id/code/name/is_required/sort_order/created_at"}] · ไม่มีคอลัมน์จำนวนที่ต้องเลือก ใช้ is_required=true + เลือกได้ 1 (radio) — กลุ่มไม่มี is_active (ยอมรับตาม Q6/201)
+UC06-002 Pass | [[1,"เส้นเล็ก",10,true],[2,"เส้นใหญ่",20,true],[3,"บะหมี่กลม",30,true],[4,"บะหมี่แบน",40,true],[5,"วุ้นเส้น",50,true],[6,"เส้นหมี่",60,true]]
+UC06-003 Pass | [[7,"น้ำ",10,true],[8,"แห้ง",20,true]]
+UC06-004 Pass | n=8 dup=false orphan=0
+UC06-005 Pass | HTTP 200 [[4,1],[4,2]]
+UC06-039 Pass | id=25a555ae-59ec-4495-9935-6f000aebbb45 total=600 rows=12 pairs=1+7,1+8,2+7,2+8,3+7,3+8,4+7,4+8,5+7,5+8,6+7,6+8 keys=1,7|1,8|2,7|2,8|3,7|3,8|4,7|4,8|5,7|5,8|6,7|6,8
+UC06-043 Pass | a=5c5d6724-fd85-4957-b372-20c5617a6287 50 ชนิดเส้น=เส้นหมี่,น้ำ/แห้ง=แห้ง key=6,8 | b=2bfaedf4-b0b8-4ed1-9dbf-edfb245dcdee 50 ชนิดเส้น=เส้นหมี่,น้ำ/แห้ง=แห้ง key=6,8
+UC06-044 Pass | id=b4c0232f-f040-4434-ab3b-e1703a625d25 items=[[1,3,165,""]] err=
+UC06-045 Pass | id=4cfc7353-add9-4ec5-8ce3-aceed18b6e8d items=[[3,150,"1,7",2]] 
+UC06-046 Pass | id=a3491a88-ecb0-488c-8b07-0a41018e4f55 total=4950 
+UC06-047 Pass | qty 100: HTTP 400 P0001 "จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99" det=UC03_BAD_QTY 860ms rowsSame=true
+UC06-048 Pass | qty 0: HTTP 400 P0001 "จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99" det=UC03_BAD_QTY 317ms rowsSame=true || qty -1: HTTP 400 P0001 "จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99" det=UC03_BAD_QTY 289ms rowsSame=true || qty 1.5: HTTP 400 P0001 "จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99" det=UC03_BAD_QTY 283ms rowsSame=true || qty "2": HTTP 400 P0001 "จำนวนที่สั่งไม่ถูกต้อง" det=UC03_BAD_QTY 780ms rowsSame=true ||
+UC06-049 Pass | id=0f4155c5-6fa2-4d22-b62d-e4ada0bc0633 total=9900 
+UC06-050 Pass | 60+60 same set: HTTP 400 P0001 "จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99" det=UC03_BAD_QTY 288ms rowsSame=true
+UC06-051 Pass | no option_ids: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS 271ms rowsSame=true
+UC06-052 Pass | []: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS 284ms rowsSame=true
+UC06-053 Pass | null: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS 825ms rowsSame=true
+UC06-054 Pass | [N1]: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS 285ms rowsSame=true
+UC06-055 Pass | [S1]: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS 294ms rowsSame=true
+UC06-056 Pass | [N1,N2,S1]: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS 279ms rowsSame=true
+UC06-057 Pass | [N1,S1,S2]: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS 275ms rowsSame=true
+UC06-058 Pass | [N1,N2,S1,S2]: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS 848ms rowsSame=true || all 8: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS 285ms rowsSame=true
+UC06-059 Pass | [N1,N1,S1]: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS 290ms rowsSame=true || [N1,S1,S1]: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS 295ms rowsSame=true
+UC06-060 Pass | [S1,S2]: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS 280ms rowsSame=true || [N1,N2]: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS 288ms rowsSame=true
+UC06-062 Pass | [N1,999999]: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS 306ms rowsSame=true || [999999,S1]: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS 303ms rowsSame=true || [999999,888888]: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS 277ms rowsSame=true
+UC06-063 Pass | [0,S1]: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS 323ms rowsSame=true || [-1,S1]: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS 277ms rowsSame=true || [1.5,S1]: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS 777ms rowsSame=true || ["1",S1]: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTION
+UC06-064 Pass | ["1 OR 1=1",S1]: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS 280ms rowsSame=true || ["1'--",S1]: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS 316ms rowsSame=true
+UC06-065 Pass | m1 [N1,S1]: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS 278ms rowsSame=true || m3 [N1,S1]: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS 288ms rowsSame=true || m8 [S1]: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS 309ms rowsSame=true || m10 [N1]: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_
+UC06-066 Pass | m4 ok + m3 with opts: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS 280ms rowsSame=true
+UC06-067 Pass | m1 ok + m4 [N1]: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS 290ms rowsSame=true
+UC06-068 Pass | m1 []: dafaea18 55 | m1 null: 171f2df0 55 | m1 omitted: 8930602d 55 | m8 []: b29fc5a9 1 | m8 null: 18fc7c98 1 | m8 omitted: e6aaa6e6 1
+UC06-069 Pass | HTTP 404 {"code":"PGRST202","details":"Searched for the function public.place_order with parameters items, status, total, user_id or with a single unnamed json/jsonb parameter, but no matches were found in the || line-level only: HTTP 200 "3c5b56ff-584f-4569-97ca-11eb9a1cd9c2" → (ข) สำเร็จ id=3c5b56ff-584f-4569-97ca-11eb9a1cd9c2 user=A status=confirmed created_age=1s total=50 item=[{"id":135,"menu
+UC06-070 N/A | UC06-OD1: option_ids เป็นอาร์เรย์ id ล้วน (ไม่มีวัตถุ {id,name}) → ไม่เกี่ยวข้อง (N/A)
+UC06-071 N/A | UC06-OD1: payload ไม่มี group id (ฝั่ง server หา group จาก option id เอง) → N/A
+UC06-072 Pass | anon [N1,S1]: HTTP 401 42501 "permission denied for function place_order" det= 275ms rowsSame=true G✘message ไม่ใช่ภาษาไทย/raw:place_order
+UC06-073 Pass | 1000 ids: HTTP 400 P0001 "ตัวเลือกของเมนูไม่ถูกต้องหรือไม่ครบ" det=UC06_BAD_OPTIONS 298ms rowsSame=true || 51 lines: HTTP 400 P0001 "รายการสั่งซื้อมากเกินไป" det=UC03_BAD_ITEMS 352ms rowsSame=true
+RG04-UC03-01 Pass | id=1654c021-83df-453e-bc72-2b246b4bd390 total=155.5 [[1,"ข้าวกะเพราหมูสับไข่ดาว",55,110],[5,"ส้มตำไทย",45.5,45.5]]
+RG04-UC03-02 Pass | items []: HTTP 400 P0001 "ตะกร้าว่าง กรุณาเลือกเมนูก่อนยืนยันสั่งซื้อ" det=UC03_EMPTY_CART 289ms rowsSame=true
+RG04-UC03-03 Pass | anon m1: HTTP 401 42501 "permission denied for function place_order" det= 337ms rowsSame=true G✘message ไม่ใช่ภาษาไทย/raw:place_order
+RG04-UC03-05 Pass | id=b731a3c0-8365-4f20-8e90-2845256171b1 total=2501
+RG04-UC03-06 Pass | id=f4f9c483-2093-46e0-ae1d-3bc07e085d9f total=1781.25 rows=10
+RG04-UC03-14 Pass | id=4e6d29f6-7105-496c-b86c-7458aae1d075 total=55
+RG04-UC03-15 Pass | id=44fa7cc4-fb6d-4424-b864-2ff10c9378f0 user=A
+RG04-UC03-16 Pass | id11: HTTP 400 P0001 "มีเมนูที่ไม่พร้อมจำหน่ายในขณะนี้" det=UC03_ITEM_UNAVAILABLE 447ms rowsSame=true || id12: HTTP 400 P0001 "มีเมนูที่ไม่พร้อมจำหน่ายในขณะนี้" det=UC03_ITEM_UNAVAILABLE 290ms rowsSame=true
+RG04-UC03-17 Pass | qty 0: HTTP 400 P0001 "จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99" det=UC03_BAD_QTY 297ms rowsSame=true || qty -1: HTTP 400 P0001 "จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99" det=UC03_BAD_QTY 286ms rowsSame=true || qty 1.5: HTTP 400 P0001 "จำนวนที่สั่งต้องเป็นจำนวนเต็ม 1 ถึง 99" det=UC03_BAD_QTY 281ms rowsSame=true || qty "x": HTTP 400 P0001 "จำนวนที่สั่งไม่ถูกต้อง" det=UC03_BAD_QTY 423ms rowsSame=true ||
+UC06-076 Pass | POST menu_option_groups: 401 42501 | PATCH menu_option_groups?id=eq.1: 401 42501 | DELETE menu_option_groups?id=gt.0: 401 42501 | POST menu_options: 401 42501 | PATCH menu_options?id=eq.5: 401 42501 | DELETE menu_options?id=gt.0: 401 42501 | POST menu_item_option_groups: 401 42501 | PATCH menu_item_option_groups?menu_item_id=eq.4: 401 42501 | DELETE menu_item_option_groups?menu_item_id=gt.0: 401 4
+UC06-077 Pass | POST menu_option_groups: 403 42501 | PATCH menu_option_groups?id=eq.1: 403 42501 | DELETE menu_option_groups?id=gt.0: 403 42501 | POST menu_options: 403 42501 | PATCH menu_options?id=eq.5: 403 42501 | DELETE menu_options?id=gt.0: 403 42501 | POST menu_item_option_groups: 403 42501 | PATCH menu_item_option_groups?menu_item_id=eq.4: 403 42501 | DELETE menu_item_option_groups?menu_item_id=gt.0: 403 4
+UC06-078 Pass | POST menu_option_groups: 403 42501 | PATCH menu_option_groups?id=eq.1: 403 42501 | DELETE menu_option_groups?id=gt.0: 403 42501 | POST menu_options: 403 42501 | PATCH menu_options?id=eq.5: 403 42501 | DELETE menu_options?id=gt.0: 403 42501 | POST menu_item_option_groups: 403 42501 | PATCH menu_item_option_groups?menu_item_id=eq.4: 403 42501 | DELETE menu_item_option_groups?menu_item_id=gt.0: 403 4
+UC06-079 (ปกติ) Pass | anon 200:2,200:8,200:2 A 200:2,200:8,200:2 same=true
+UC06-081 Pass | A K01 rows=2 opts=2,2; A→K04=0; B→K01=0; B K04 rows=1 opts=2; anon order_item_options=401 {"code":"42501","details":null,"hint":"Grant the required pr; anon order_items=401; A all opts=50; B all opts=2
+UC06-082 Pass | POST order_items: 403 42501 | PATCH order_items: 403 42501 | DELETE order_items: 403 42501 | POST order_item_options: 403 42501 | PATCH order_item_options: 403 42501 | DELETE order_item_options: 403 42501 · K01 same=true
+UC06-085 N/A | ฟังก์ชันใน public (SQL-RO): admin_order_report, handle_new_user, is_admin, place_order, set_updated_at — ไม่มีฟังก์ชันใหม่ของ UC06 → N/A

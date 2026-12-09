@@ -1,0 +1,12 @@
+{"window":"single option-deactivation window (plan v1.2 §6, N1 option ก)",
+ "steps":[
+  {"step":"1 pre-snapshot","at_ict":"2026-12-09 08:35:22.289","note":"snapshot_before.json master_md5 c7a13594e2ca9724b64f69117881aaf6, 8 options active"},
+  {"step":"2 deactivate วุ้นเส้น (id 5) — T0","at_ict":"2026-12-09 08:55:33.311","sql":"UPDATE public.menu_options SET is_active=false WHERE id=5 AND is_active=true","affected":1},
+  {"step":"3 วุ้นเส้น TCs (012, 011c, 079, 061, 075, 091)","done_after_s":15.6},
+  {"step":"4 deactivate น้ำ/แห้ง (id 7, 8)","at_ict":"2026-12-09 08:55:59.943","sql":"UPDATE public.menu_options SET is_active=false WHERE id IN (7,8) AND is_active=true","affected":2,"k09_snapshot_read":"วุ้นเส้น/น้ำ (unchanged)"},
+  {"step":"5 TCs 123, 124","done_after_s":36.9},
+  {"step":"6 restore all 3","at_ict":"2026-12-09 08:56:19.684","sql":"UPDATE public.menu_options SET is_active=true WHERE id IN (5,7,8) AND is_active=false","affected":3},
+  {"step":"7 verify vs pre-snapshot","at_ict":"2026-12-09 08:56:32.566","master_md5":"c7a13594e2ca9724b64f69117881aaf6","match":true,"options_active":"1–8 all true","other_users_orders_during_window":0}],
+ "durations":{"วุ้นเส้น_off_s":46.4,"น้ำแห้ง_off_s":19.7,"total_window_s":46.4},
+ "aborted":false,"blocked_tcs":[],
+ "dry_run":"2026-12-09 08:54 ICT without any DB change (scripts only) — results in window_dryrun.json are not evidence; bills created by the dry run are tracked as DRY_* in mock ids and deleted at cleanup"}

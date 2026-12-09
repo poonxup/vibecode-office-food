@@ -1,0 +1,56 @@
+{
+ "order": [
+  {
+   "id": "e0fb4bef-671f-4bec-9fe7-5c7723bb3ac8",
+   "user_id": "a8d807b4-7b9b-4b44-ad93-dbd2dfc716fd",
+   "status": "confirmed",
+   "total": 261,
+   "created_at": "2026-12-09T01:46:10.965463+00:00"
+  }
+ ],
+ "items": [
+  {
+   "id": 103,
+   "menu_item_id": 1,
+   "name_snapshot": "ข้าวกะเพราหมูสับไข่ดาว",
+   "unit_price_snapshot": 55,
+   "qty": 2,
+   "line_total": 110,
+   "option_set_key": "",
+   "order_item_options": []
+  },
+  {
+   "id": 104,
+   "menu_item_id": 4,
+   "name_snapshot": "ก๋วยเตี๋ยวเรือ",
+   "unit_price_snapshot": 50,
+   "qty": 3,
+   "line_total": 150,
+   "option_set_key": "5,8",
+   "order_item_options": [
+    {
+     "option_id": 5,
+     "option_group_id": 1,
+     "group_name_snapshot": "ชนิดเส้น",
+     "option_name_snapshot": "วุ้นเส้น"
+    },
+    {
+     "option_id": 8,
+     "option_group_id": 2,
+     "group_name_snapshot": "น้ำ/แห้ง",
+     "option_name_snapshot": "แห้ง"
+    }
+   ]
+  },
+  {
+   "id": 105,
+   "menu_item_id": 8,
+   "name_snapshot": "น้ำเปล่า",
+   "unit_price_snapshot": 1,
+   "qty": 1,
+   "line_total": 1,
+   "option_set_key": "",
+   "order_item_options": []
+  }
+ ]
+}

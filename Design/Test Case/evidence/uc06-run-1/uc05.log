@@ -1,0 +1,27 @@
+UC05-11 Pass | HTTP 401 42501
+UC05-13 Pass | R9 HTTP 400 UC05_FORBIDDEN · today HTTP 400 UC05_FORBIDDEN
+UC06-113 (A) Pass | HTTP 400 det=UC05_FORBIDDEN msg=ไม่มีสิทธิ์ดูรายงาน
+UC05-20 Pass | HTTP 200 summary={"bill_count":3,"total_amount":2866.25,"customer_count":2} by_customer=2 by_menu=6 {"to":"2026-11-30","from":"2026-11-30","by_menu":[{"name":"ข้าวกะเพราหมูสับไข่ดาว","total_qty":2,"menu_item_id":1,"total_amount":110},{"name":"ชุดสุกี้รวมมิตร (Party Set)","total_qty":2,"menu_item_id":10,"total_amount":2500},{"name":"ส้มตำไทย","total_qty":1,"menu_item_id":5,"total_amount":45.5},{"na
+UC06-113 Pass | keys=by_customer,by_menu,from,summary,timezone,to by_menu keys=menu_item_id,name,total_amount,total_qty menu4 rows=1 [{"name":"ก๋วยเตี๋ยวเรือ","total_qty":331,"menu_item_id":4,"total_amount":16550}]
+UC05-01 Pass | visible=true text="รายงาน"
+UC05-02 Pass | fields=true default 2026-12-09→2026-12-09 summary=33/2/21,691.75 บาท tables=2
+UC05-23 Pass | 3/2/2,866.25 บาท
+UC05-24 Pass | [["Mock User A","uc02.user.a@example.com","2","2,656.50"],["Mock User B","uc02.user.b@example.com","1","209.75"]]
+UC05-25 Pass | [["ข้าวกะเพราหมูสับไข่ดาว","2","110.00"],["ชุดสุกี้รวมมิตร (Party Set)","2","2,500.00"],["ส้มตำไทย","1","45.50"],["ไก่ทอดหาดใหญ่ (3 ชิ้น) & ข้าวเหนียว","1","89.75"],["ข้าวมันไก่ต้ม-ทอด ผสม พิเศษ เพิ่มเลือด เพิ่มตับ ไม่ใส่ผักชี (ชื่อยาวมากเพื่อทดสอบการตัดบรรทัด)","1","120.00"],["น้ำเปล่า","1","1.00"]]
+UC06-111 Pass | UI 33/2/21,691.75 บาท · ก๋วยเตี๋ยวเรือ rows=[["ก๋วยเตี๋ยวเรือ","331","16,550.00"]] · Σcust=21,691.75 Σmenu=21,691.75 · cust=[["Mock User A","uc02.user.a@example.com","32","21,641.75"],["Mock User B","uc02.user.b@example.com","1","50.00"]] · menu=[["ก๋วยเตี๋ยวเรือ","331","16,550.00"],["ข้าวกะเพราหมูสับไข่ดาว","16","880.00"],["น้ำเปล่า","6","6.00"],["ชุดสุกี้รวมมิตร (Party Set)","3","3,750.00"],["ส้
+UC06-114 Pass | SQL m=[[4,331,16550],[1,16,880],[8,6,6],[10,3,3750],[5,2,91],[9,2,70],[2,1,65],[3,1,70],[6,1,89.75],[7,1,120]] (at 2026-12-09 09:05:08 ICT) vs UI menuRows
+UC06-112 Pass | found today=[] R9=[] heads=["ชื่อ-สกุล","อีเมล","จำนวนบิล","ยอดรวม (บาท)","ชื่อเมนู","จำนวนที่สั่งรวม","ยอดรวม (บาท)"]
+UC05-29 Pass | R9=true today=true
+UC05-47 Pass | 0/0/0.00 บาท msg="ไม่มีคำสั่งซื้อในช่วงวันที่ที่เลือก" rows=undefined/undefined
+UC05-48 Pass | today=["uc02.user.a@example.com 21,641.75","uc02.user.b@example.com 50.00"] R9=["uc02.user.a@example.com 2,656.50","uc02.user.b@example.com 209.75"]
+UC05-49 Pass | 4(331) · 1(16) · 8(6) · 10(3) · 5(2) · 9(2) · 2(1) · 3(1) · 6(1) · 7(1)
+UC05-50 Pass | ["21,641.75","50.00","16,550.00","880.00","6.00","3,750.00","91.00","70.00","65.00","70.00","89.75","120.00","2,656.50","209.75","110.00","2,500.00","45.50","89.75","120.00","1.00"]
+UC05-38 Pass | rpc=0 msg="วันที่เริ่มต้นต้องไม่เกินวันที่สิ้นสุด"
+UC05-42 Pass | rpc=0 msg="เลือกช่วงวันที่ได้ไม่เกิน 92 วัน (นับรวมวันเริ่มและวันสิ้นสุด)"
+UC05-56 Pass | ox=false cut=0 33/2/21,691.75 บาท
+UC05-57 Pass | ox=false cut=0 33/2/21,691.75 บาท
+UC05-05 Pass | visible=false
+UC05-07 Pass | msg="คุณไม่มีสิทธิ์ดูรายงานนี้ (เฉพาะผู้ดูแลระบบ)" data: bill=null rows=undefined tables=0
+UC05-09 Pass | msg="กรุณาเข้าสู่ระบบก่อนดูรายงาน" loginUI=true rpc=0
+UC05-58 Pass | csp violations=0 console=[] header same=true
+UC06-119 Pass | ดูแถว UC05-01…58 ด้านบน (ตัดสินรวมตอนสร้างรายงาน)

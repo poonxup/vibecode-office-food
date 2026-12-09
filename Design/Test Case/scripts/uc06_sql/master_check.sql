@@ -1,0 +1,4 @@
+select jsonb_build_object('at_ict',to_char(now() at time zone 'Asia/Bangkok','YYYY-MM-DD HH24:MI:SS.MS'),
+ 'master_md5', md5(coalesce((select string_agg(to_jsonb(g)::text,'|' order by id) from public.menu_option_groups g),'')||coalesce((select string_agg(to_jsonb(o)::text,'|' order by id) from public.menu_options o),'')||coalesce((select string_agg(to_jsonb(l)::text,'|' order by menu_item_id,option_group_id) from public.menu_item_option_groups l),'')),
+ 'options_active', (select jsonb_agg(id||':'||is_active::text order by id) from public.menu_options),
+ 'other_orders_during_window', (select count(*) from public.orders where user_id not in ('a8d807b4-7b9b-4b44-ad93-dbd2dfc716fd','a75d00df-9adb-4313-aee9-4043e6aee29d') and created_at between '2026-12-09 01:55:33+00' and '2026-12-09 01:56:20+00')) as r;
