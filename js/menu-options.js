@@ -60,6 +60,31 @@ function el(tag, className, text) {
   return n;
 }
 
+// v1.6.1 (BUG-UC06-02): focus wrap — Tab/Shift+Tab วนอยู่ภายใน dialog เท่านั้น ไม่หลุดไปที่ BODY (native showModal ปล่อยหลุด 1 จังหวะต่อรอบ)
+const FOCUSABLE = 'a[href],button,input,select,textarea,[tabindex]';
+function tabbables(dlg) {
+  const all = [...dlg.querySelectorAll(FOCUSABLE)].filter((n) => !n.disabled && n.tabIndex >= 0 && n.getClientRects().length > 0);
+  return all.filter((n) => {
+    if (!(n instanceof HTMLInputElement) || n.type !== "radio" || !n.name) return true;
+    const group = all.filter((m) => m instanceof HTMLInputElement && m.type === "radio" && m.name === n.name);
+    const checked = group.find((m) => m.checked);
+    return checked ? n === checked : n === group[0];   // radio group = 1 จุด tab
+  });
+}
+function installFocusWrap(dlg) {
+  dlg.addEventListener("keydown", (e) => {
+    if (e.key !== "Tab" || e.altKey || e.ctrlKey || e.metaKey) return;
+    const list = tabbables(dlg);
+    e.preventDefault();
+    if (list.length === 0) { dlg.tabIndex = -1; dlg.focus(); return; }
+    const i = list.indexOf(document.activeElement);
+    let next;
+    if (i === -1) next = e.shiftKey ? list.length - 1 : 0;
+    else next = (i + (e.shiftKey ? -1 : 1) + list.length) % list.length;
+    list[next].focus();
+  });
+}
+
 let dialogSeq = 0;
 
 /**
@@ -163,6 +188,7 @@ export function openOptionsDialog(item, groups, priceText) {
     dlg.addEventListener("click", (e) => { if (e.target === dlg) finish(null); });   // คลิกที่ backdrop (นอกกล่อง)
 
     document.body.append(dlg);
+    installFocusWrap(dlg);
     dlg.showModal();
     const first = form.querySelector("input[type=radio]");
     if (first) first.focus();
@@ -205,6 +231,7 @@ export function openNoticeDialog(title, message) {
     dlg.addEventListener("close", finish);
     dlg.addEventListener("click", (e) => { if (e.target === dlg) finish(); });
     document.body.append(dlg);
+    installFocusWrap(dlg);
     dlg.showModal();
     close.focus();
   });

@@ -35,6 +35,7 @@ export { requireAuth, getSession, isLoggedIn };
 let cart = createCart();
 let menu = [];
 let optionConfig = new Map();   // UC06: menu_item_id -> กลุ่มตัวเลือก (จาก DB)
+let optionLinked = new Set();   // v1.6.1: menu_item_id ที่ผูกกลุ่มตัวเลือก (จาก embed ในคำขอเมนู)
 let optionDialogOpen = false;
 let currentSession = null;
 let authBusy = false;
@@ -64,7 +65,9 @@ const GOOGLE_ICON = `<svg class="g-icon" viewBox="0 0 18 18" aria-hidden="true">
 async function loadMenu() {
   showMenuState("loading");
   try {
-    const url = `${SUPABASE_URL}/rest/v1/menu_items?select=id,name,price,category,image_url,is_available,sort_order&is_available=eq.true&order=sort_order.asc,id.asc`;
+    // v1.6.1 (BUG-UC06-01): รู้ว่าเมนูไหน "ผูกกลุ่มตัวเลือก" จากตารางเชื่อมที่ embed มากับคำขอเมนูเดียวกัน (pathname /menu_items)
+    //  จึงแสดงเมนูได้แม้คำขอ Master ตัวเลือก (menu_item_option_groups/menu_option_groups/menu_options แยก) ล้มเหลว
+    const url = `${SUPABASE_URL}/rest/v1/menu_items?select=id,name,price,category,image_url,is_available,sort_order,menu_item_option_groups(option_group_id)&is_available=eq.true&order=sort_order.asc,id.asc`;
     const res = await fetch(url, { headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` } });
     if (!res.ok) {
       let detail = "";
@@ -75,9 +78,12 @@ async function loadMenu() {
     }
     const data = await res.json();
     if (!Array.isArray(data)) throw Object.assign(new Error("รูปแบบข้อมูลไม่ถูกต้อง"), { detail: JSON.stringify(data) });
-    // UC06: ต้องรู้ว่าเมนูไหนมีตัวเลือก ก่อนให้กดเลือก (โหลดไม่ได้ = แสดงข้อความโหลดไม่สำเร็จ + ปุ่มลองใหม่)
-    optionConfig = await fetchOptionConfig();
     menu = data;
+    optionLinked = new Set(data.filter((m) => Array.isArray(m.menu_item_option_groups) && m.menu_item_option_groups.length > 0).map((m) => String(m.id)));
+    // v1.6.1 (BUG-UC06-01): โหลดรายละเอียดตัวเลือกล่วงหน้าแบบไม่รอ — ล้มเหลวก็ไม่กระทบการแสดงเมนู (ตอนกดเลือกจะโหลดใหม่ทุกครั้ง)
+    fetchOptionConfig().then((cfg) => { optionConfig = cfg; }).catch((err) => {
+      console.error("โหลดตัวเลือกเมนูล่วงหน้าไม่สำเร็จ:", err && err.message);
+    });
     if (menu.length === 0) { showMenuState("empty"); return true; }
     renderMenu();
     return true;
@@ -114,7 +120,7 @@ function renderMenu() {
     el.addEventListener("click", () => {
       const item = menu.find((m) => String(m.id) === el.dataset.id);
       if (!item) return;
-      if (optionConfig.has(String(item.id))) {
+      if (optionLinked.has(String(item.id)) || optionConfig.has(String(item.id))) {
         // UC06: เมนูที่ผูกกลุ่มตัวเลือก -> โหลดตัวเลือกล่าสุดจาก DB แล้วเปิด dialog; เลือกครบแล้วจึงเพิ่มลงตะกร้า
         if (optionDialogOpen) return;
         optionDialogOpen = true;
@@ -128,8 +134,11 @@ function renderMenu() {
           }
           optionConfig = fresh;
           const groups = fresh.get(String(item.id));
-          if (!groups || groups.length === 0) {                         // เลิกผูกกลุ่มแล้ว -> ทำงานแบบเมนูปกติ
-            cart = addItem(cart, item); setOrderSuccess(""); bump(); renderSummary(); return;
+          if (!groups || groups.length === 0) {
+            // เมนูถูกระบุว่ามีตัวเลือก (ตารางเชื่อม) แต่โหลดรายละเอียดตัวเลือกไม่ได้ -> ไม่เพิ่ม แจ้งข้อความไทย (Q7)
+            console.error("ไม่พบรายละเอียดตัวเลือกของเมนูที่ผูกกลุ่มตัวเลือก");
+            await openNoticeDialog(item.name, MSG_OPTIONS_LOAD_FAILED);
+            return;
           }
           if (groups.some((g) => g.is_required && g.options.length === 0)) {
             await openNoticeDialog(item.name, MSG_OPTIONS_UNAVAILABLE);     // Q6: กลุ่มบังคับไม่เหลือตัวเลือก
